@@ -1,0 +1,197 @@
+/* ====== Базовая растяжка страницы ====== */
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+/* ====== Фон на весь экран + центрирование карточки ====== */
+.screen {
+  background-color: #7360f9;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* ====== Карточка по центру ====== */
+.login-card {
+  width: 430px;
+  max-width: 100%;
+  background-color: #fff1eb;
+  border-radius: 20px;
+  padding: 34px 35px 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  box-shadow: 0 20px 60px rgba(40, 20, 120, 0.25);
+  text-align: center;
+}
+
+/* ====== Заголовок ====== */
+.login-title {
+  margin: 0;
+  width: 100%;
+  font-family: "Unbounded", "Helvetica", sans-serif;
+  font-weight: 400;
+  color: #7360f9;
+  font-size: 32px;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+/* ====== Форма ====== */
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* ====== Поля ввода ====== */
+.input {
+  width: 100%;
+  height: 53px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 15px;
+  background-color: #e6dcf6;
+  color: #7360f9;
+  font-family: "Inter", "Helvetica", Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  text-align: center;
+  outline: none;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input::placeholder {
+  color: #bbbbbb;
+  opacity: 1;
+  text-align: center;
+  font-family: "Inter", "Helvetica", Arial, sans-serif;
+}
+
+.input:focus {
+  background-color: #ded0f3;
+  box-shadow: 0 0 0 2px #7360f9;
+}
+
+/* ====== Подсказка под полями ====== */
+.form-hint {
+  margin: 0;
+  width: 100%;
+  font-family: "Inter", "Helvetica", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: #a79aff;
+  text-align: center;
+  letter-spacing: 0.01em;
+}
+
+/* ====== Кнопка ====== */
+.btn-submit {
+  width: 255px;
+  max-width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 15px;
+  background-color: #b9d440;
+  color: #7360f9;
+  font-family: "Unbounded", "Helvetica", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.05s ease;
+}
+
+.btn-submit:hover {
+  background-color: #c2dc45;
+}
+
+.btn-submit:active {
+  background-color: #afca38;
+  transform: scale(0.98);
+}
+
+/* ====== Ссылки внизу ====== */
+.login-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+  list-style: none;
+  padding: 0;
+}
+
+.link {
+  font-family: "Inter", "Helvetica", Arial, sans-serif;
+  font-size: 15px;
+  color: #bc9bf3;
+  text-align: center;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: #7360f9;
+}
+
+/* ====== Чекбокс согласия (для регистрации) ====== */
+.terms {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  justify-content: center;
+  cursor: pointer;
+  margin-top: 2px;
+}
+
+.terms-checkbox {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  margin-top: 1px;
+  accent-color: #bd9bf3;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.terms-text {
+  font-family: "Inter", "Helvetica", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.3;
+  color: #bc9bf3;
+  text-align: left;
+}
+
+/* ====== Страховка от reset: Inter везде, где нужно ====== */
+p,
+span,
+a,
+label,
+button,
+input,
+.form-hint,
+.terms-text,
+.link {
+  font-family: "Inter", "Helvetica", Arial, sans-serif;
+}
+
+/* ====== Адаптив ====== */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 28px 22px 32px;
+  }
+  .login-title {
+    font-size: 26px;
+  }
+  .input {
+    font-size: 16px;
+  }
+}

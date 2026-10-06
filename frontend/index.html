@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Вход в TUTOR SPACE">
+  <title>TUTOR SPACE — Вход</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Unbounded:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="globals.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="screen">
+    <section class="login-card" aria-labelledby="page-title">
+      <h1 class="login-title" id="page-title">TUTOR SPACE</h1>
+
+      <form action="#" method="post" class="login-form">
+        <input
+          class="input"
+          id="username"
+          name="username"
+          type="text"
+          placeholder="Имя пользователя"
+          aria-label="Имя пользователя"
+          autocomplete="username"
+          required
+        >
+
+        <input
+          class="input"
+          id="password"
+          name="password"
+          type="password"
+          placeholder="Пароль"
+          aria-label="Пароль"
+          autocomplete="current-password"
+          required
+        >
+
+        <button class="btn-submit" type="submit">Войти</button>
+      </form>
+
+      <div class="login-links">
+        <a class="link" href="register.html">Регистрация</a>
+        <a class="link" href="forgot.html">Забыли пароль?</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
