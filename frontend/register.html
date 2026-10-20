@@ -1,75 +1,195 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Регистрация в TUTOR SPACE">
-  <title>TUTOR SPACE — Регистрация</title>
-
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutor Space — Регистрация</title>
+  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Unbounded:wght@400;500&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="globals.css">
-  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif; 
+    }
+
+    body {
+      background-color: #7360F9; 
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .register-card {
+      background-color: #fcf8ee; 
+      padding: 50px 40px;
+      border-radius: 30px;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-family: 'Unbounded', sans-serif; 
+      color: #7360F9; 
+      text-align: center;
+      font-size: 32px; 
+      margin-bottom: 30px;
+      font-weight: 400; 
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    /* Поля ввода */
+    .input-field {
+      width: 100%;
+      padding: 16px 20px;
+      border: none;
+      border-radius: 12px;
+      background-color: #E6DCF6; 
+      color: #333; /* Сделал цвет текста темным, чтобы было видно, что вы печатаете */
+      font-size: 16px;
+      outline: none;
+      text-align: center; 
+    }
+
+    .input-field::placeholder {
+      color: #BCBCBC; 
+      text-align: center; 
+    }
+
+    .role-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 5px;
+    }
+
+    .role-btn {
+      flex: 1;
+      padding: 16px;
+      border: 2px solid transparent; 
+      border-radius: 12px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background-color: #7360F9; 
+      color: white;
+      font-weight: 400;
+    }
+
+    .role-btn.active {
+      border: 2px solid white; 
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      font-weight: 500;
+    }
+
+    .agreement-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+
+    .agreement-label input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      cursor: pointer;
+      border: 2px solid #a0a0c0;
+      border-radius: 4px;
+      appearance: none; 
+      background-color: transparent;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .agreement-label input[type="checkbox"]:checked {
+      background-color: #7360F9;
+      border-color: #7360F9;
+    }
+
+    .agreement-label input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+      background-size: 70%;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .agreement-text {
+      color: #a0a0c0;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .submit-btn {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 500; 
+      margin-top: 15px;
+      padding: 18px;
+      border: none;
+      border-radius: 12px;
+      background-color: #B9D440; 
+      color: #7360F9; 
+      font-size: 16px; 
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.85; 
+    }
+  </style>
 </head>
 <body>
-  <main class="screen">
-    <section class="login-card register-card" aria-labelledby="page-title">
-      <h1 class="login-title" id="page-title">TUTOR SPACE</h1>
 
-      <form action="#" method="post" class="login-form">
-        <input
-          class="input"
-          id="email"
-          name="email"
-          type="email"
-          placeholder="Почта"
-          aria-label="Почта"
-          autocomplete="email"
-          required
-        >
+  <div class="register-card">
+    <h1>TUTOR SPACE</h1>
+    
+    <form id="registerForm">
+      <!-- Поля ввода (type="text", "email", "password") -->
+      <input type="email" name="email" class="input-field" placeholder="Почта" required />
+      <input type="password" name="password" class="input-field" placeholder="Пароль" required />
+      <input type="text" name="username" class="input-field" placeholder="Имя пользователя" required />
 
-        <input
-          class="input"
-          id="username"
-          name="username"
-          type="text"
-          placeholder="Имя пользователя"
-          aria-label="Имя пользователя"
-          autocomplete="username"
-          required
-        >
+      <div class="role-buttons">
+        <button type="button" class="role-btn active" id="btn-student" onclick="selectRole('student')">Ученик</button>
+        <button type="button" class="role-btn" id="btn-teacher" onclick="selectRole('teacher')">Преподаватель</button>
+      </div>
 
-        <input
-          class="input"
-          id="password"
-          name="password"
-          type="password"
-          placeholder="Придумайте пароль"
-          aria-label="Придумайте пароль"
-          autocomplete="new-password"
-          required
-        >
+      <label class="agreement-label">
+        <input type="checkbox" id="agreement" required />
+        <span class="agreement-text">Я принимаю условия Пользовательского<br>соглашения</span>
+      </label>
 
-        <label class="terms">
-          <input
-            class="terms-checkbox"
-            id="terms"
-            name="terms"
-            type="checkbox"
-            value="accepted"
-            required
-          >
-          <span class="terms-text">
-            Я принимаю условия<br>
-            Пользовательского соглашения
-          </span>
-        </label>
+      <button type="submit" class="submit-btn">Зарегистрироваться</button>
+    </form>
+  </div>
 
-        <button class="btn-submit" type="submit">Зарегистрироваться</button>
-      </form>
-    </section>
-  </main>
+  <script>
+    function selectRole(role) {
+      document.getElementById('btn-student').classList.remove('active');
+      document.getElementById('btn-teacher').classList.remove('active');
+
+      if (role === 'student') {
+        document.getElementById('btn-student').classList.add('active');
+      } else {
+        document.getElementById('btn-teacher').classList.add('active');
+      }
+    }
+  </script>
+
 </body>
 </html>

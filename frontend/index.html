@@ -12,6 +12,18 @@
 
   <link rel="stylesheet" href="globals.css">
   <link rel="stylesheet" href="style.css">
+  
+  <!-- Добавленный блок для ссылок -->
+  <style>
+    .login-links .link {
+      color: #A79AFF; /* Тот самый цвет */
+      text-decoration: none;
+    }
+    
+    .login-links .link:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
   <main class="screen">
@@ -19,17 +31,20 @@
       <h1 class="login-title" id="page-title">TUTOR SPACE</h1>
 
       <form action="#" method="post" class="login-form">
+        
+        <!-- Поле Почты -->
         <input
           class="input"
-          id="username"
-          name="username"
-          type="text"
-          placeholder="Имя пользователя"
-          aria-label="Имя пользователя"
-          autocomplete="username"
+          id="email"
+          name="email"
+          type="email"
+          placeholder="Почта"
+          aria-label="Почта"
+          autocomplete="email"
           required
         >
 
+        <!-- Поле Пароля -->
         <input
           class="input"
           id="password"
