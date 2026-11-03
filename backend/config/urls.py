@@ -7,7 +7,7 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/auth/', include('accounts.urls')),
     path('api/schedule/', include('schedule.urls')),
-    path('api/materials/', include('materials.urls')), # <--- Добавим чуть позже
+    path('api/materials/', include('materials.urls')), 
 ]
 
 # Раздача файлов в режиме разработки (DEBUG=True)
