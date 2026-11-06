@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Unbounded:wght@400;500&display=swap" rel="stylesheet">
   
-
   <style>
     * {
       box-sizing: border-box;
@@ -57,7 +56,7 @@
       border: none;
       border-radius: 12px;
       background-color: #E6DCF6; 
-      color: #333; /* Сделал цвет текста темным, чтобы было видно, что вы печатаете */
+      color: #333; 
       font-size: 16px;
       outline: none;
       text-align: center; 
@@ -159,13 +158,16 @@
   <div class="register-card">
     <h1>TUTOR SPACE</h1>
     
+    <!-- Убрали action и method, чтобы обрабатывать нажатие через JS -->
     <form id="registerForm">
-      <!-- Поля ввода (type="text", "email", "password") -->
       <input type="email" name="email" class="input-field" placeholder="Почта" required />
       <input type="password" name="password" class="input-field" placeholder="Пароль" required />
       <input type="text" name="username" class="input-field" placeholder="Имя пользователя" required />
 
       <div class="role-buttons">
+        <!-- Скрытое поле для хранения выбранной роли -->
+        <input type="hidden" id="selectedRole" value="student">
+        
         <button type="button" class="role-btn active" id="btn-student" onclick="selectRole('student')">Ученик</button>
         <button type="button" class="role-btn" id="btn-teacher" onclick="selectRole('teacher')">Преподаватель</button>
       </div>
@@ -180,9 +182,11 @@
   </div>
 
   <script>
+    // Функция переключения кнопок
     function selectRole(role) {
       document.getElementById('btn-student').classList.remove('active');
       document.getElementById('btn-teacher').classList.remove('active');
+      document.getElementById('selectedRole').value = role; // Запоминаем роль
 
       if (role === 'student') {
         document.getElementById('btn-student').classList.add('active');
@@ -190,6 +194,22 @@
         document.getElementById('btn-teacher').classList.add('active');
       }
     }
+
+    // Функция, которая срабатывает при нажатии "Зарегистрироваться"
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault(); // Останавливаем стандартную отправку формы
+
+      // Узнаем, какую роль выбрал пользователь
+      const role = document.getElementById('selectedRole').value;
+
+      // Если это преподаватель, отправляем на dashboard.html
+      if (role === 'teacher') {
+        window.location.href = 'dashboard.html';
+      } else {
+        // Если ученик — пока можно вывести сообщение или создать student_dashboard.html
+        alert('Вы зарегистрировались как УЧЕНИК. (Страница ученика в разработке)');
+      }
+    });
   </script>
 
 </body>
