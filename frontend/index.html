@@ -16,7 +16,7 @@
   <!-- Добавленный блок для ссылок -->
   <style>
     .login-links .link {
-      color: #A79AFF; /* Тот самый цвет */
+      color: #A79AFF;
       text-decoration: none;
     }
     
@@ -30,7 +30,7 @@
     <section class="login-card" aria-labelledby="page-title">
       <h1 class="login-title" id="page-title">TUTOR SPACE</h1>
 
-      <form action="#" method="post" class="login-form">
+      <form action="#" method="post" class="login-form" id="loginForm">
         
         <!-- Поле Почты -->
         <input
@@ -65,5 +65,15 @@
       </div>
     </section>
   </main>
+
+  <script>
+    // Перехватываем отправку формы входа
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault(); // Останавливаем стандартное поведение
+      
+      // Перенаправляем на страницу преподавателя
+      window.location.href = 'dashboard.html';
+    });
+  </script>
 </body>
 </html>
