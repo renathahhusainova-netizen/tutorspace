@@ -49,7 +49,6 @@
       gap: 15px;
     }
 
-    /* Поля ввода */
     .input-field {
       width: 100%;
       padding: 16px 20px;
@@ -164,7 +163,6 @@
       <input type="text" name="username" class="input-field" placeholder="Имя пользователя" required />
 
       <div class="role-buttons">
-        <!-- Скрытое поле для хранения выбранной роли -->
         <input type="hidden" id="selectedRole" value="student">
         
         <button type="button" class="role-btn active" id="btn-student" onclick="selectRole('student')">Ученик</button>
@@ -181,11 +179,10 @@
   </div>
 
   <script>
-    // Функция переключения кнопок
     function selectRole(role) {
       document.getElementById('btn-student').classList.remove('active');
       document.getElementById('btn-teacher').classList.remove('active');
-      document.getElementById('selectedRole').value = role; // Запоминаем роль
+      document.getElementById('selectedRole').value = role;
 
       if (role === 'student') {
         document.getElementById('btn-student').classList.add('active');
@@ -194,19 +191,18 @@
       }
     }
 
-    // Функция, которая срабатывает при нажатии "Зарегистрироваться"
     document.getElementById('registerForm').addEventListener('submit', function(e) {
-      e.preventDefault(); // Останавливаем стандартную отправку формы
+      e.preventDefault();
 
-      // Узнаем, какую роль выбрал пользователь
       const role = document.getElementById('selectedRole').value;
 
-      // Если это преподаватель, отправляем на dashboard.html
+      // Если это преподаватель — на его дашборд
       if (role === 'teacher') {
         window.location.href = 'dashboard.html';
-      } else {
-        // Если ученик — пока можно вывести сообщение или создать student_dashboard.html
-        alert('Вы зарегистрировались как УЧЕНИК. (Страница ученика в разработке)');
+      } 
+      // Если ученик — на его дашборд
+      else {
+        window.location.href = 'student_dashboard.html';
       }
     });
   </script>
