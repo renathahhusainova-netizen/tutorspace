@@ -13,7 +13,6 @@
   <link rel="stylesheet" href="globals.css">
   <link rel="stylesheet" href="style.css">
   
-  <!-- Добавленный блок для ссылок -->
   <style>
     .login-links .link {
       color: #A79AFF;
@@ -37,10 +36,9 @@
           class="input"
           id="email"
           name="email"
-          type="email"
+          type="text" 
           placeholder="Почта"
           aria-label="Почта"
-          autocomplete="email"
           required
         >
 
@@ -52,7 +50,6 @@
           type="password"
           placeholder="Пароль"
           aria-label="Пароль"
-          autocomplete="current-password"
           required
         >
 
@@ -67,12 +64,20 @@
   </main>
 
   <script>
-    // Перехватываем отправку формы входа
     document.getElementById('loginForm').addEventListener('submit', function(e) {
-      e.preventDefault(); // Останавливаем стандартное поведение
+      e.preventDefault(); 
       
-      // Перенаправляем на страницу преподавателя
-      window.location.href = 'dashboard.html';
+      // Получаем то, что ввели в поле "Почта"
+      const emailValue = document.getElementById('email').value.toLowerCase();
+
+      // Проверка для теста: если ввели слово "student", идем на страницу ученика
+      if (emailValue === 'student') {
+        window.location.href = 'student_dashboard.html';
+      } 
+      // В остальных случаях идем на страницу преподавателя
+      else {
+        window.location.href = 'dashboard.html';
+      }
     });
   </script>
 </body>
