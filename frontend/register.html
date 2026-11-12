@@ -179,17 +179,68 @@
     </form>
   </div>
 
-  <script>
+    <script>
+    // Переменная для хранения выбранной роли (по умолчанию - ученик)
+    let currentRole = 'student';
+
+    // Функция переключения кнопок
     function selectRole(role) {
       document.getElementById('btn-student').classList.remove('active');
       document.getElementById('btn-teacher').classList.remove('active');
 
       if (role === 'student') {
         document.getElementById('btn-student').classList.add('active');
+        currentRole = 'student'; // Запоминаем выбор
       } else {
         document.getElementById('btn-teacher').classList.add('active');
+        currentRole = 'tutor'; // ВАЖНО: Django ждет 'tutor', а не 'teacher'
       }
     }
+
+    // Отправка формы
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('registerForm');
+
+      form.addEventListener('submit', async function(e) {
+        e.preventDefault(); // Останавливаем перезагрузку страницы
+
+        // Берем данные из полей по их атрибуту name
+        const email = form.querySelector('input[name="email"]').value;
+        const password = form.querySelector('input[name="password"]').value;
+        const username = form.querySelector('input[name="username"]').value;
+
+        // Собираем JSON для отправки в Django
+        const data = {
+          email: email,
+          password: password,
+          first_name: username, // Используем имя пользователя как имя
+          last_name: "",        // Фамилию оставляем пустой
+          role: currentRole     // 'student' или 'tutor'
+        };
+
+        try {
+          const response = await fetch('http://127.0.0.1:8000/api/auth/register/', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(data)
+          });
+
+          if (response.ok) {
+            alert('Регистрация прошла успешно! Теперь войдите.');
+            window.location.href = 'index.html'; // Перенаправление на вход
+          } else {
+            const errorData = await response.json();
+            console.error(errorData);
+            alert('Ошибка: возможно, этот email уже зарегистрирован.');
+          }
+        } catch (error) {
+          console.error(error);
+          alert('Ошибка сети. Убедитесь, что сервер Django запущен.');
+        }
+      });
+    });
   </script>
 
 </body>
