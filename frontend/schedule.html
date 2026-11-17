@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TUTOR SPACE — Расписание (Преподаватель)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #FFF1EB;        
+      --purple: #7360F9;        
+      --purple-light: #EAE5FF; 
+      --purple-card: #CDC3FA;  
+      --green: #B9D440;         
+      --text-dark: #111111;     
+      
+      --task-lesson-bg: #7360F9;
+      --task-personal-bg: #B9D440;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-main);
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .container { max-width: 1440px; margin: 0 auto; padding: 0 40px; width: 100%; }
+
+    /* --- ШАПКА --- */
+    .header { padding: 24px 0; }
+    .header-container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+    .logo-text { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 600; color: var(--purple); line-height: 1.1; text-transform: uppercase; display: inline-block; text-align: center; }
+    .header-nav { display: flex; gap: 40px; }
+    .nav-link { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 400; color: var(--text-dark); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+    .nav-link:hover, .nav-link.active { color: var(--purple); }
+
+    .header-profile { position: relative; }
+    .avatar { width: 56px; height: 56px; background: #E6DCF6; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: opacity 0.2s; }
+    .avatar:hover { opacity: 0.8; }
+    .dropdown-menu { position: absolute; top: 70px; right: 0; width: 273px; background: var(--bg-main); border: 1px solid var(--purple); border-radius: 22px; padding: 29px 0; display: none; flex-direction: column; z-index: 100; box-shadow: 0 10px 30px rgba(115, 96, 249, 0.15); }
+    .dropdown-menu.show { display: flex; }
+    .dropdown-link { font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 400; color: var(--purple); text-decoration: none; padding: 9px 45px; transition: background 0.2s; }
+    .dropdown-link:hover { background: rgba(115, 96, 249, 0.05); }
+    .dropdown-divider { height: 1px; background: var(--purple); opacity: 0.2; margin: 20px 45px; }
+
+    /* --- ОСНОВНОЙ КОНТЕНТ --- */
+    .main-content { padding: 20px 0 80px; flex: 1; }
+    .page-title { font-family: 'Unbounded', sans-serif; font-size: 42px; font-weight: 500; margin-bottom: 20px; }
+
+    /* --- БЛОК ЗАПРОСОВ --- */
+    .requests-panel { background: var(--purple-light); border-radius: 20px; padding: 20px; margin-bottom: 30px; border: 2px solid var(--purple); }
+    .requests-title { font-family: 'Unbounded', sans-serif; font-size: 22px; color: var(--purple); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+    .requests-title::before { content: '🔔'; font-size: 20px; }
+    .request-item { display: flex; justify-content: space-between; align-items: center; background: #fff; padding: 15px 20px; border-radius: 12px; margin-bottom: 10px; }
+    .request-info { font-size: 16px; font-weight: 500; }
+    .request-actions { display: flex; gap: 10px; }
+    .req-btn { padding: 10px 18px; border: none; border-radius: 8px; font-family: 'Unbounded', sans-serif; cursor: pointer; font-weight: 500; font-size: 14px; }
+    .btn-approve { background: var(--green); color: var(--purple); }
+    .btn-reject { background: #ff6b6b; color: #fff; }
+
+    /* --- КАЛЕНДАРЬ --- */
+    .toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    
+    .view-tabs { display: flex; gap: 15px; }
+    .tab-btn { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 500; color: var(--purple); background: transparent; border: 2px solid transparent; padding: 8px 16px; border-radius: 10px; cursor: pointer; transition: 0.2s; opacity: 0.5; }
+    .tab-btn:hover { opacity: 0.8; }
+    .tab-btn.active { opacity: 1; border-color: var(--purple); }
+
+    .calendar-nav { display: flex; gap: 15px; align-items: center; }
+    .nav-arrow { background: none; border: none; font-size: 24px; color: var(--purple); cursor: pointer; font-weight: bold; padding: 5px; }
+    .current-date-label { font-family: 'Unbounded', sans-serif; font-size: 22px; font-weight: 500; color: var(--purple); min-width: 180px; text-align: center; }
+
+    .calendar-wrapper { 
+      background: var(--purple-light); 
+      border-radius: 20px; 
+      display: flex; 
+      flex-direction: column; 
+      height: 700px; 
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Заголовки дней */
+    .header-row {
+      display: flex;
+      background: var(--purple-light);
+      border-bottom: 1px solid rgba(115, 96, 249, 0.2);
+      z-index: 20;
+    }
+    
+    .header-time-spacer {
+      width: 80px;
+      flex-shrink: 0;
+      border-right: 1px solid rgba(115, 96, 249, 0.2);
+    }
+
+    .header-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      flex: 1;
+      transition: grid-template-columns 0.3s;
+    }
+
+    .day-header { 
+      height: 50px; 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Unbounded', sans-serif; 
+      font-size: 15px; 
+      color: var(--purple); 
+      font-weight: 500;
+      text-transform: capitalize;
+    }
+
+    /* Контейнер для прокрутки */
+    .calendar-scroll-container {
+      display: flex;
+      flex: 1;
+      overflow: auto; 
+      padding-top: 10px; 
+    }
+
+    .calendar-scroll-container::-webkit-scrollbar { width: 8px; height: 8px; }
+    .calendar-scroll-container::-webkit-scrollbar-track { background: transparent; }
+    .calendar-scroll-container::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 10px; }
+
+    /* Колонка времени */
+    .time-column { 
+      width: 80px; 
+      flex-shrink: 0; 
+      position: relative; 
+      border-right: 1px solid rgba(115, 96, 249, 0.2); 
+      background: var(--purple-light);
+      z-index: 10;
+    }
+    
+    .time-slot-label { 
+      height: 70px; 
+      display: flex; 
+      align-items: flex-start; 
+      justify-content: flex-end; 
+      padding-right: 12px; 
+      color: var(--purple); 
+      opacity: 0.6;
+      font-size: 14px; 
+      font-weight: 600; 
+      transform: translateY(-8px); 
+    }
+
+    /* Бейджик на шкале времени */
+    .current-time-badge {
+      position: absolute;
+      right: 5px;
+      background: #ff4d4f;
+      color: #fff;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 4px;
+      transform: translateY(-50%);
+      z-index: 20;
+      display: none;
+      box-shadow: 0 2px 5px rgba(255, 77, 79, 0.4);
+    }
+
+    /* Сетка с днями */
+    .days-grid { 
+      display: grid; 
+      grid-template-columns: repeat(7, 1fr); 
+      min-width: 800px;
+      position: relative;
+      flex: 1;
+      transition: all 0.3s;
+    }
+
+    /* Режим День - растягиваем на всю доступную ширину */
+.days-grid.view-day {
+    min-width: 0;
+    width: 0;
+    flex: 1 1 0;
+    grid-template-columns: minmax(0, 1fr);
+    box-sizing: border-box;
+}
+
+    .day-column { 
+      border-right: 1px solid rgba(115, 96, 249, 0.1); 
+      display: flex; 
+      flex-direction: column; 
+      position: relative; 
+      width: 100%; /* Гарантируем заполнение */
+    }
+    .day-column:last-child { border-right: none; }
+    .day-column.today { background: rgba(255, 255, 255, 0.4); }
+
+    .day-slots { 
+      display: flex; 
+      flex-direction: column; 
+      flex: 1;
+    }
+
+    /* Слоты */
+    .slot-bg { 
+      height: 70px; 
+      border-bottom: 1px solid rgba(115, 96, 249, 0.1); 
+      cursor: pointer; 
+      box-sizing: border-box; 
+      transition: background 0.1s; 
+    }
+    .slot-bg:hover { background: rgba(255, 255, 255, 0.5); }
+
+    /* Линия текущего времени */
+    .current-time-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background-color: #ff4d4f;
+      z-index: 30;
+      pointer-events: none;
+      display: none;
+    }
+    .current-time-line::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: -4px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: #ff4d4f;
+    }
+
+    /* Карточки задач */
+    .task-card { 
+      position: absolute; 
+      left: 4px; 
+      right: 4px; 
+      border-radius: 6px; 
+      padding: 6px 8px; 
+      display: flex; 
+      flex-direction: column; 
+      overflow: hidden; 
+      cursor: pointer; 
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      z-index: 10;
+      font-family: 'Inter', sans-serif;
+    }
+    .task-card:hover { filter: brightness(1.1); }
+    
+    .task-card.lesson { 
+      background: var(--task-lesson-bg);
+      border-left: 5px solid rgba(255,255,255,0.4); 
+    }
+    .task-card.personal { 
+      background: var(--task-personal-bg);
+      border-left: 5px solid rgba(0,0,0,0.1); 
+      color: var(--text-dark);
+    }
+    
+    .task-time { font-size: 11px; font-weight: 600; opacity: 0.8; margin-bottom: 2px; }
+    .task-card.lesson .task-time { color: #fff; }
+    .task-card.personal .task-time { color: var(--text-dark); }
+    
+    .task-title { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .task-subtitle { font-size: 12px; opacity: 0.9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+
+    /* --- ВИД "МЕСЯЦ" --- */
+    .month-grid { 
+      display: grid; 
+      grid-template-columns: repeat(7, 1fr); 
+      gap: 10px; 
+      padding: 10px; 
+      width: 100%;
+      height: 100%;
+      background: var(--purple-light);
+      min-width: auto;
+    }
+    
+    .month-cell { 
+      background: #fff; 
+      border-radius: 10px; 
+      padding: 10px; 
+      cursor: pointer; 
+      position: relative; 
+      border: 1px solid rgba(115, 96, 249, 0.1); 
+      transition: 0.2s; 
+      display: flex;
+      flex-direction: column;
+      min-height: 100px;
+    }
+    .month-cell:hover { border-color: var(--purple); box-shadow: 0 2px 8px rgba(115, 96, 249, 0.2); }
+    .month-cell.today { border-color: var(--purple); border-width: 2px; background: var(--purple-light); }
+    
+    .month-date { font-weight: bold; color: var(--purple); margin-bottom: 6px; font-family: 'Unbounded', sans-serif; font-size: 14px; }
+    
+    .month-task-mini {
+      font-size: 11px;
+      padding: 3px 6px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #fff;
+      font-weight: 600;
+    }
+    .month-task-mini.lesson { background: var(--task-lesson-bg); }
+    .month-task-mini.personal { background: var(--task-personal-bg); color: var(--text-dark); }
+
+    /* --- МОДАЛЬНОЕ ОКНО --- */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); display: none; justify-content: center; align-items: center; z-index: 1000; }
+    .modal-overlay.show { display: flex; }
+    
+    .modal-content { 
+      width: 440px; 
+      background: var(--bg-main); 
+      border-radius: 20px; 
+      border: 1px solid var(--purple); 
+      position: relative; 
+      padding: 30px 25px 140px 25px; 
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15); 
+    }
+    
+    .modal-title { color: var(--purple); font-size: 20px; font-family: 'Unbounded', sans-serif; font-weight: 500; margin-bottom: 25px; }
+    .modal-field { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; color: var(--purple); font-size: 16px; font-family: 'Unbounded', sans-serif; font-weight: 500; }
+    .modal-input, .modal-select { width: 180px; height: 40px; background: var(--purple-light); border: none; border-radius: 8px; padding: 0 10px; font-family: 'Inter', sans-serif; font-size: 15px; color: var(--text-dark); outline: none; }
+    
+    /* Стилизация инпутов */
+    .custom-date-wrapper { position: relative; display: inline-block; }
+    
+    .custom-date-input {
+      width: 130px;
+      height: 40px;
+      background: var(--purple-light);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 0 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--text-dark);
+      outline: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.2s;
+    }
+    .custom-date-input:hover { border-color: var(--purple); }
+    .custom-date-input svg { width: 18px; height: 18px; fill: var(--purple); }
+
+    .custom-time-input {
+      width: 80px;
+      height: 40px;
+      background: var(--purple-light);
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 0 10px;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: var(--text-dark);
+      outline: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.2s;
+    }
+    .custom-time-input:hover { border-color: var(--purple); }
+    .custom-time-input svg { width: 18px; height: 18px; fill: var(--purple); }
+
+    /* Всплывающий кастомный календарь */
+    .custom-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: 200;
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      margin-top: 5px;
+      display: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .custom-dropdown.show { display: block; }
+
+    /* Календарь */
+    .calendar-dropdown { width: 280px; padding: 15px; }
+    .calendar-header-ui { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; font-weight: 600; font-size: 16px;}
+    .calendar-header-ui button { background: none; border: none; font-size: 18px; cursor: pointer; color: var(--purple); }
+    .calendar-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; text-align: center; }
+    .calendar-days span { font-size: 12px; color: #888; font-weight: 600; margin-bottom: 5px; }
+    .calendar-day { padding: 6px 0; border-radius: 6px; cursor: pointer; font-size: 13px; transition: 0.2s; }
+    .calendar-day:hover { background: var(--purple-light); }
+    .calendar-day.selected { background: var(--purple); color: #fff; font-weight: bold; }
+    .calendar-day.today-ui { border: 1px solid var(--purple); }
+    /* Заблокированные даты */
+    .calendar-day.disabled { color: #ccc; cursor: not-allowed; pointer-events: none; }
+
+    /* Время */
+    .time-dropdown { width: 100px; max-height: 200px; overflow-y: auto; padding: 5px 0; }
+    .time-item { padding: 8px 15px; cursor: pointer; font-size: 14px; transition: 0.2s; }
+    .time-item:hover { background: var(--purple-light); color: var(--purple); }
+    .time-item.selected { background: var(--purple); color: #fff; }
+
+    .modal-btn { 
+      width: 300px; 
+      height: 45px; 
+      background: var(--green); 
+      border-radius: 10px; 
+      border: none; 
+      color: var(--purple); 
+      font-size: 20px; 
+      font-family: 'Unbounded', sans-serif; 
+      font-weight: 500; 
+      cursor: pointer; 
+      position: absolute; 
+      bottom: 25px; 
+      left: 50%; 
+      transform: translateX(-50%); 
+      transition: opacity 0.2s; 
+    }
+    .modal-btn:hover { opacity: 0.8; }
+    
+    .modal-btn.danger { 
+      background: #ff6b6b; 
+      color: #fff; 
+      bottom: 80px; 
+    }
+    
+    .close-modal { position: absolute; top: 15px; right: 20px; font-size: 24px; color: var(--purple); cursor: pointer; background: none; border: none; }
+
+    /* --- ПОДВАЛ --- */
+    .footer { background: var(--purple-card); padding: 40px 0; margin-top: auto; }
+    .footer-container { display: flex; flex-direction: column; align-items: flex-start; }
+    .footer-logo { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-bottom: 24px; }
+    .footer-nav { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .footer-link { font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 500; color: var(--purple); text-decoration: none; transition: opacity 0.2s; }
+    .footer-link:hover { opacity: 0.7; }
+    .footer-copy { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; color: var(--purple); align-self: flex-end; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-container">
+      <a href="dashbord.html" class="logo"><span class="logo-text">TUTOR<br>SPACE</span></a>
+      <nav class="header-nav">
+        <a href="dashbord.html" class="nav-link">Главная</a>
+        <a href="#" class="nav-link">Ученики</a>
+        <a href="schedule.html" class="nav-link active">Расписание</a>
+        <a href="#" class="nav-link">Пакеты</a>
+        <a href="#" class="nav-link">Библиотека</a>
+      </nav>
+      <div class="header-profile">
+        <div class="avatar" onclick="toggleMenu(event)">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="#7360F9"/><path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="#7360F9"/></svg>
+        </div>
+        <div class="dropdown-menu" id="profileMenu">
+          <a href="teacherprofil.html" class="dropdown-link">Мой профиль</a>
+          <a href="#" class="dropdown-link">Ученики</a>
+          <a href="#" class="dropdown-link">Тариф и оплата</a>
+          <a href="#" class="dropdown-link">Материалы</a>
+          <a href="#" class="dropdown-link">Пригласить друга</a>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-link">Помощь и поддержка</a>
+          <a href="#" class="dropdown-link">Выйти</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <h1 class="page-title">Мое расписание</h1>
+
+      <div class="requests-panel" id="requestsPanel" style="display: none;">
+        <div class="requests-title">Входящие запросы на занятия</div>
+        <div id="requestsList"></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="view-tabs">
+          <button class="tab-btn" onclick="changeView('day', this)">День</button>
+          <button class="tab-btn active" onclick="changeView('week', this)">Неделя</button>
+          <button class="tab-btn" onclick="changeView('month', this)">Месяц</button>
+        </div>
+        
+        <div class="calendar-nav">
+          <button class="nav-arrow" onclick="navigate(-1)">←</button>
+          <div class="current-date-label" id="dateLabel">Загрузка...</div>
+          <button class="nav-arrow" onclick="navigate(1)">→</button>
+        </div>
+      </div>
+
+      <div class="calendar-wrapper">
+        
+        <div class="header-row" id="headerRow">
+          <div class="header-time-spacer"></div>
+          <div class="header-days" id="headerDays"></div>
+        </div>
+
+        <div class="calendar-scroll-container" id="calendarScrollContainer">
+          <div class="time-column" id="timeColumn">
+            <div class="current-time-badge" id="currentTimeBadge">17:23</div>
+          </div>
+          <div class="days-grid" id="daysGrid"></div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Модальное окно -->
+  <div class="modal-overlay" id="taskModal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal()">×</button>
+      <div class="modal-title" id="modalTitle">Новое событие</div>
+      
+      <div class="modal-field" id="typeField">
+        <span>Тип :</span>
+        <select class="modal-select" id="eventType" onchange="toggleEventType()">
+          <option value="lesson">Занятие с учеником</option>
+          <option value="personal">Личное дело</option>
+        </select>
+      </div>
+
+      <div id="lessonFields">
+        <div class="modal-field">
+          <span>Ученик :</span>
+          <select class="modal-select" id="studentInput">
+            <option value="Иванов Иван">Иванов Иван</option>
+            <option value="Смирнова Анна">Смирнова Анна</option>
+            <option value="Петров Петр">Петров Петр</option>
+          </select>
+        </div>
+        <div class="modal-field">
+          <span>Предмет :</span>
+          <select class="modal-select" id="subjectInput">
+            <option value="Математика">Математика</option>
+            <option value="Физика">Физика</option>
+            <option value="Русский язык">Русский язык</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="personalFields" style="display: none;">
+        <div class="modal-field">
+          <span>Название :</span>
+          <input type="text" class="modal-input" id="personalTitle" placeholder="Поход к врачу...">
+        </div>
+      </div>
+      
+      <!-- КАСТОМНЫЕ ИНПУТЫ НАЧАЛА -->
+      <div class="modal-field">
+        <span>Начало :</span>
+        <div style="display: flex; gap: 8px;">
+          <div class="custom-date-wrapper" onclick="toggleDropdown(event, 'startDateDrop')">
+            <div class="custom-date-input" id="startDateDisplay">
+              <span id="startDateText">19.11.2026</span>
+              <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+            </div>
+            <input type="hidden" id="startDate" value="">
+            <div class="custom-dropdown calendar-dropdown" id="startDateDrop"></div>
+          </div>
+          
+          <div class="custom-date-wrapper" onclick="toggleDropdown(event, 'startTimeDrop')">
+            <div class="custom-time-input" id="startTimeDisplay">
+              <span id="startTimeText">10:00</span>
+              <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+            </div>
+            <input type="hidden" id="startTime" value="10:00">
+            <div class="custom-dropdown time-dropdown" id="startTimeDrop"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- КАСТОМНЫЕ ИНПУТЫ КОНЦА -->
+      <div class="modal-field">
+        <span>Конец :</span>
+        <div style="display: flex; gap: 8px;">
+          <div class="custom-date-wrapper" onclick="toggleDropdown(event, 'endDateDrop')">
+            <div class="custom-date-input" id="endDateDisplay">
+              <span id="endDateText">19.11.2026</span>
+              <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/></svg>
+            </div>
+            <input type="hidden" id="endDate" value="">
+            <div class="custom-dropdown calendar-dropdown" id="endDateDrop"></div>
+          </div>
+          
+          <div class="custom-date-wrapper" onclick="toggleDropdown(event, 'endTimeDrop')">
+            <div class="custom-time-input" id="endTimeDisplay">
+              <span id="endTimeText">11:00</span>
+              <svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg>
+            </div>
+            <input type="hidden" id="endTime" value="11:00">
+            <div class="custom-dropdown time-dropdown" id="endTimeDrop"></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="modal-btn danger" id="deleteBtn" style="display: none;" onclick="deleteTask()">Отменить / Удалить</button>
+      <button class="modal-btn" onclick="saveTask()">Сохранить</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <a href="dashbord.html" class="footer-logo"><span class="logo-text">TUTOR<br>SPACE</span></a>
+      <nav class="footer-nav">
+        <a href="#" class="footer-link">Помощь</a>
+        <a href="#" class="footer-link">Поддержка</a>
+        <a href="#" class="footer-link">Настройки аккаунта</a>
+      </nav>
+      <p class="footer-copy">© 2026 TutorSpace. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script>
+    // --- 1. ЛОГИКА ШАПКИ ---
+    function toggleMenu(event) {
+      event.stopPropagation();
+      document.getElementById('profileMenu').classList.toggle('show');
+    }
+    window.onclick = function(event) {
+      const menu = document.getElementById('profileMenu');
+      if (menu.classList.contains('show')) menu.classList.remove('show');
+      
+      // Закрываем все дропдауны при клике вне их
+      document.querySelectorAll('.custom-dropdown').forEach(drop => {
+        if (!drop.parentElement.contains(event.target)) {
+          drop.classList.remove('show');
+        }
+      });
+    }
+
+    // --- 2. ДАННЫЕ ---
+    const timeSlots = [];
+    for (let i = 0; i < 24; i++) {
+        timeSlots.push(`${String(i).padStart(2, '0')}:00`);
+    }
+    
+    let currentView = 'week';
+    let currentDate = new Date(); 
+    let editingTaskId = null;
+    let selectedDateStr = '';
+
+    let incomingRequests = [
+      { id: 101, student: 'Новиков Алексей', subject: 'Математика', date: getFormatDate(new Date()), start: '15:00', duration: 60 }
+    ];
+
+    let tasks = [
+      { id: 1, type: 'lesson', startDate: getFormatDate(currentDate), startTime: '10:00', endDate: getFormatDate(currentDate), endTime: '11:00', student: 'Иванов Иван', subject: 'Математика' },
+      { id: 2, type: 'lesson', startDate: getFormatDate(new Date(currentDate.getTime() + 86400000)), startTime: '14:00', endDate: getFormatDate(new Date(currentDate.getTime() + 86400000)), endTime: '15:30', student: 'Петров Петр', subject: 'Физика' },
+      { id: 3, type: 'personal', startDate: getFormatDate(currentDate), startTime: '13:00', endDate: getFormatDate(currentDate), endTime: '15:00', title: 'Поход к стоматологу' }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderRequests();
+      renderCalendar();
+      startClock();
+    });
+
+    function getFormatDate(date) {
+      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    }
+    
+    function formatDisplayDate(dateStr) {
+      if(!dateStr) return 'Выбрать...';
+      const parts = dateStr.split('-');
+      return `${parts[2]}.${parts[1]}.${parts[0]}`;
+    }
+
+    function changeView(view, btn) {
+      currentView = view;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCalendar();
+    }
+
+    function navigate(direction) {
+      if (currentView === 'day') currentDate.setDate(currentDate.getDate() + direction);
+      else if (currentView === 'week') currentDate.setDate(currentDate.getDate() + (direction * 7));
+      else if (currentView === 'month') currentDate.setMonth(currentDate.getMonth() + direction);
+      renderCalendar();
+    }
+
+    function timeToMinutes(timeStr) {
+      if (!timeStr) return 0;
+      const [h, m] = timeStr.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function minutesToTime(minutes) {
+      let h = Math.floor(minutes / 60);
+      let m = minutes % 60;
+      if (h >= 24) h = h % 24; 
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function renderRequests() {
+      const panel = document.getElementById('requestsPanel');
+      const list = document.getElementById('requestsList');
+      list.innerHTML = '';
+
+      if (incomingRequests.length === 0) {
+        panel.style.display = 'none';
+        return;
+      }
+
+      panel.style.display = 'block';
+      incomingRequests.forEach(req => {
+        const div = document.createElement('div');
+        div.className = 'request-item';
+        div.innerHTML = `
+          <div class="request-info">
+            <strong>${req.student}</strong> хочет записаться на <strong>${req.subject}</strong><br>
+            Дата: ${req.date} в ${req.start} (${req.duration} мин)
+          </div>
+          <div class="request-actions">
+            <button class="req-btn btn-approve" onclick="approveRequest(${req.id})">Одобрить</button>
+            <button class="req-btn btn-reject" onclick="rejectRequest(${req.id})">Отклонить</button>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function approveRequest(id) {
+      const req = incomingRequests.find(r => r.id === id);
+      if (req) {
+        tasks.push({
+          id: Date.now(),
+          type: 'lesson',
+          startDate: req.date,
+          startTime: req.start,
+          endDate: req.date,
+          endTime: minutesToTime(timeToMinutes(req.start) + req.duration),
+          student: req.student,
+          subject: req.subject
+        });
+        incomingRequests = incomingRequests.filter(r => r.id !== id);
+        renderRequests();
+        renderCalendar();
+      }
+    }
+
+    function rejectRequest(id) {
+      incomingRequests = incomingRequests.filter(r => r.id !== id);
+      renderRequests();
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const hours = now.getHours();
+      const minutes = now.getMinutes();
+      const timeStr = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+      
+      const topPos = (hours * 60 + minutes) * (70 / 60); 
+
+      const badge = document.getElementById('currentTimeBadge');
+      if (badge) {
+        badge.textContent = timeStr;
+        badge.style.top = `${topPos}px`;
+        badge.style.display = 'block';
+      }
+
+      const todayLine = document.getElementById('todayLine');
+      if (todayLine) {
+        todayLine.style.top = `${topPos}px`;
+        todayLine.style.display = 'block';
+      }
+    }
+
+    function startClock() {
+      setInterval(updateClock, 60000); 
+      updateClock();
+    }
+
+    function renderCalendar() {
+      const timeCol = document.getElementById('timeColumn');
+      const daysGrid = document.getElementById('daysGrid');
+      const headerDays = document.getElementById('headerDays');
+      const dateLabel = document.getElementById('dateLabel');
+      const scrollContainer = document.getElementById('calendarScrollContainer');
+
+      timeCol.innerHTML = '<div class="current-time-badge" id="currentTimeBadge">17:23</div>';
+      daysGrid.innerHTML = '';
+      headerDays.innerHTML = '';
+      daysGrid.className = 'days-grid'; 
+      
+      // ================= МЕСЯЦ =================
+      if (currentView === 'month') {
+        timeCol.style.display = 'none';
+        document.getElementById('headerRow').style.display = 'none';
+        daysGrid.classList.add('month-grid'); 
+
+        const monthNames = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+        dateLabel.textContent = `${monthNames[currentDate.getMonth()]} ${currentDate.getFullYear()}`;
+        
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        
+        let startOffset = firstDay === 0 ? 6 : firstDay - 1;
+        for (let i = 0; i < startOffset; i++) {
+          const empty = document.createElement('div');
+          daysGrid.appendChild(empty);
+        }
+        
+        for (let d = 1; d <= daysInMonth; d++) {
+          const cell = document.createElement('div');
+          cell.className = 'month-cell';
+          
+          const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          if (getFormatDate(new Date()) === dateStr) cell.classList.add('today');
+          
+          const dayTasks = tasks.filter(t => t.startDate === dateStr || t.endDate === dateStr);
+          
+          let html = `<div class="month-date">${d}</div>`;
+          dayTasks.forEach(t => {
+             if (t.type === 'lesson') {
+                 html += `<div class="month-task-mini lesson">${t.startTime} ${t.student}</div>`;
+             } else {
+                 html += `<div class="month-task-mini personal">${t.startTime} ${t.title}</div>`;
+             }
+          });
+
+          cell.innerHTML = html;
+          cell.onclick = () => openModal(year, month + 1, d, "09:00");
+          daysGrid.appendChild(cell);
+        }
+        return;
+      }
+
+  
+      timeCol.style.display = 'block';
+      document.getElementById('headerRow').style.display = 'flex';
+
+      timeSlots.forEach(time => {
+        const label = document.createElement('div');
+        label.className = 'time-slot-label';
+        label.textContent = time;
+        timeCol.appendChild(label);
+      });
+
+      let datesToRender = [];
+      if (currentView === 'day') {
+        datesToRender = [new Date(currentDate)];
+        dateLabel.textContent = `${currentDate.getDate()} ${getMonthName(currentDate.getMonth())} ${currentDate.getFullYear()}`;
+        daysGrid.classList.add('view-day'); 
+        headerDays.style.gridTemplateColumns = '1fr';
+      } else if (currentView === 'week') {
+        let dayOfWeek = currentDate.getDay();
+        let diff = currentDate.getDate() - dayOfWeek + (dayOfWeek === 0 ? -6 : 1); 
+        let monday = new Date(currentDate); monday.setDate(diff);
+        
+        for (let i = 0; i < 7; i++) {
+            let d = new Date(monday); d.setDate(monday.getDate() + i);
+            datesToRender.push(d);
+        }
+        let startStr = `${datesToRender[0].getDate()}`;
+        let endStr = `${datesToRender[6].getDate()} ${getMonthName(datesToRender[6].getMonth())}`;
+        dateLabel.textContent = `${startStr} – ${endStr}`;
+        daysGrid.style.gridTemplateColumns = 'repeat(7, 1fr)';
+        headerDays.style.gridTemplateColumns = 'repeat(7, 1fr)';
+      }
+
+      const daysOfWeek = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+      const todayStr = getFormatDate(new Date());
+
+      datesToRender.forEach(date => {
+        const dateStr = getFormatDate(date);
+        
+        const dayCol = document.createElement('div');
+        dayCol.className = 'day-column';
+        if (dateStr === todayStr) dayCol.classList.add('today');
+
+        const header = document.createElement('div');
+        header.className = 'day-header';
+        header.textContent = `${daysOfWeek[date.getDay()]} · ${date.getDate()} ${getMonthName(date.getMonth())}`;
+        headerDays.appendChild(header);
+
+        const slotsContainer = document.createElement('div');
+        slotsContainer.className = 'day-slots';
+
+        timeSlots.forEach(time => {
+          const slotBg = document.createElement('div');
+          slotBg.className = 'slot-bg';
+          slotBg.onclick = () => openModal(date.getFullYear(), date.getMonth() + 1, date.getDate(), time);
+          slotsContainer.appendChild(slotBg);
+        });
+
+        tasks.forEach(task => {
+          let isStartDay = task.startDate === dateStr;
+          let isEndDay = task.endDate === dateStr;
+          let isMiddleDay = (task.startDate < dateStr && task.endDate > dateStr);
+
+          if (isStartDay || isEndDay || isMiddleDay) {
+            const taskCard = document.createElement('div');
+            taskCard.className = `task-card ${task.type === 'personal' ? 'personal' : 'lesson'}`;
+            
+            let startMin = 0;
+            let endMin = 24 * 60;
+
+            if (isStartDay) startMin = timeToMinutes(task.startTime);
+            if (isEndDay) endMin = timeToMinutes(task.endTime);
+            if (isStartDay && isEndDay) endMin = timeToMinutes(task.endTime); 
+
+            const pxPerMin = 70 / 60; 
+            const topOffset = startMin * pxPerMin; 
+            const height = (endMin - startMin) * pxPerMin - 4;
+            
+            taskCard.style.top = `${topOffset}px`; 
+            taskCard.style.height = `${Math.max(height, 20)}px`; 
+            
+            let displayStart = isStartDay ? task.startTime : "00:00";
+            let displayEnd = isEndDay ? task.endTime : "24:00";
+            
+            if (task.type === 'personal') {
+               taskCard.innerHTML = `
+                <div class="task-time">${displayStart} - ${displayEnd}</div>
+                <div class="task-title">${task.title}</div>
+                <div class="task-subtitle">Занято</div>
+              `;
+            } else {
+               taskCard.innerHTML = `
+                <div class="task-time">${displayStart} - ${displayEnd}</div>
+                <div class="task-title">${task.student}</div>
+                <div class="task-subtitle">${task.subject}</div>
+              `;
+            }
+            
+            taskCard.onclick = (e) => { e.stopPropagation(); openModalForEdit(task); };
+            slotsContainer.appendChild(taskCard);
+          }
+        });
+
+        if (dateStr === todayStr) {
+          const todayLine = document.createElement('div');
+          todayLine.className = 'current-time-line';
+          todayLine.id = 'todayLine';
+          slotsContainer.appendChild(todayLine);
+        }
+
+        dayCol.appendChild(slotsContainer);
+        daysGrid.appendChild(dayCol);
+      });
+
+      updateClock();
+
+      setTimeout(() => {
+        const now = new Date();
+        let scrollHour = now.getHours();
+        if (scrollHour < 6) scrollHour = 8; 
+        scrollContainer.scrollTop = scrollHour * 70; 
+      }, 50);
+    }
+
+    function getMonthName(monthIndex) {
+      const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+      return months[monthIndex];
+    }
+
+    function toggleEventType() {
+      const type = document.getElementById('eventType').value;
+      document.getElementById('lessonFields').style.display = type === 'lesson' ? 'block' : 'none';
+      document.getElementById('personalFields').style.display = type === 'personal' ? 'block' : 'none';
+    }
+    
+    // Открытие/закрытие
+    function toggleDropdown(event, id) {
+      event.stopPropagation();
+      const drop = document.getElementById(id);
+      const isOpen = drop.classList.contains('show');
+      
+      // Закрываем все остальные
+      document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('show'));
+      
+      if (!isOpen) {
+        drop.classList.add('show');
+        if (id.includes('Date')) {
+          renderCalendarDropdown(id);
+        } else {
+          renderTimeDropdown(id);
+        }
+      }
+    }
+
+    // Отрисовка календаря в дропдауне
+    function renderCalendarDropdown(dropId) {
+      const inputId = dropId.replace('Drop', '');
+      const currentInputValue = document.getElementById(inputId).value;
+      let viewDate = currentInputValue ? new Date(currentInputValue) : new Date();
+      
+      const drop = document.getElementById(dropId);
+      
+      function drawCal(date) {
+        const year = date.getFullYear();
+        const month = date.getMonth();
+        
+        const monthNames = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+        
+        let html = `
+          <div class="calendar-header-ui">
+            <button type="button" onclick="changeDropMonth(event, '${dropId}', -1)">←</button>
+            <span>${monthNames[month]} ${year}</span>
+            <button type="button" onclick="changeDropMonth(event, '${dropId}', 1)">→</button>
+          </div>
+          <div class="calendar-days">
+            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span>
+        `;
+        
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        let startOffset = firstDay === 0 ? 6 : firstDay - 1;
+        
+        for (let i = 0; i < startOffset; i++) {
+          html += `<div></div>`;
+        }
+        
+        const todayStr = getFormatDate(new Date());
+        
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          let classes = 'calendar-day';
+          if (dateStr === currentInputValue) classes += ' selected';
+          if (dateStr === todayStr) classes += ' today-ui';
+          
+          // ЗАПРЕТ ПРОШЛЫХ ДАТ
+          if (dateStr < todayStr) classes += ' disabled';
+          
+          html += `<div class="${classes}" onclick="selectDate(event, '${dropId}', '${dateStr}')">${d}</div>`;
+        }
+        
+        html += `</div>`;
+        drop.innerHTML = html;
+      }
+      
+      drawCal(viewDate);
+      
+      // Сохраняем состояние текущего месяца в data-атрибуте
+      drop.dataset.viewDate = getFormatDate(viewDate);
+    }
+
+    function changeDropMonth(event, dropId, dir) {
+      event.stopPropagation();
+      const drop = document.getElementById(dropId);
+      let viewDate = new Date(drop.dataset.viewDate);
+      viewDate.setMonth(viewDate.getMonth() + dir);
+      drop.dataset.viewDate = getFormatDate(viewDate);
+      
+      // Перерисовка
+      renderCalendarDropdown(dropId);
+      drop.classList.add('show');
+    }
+
+    function selectDate(event, dropId, dateStr) {
+      event.stopPropagation();
+      const inputId = dropId.replace('Drop', '');
+      document.getElementById(inputId).value = dateStr;
+      
+      const displayId = inputId + 'Text';
+      document.getElementById(displayId).textContent = formatDisplayDate(dateStr);
+      
+      document.getElementById(dropId).classList.remove('show');
+    }
+
+    // Отрисовка времени в дропдауне (с шагом 15 минут)
+    function renderTimeDropdown(dropId) {
+      const inputId = dropId.replace('Drop', '');
+      const currentVal = document.getElementById(inputId).value;
+      const drop = document.getElementById(dropId);
+      
+      let html = '';
+      for (let i = 0; i < 24; i++) {
+        for (let m = 0; m < 60; m += 15) { // Шаг 15 минут
+          const timeStr = `${String(i).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+          let classes = 'time-item';
+          if (timeStr === currentVal) classes += ' selected';
+          html += `<div class="${classes}" onclick="selectTime(event, '${dropId}', '${timeStr}')">${timeStr}</div>`;
+        }
+      }
+      drop.innerHTML = html;
+      
+      // Автоскролл к выбранному времени
+      setTimeout(() => {
+        const selected = drop.querySelector('.selected');
+        if(selected) selected.scrollIntoView({ block: "center" });
+      }, 10);
+    }
+
+    function selectTime(event, dropId, timeStr) {
+      event.stopPropagation();
+      const inputId = dropId.replace('Drop', '');
+      document.getElementById(inputId).value = timeStr;
+      
+      const displayId = inputId + 'Text';
+      document.getElementById(displayId).textContent = timeStr;
+      
+      document.getElementById(dropId).classList.remove('show');
+      
+      // АВТО-ВРЕМЯ (+1 час)
+      if (inputId === 'startTime') {
+        const [h, m] = timeStr.split(':').map(Number);
+        const endH = (h + 1) % 24;
+        const endTimeStr = `${String(endH).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+        
+        document.getElementById('endTime').value = endTimeStr;
+        document.getElementById('endTimeText').textContent = endTimeStr;
+        
+        // Если перешли через полночь, меняем дату конца
+        if (h === 23) {
+           let startDateVal = document.getElementById('startDate').value;
+           if (startDateVal) {
+               let nextDay = new Date(startDateVal);
+               nextDay.setDate(nextDay.getDate() + 1);
+               const nextDayStr = getFormatDate(nextDay);
+               document.getElementById('endDate').value = nextDayStr;
+               document.getElementById('endDateText').textContent = formatDisplayDate(nextDayStr);
+           }
+        }
+      }
+    }
+
+    function openModal(year, month, day, time) {
+      editingTaskId = null;
+      selectedDateStr = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      
+      document.getElementById('modalTitle').textContent = 'Добавить событие';
+      document.getElementById('deleteBtn').style.display = 'none';
+      document.getElementById('eventType').value = 'lesson';
+      toggleEventType();
+      
+      document.getElementById('startDate').value = selectedDateStr;
+      document.getElementById('startDateText').textContent = formatDisplayDate(selectedDateStr);
+      document.getElementById('startTime').value = time;
+      document.getElementById('startTimeText').textContent = time;
+      
+      // АВТО-ВРЕМЯ
+      const [h, m] = time.split(':').map(Number);
+      const endH = (h + 1) % 24;
+      
+      let endDateStr = selectedDateStr;
+      if (h === 23) {
+         const nextDay = new Date(year, month - 1, day + 1);
+         endDateStr = getFormatDate(nextDay);
+      }
+      
+      document.getElementById('endDate').value = endDateStr;
+      document.getElementById('endDateText').textContent = formatDisplayDate(endDateStr);
+      
+      const endTimeStr = `${String(endH).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      document.getElementById('endTime').value = endTimeStr;
+      document.getElementById('endTimeText').textContent = endTimeStr;
+      
+      document.getElementById('personalTitle').value = '';
+      
+      document.getElementById('taskModal').classList.add('show');
+    }
+
+    function openModalForEdit(task) {
+      editingTaskId = task.id;
+      selectedDateStr = task.startDate;
+      
+      document.getElementById('modalTitle').textContent = 'Редактировать';
+      document.getElementById('deleteBtn').style.display = 'block';
+      document.getElementById('eventType').value = task.type;
+      toggleEventType();
+      
+      if (task.type === 'lesson') {
+        document.getElementById('studentInput').value = task.student;
+        document.getElementById('subjectInput').value = task.subject;
+      } else {
+        document.getElementById('personalTitle').value = task.title;
+      }
+      
+      document.getElementById('startDate').value = task.startDate;
+      document.getElementById('startDateText').textContent = formatDisplayDate(task.startDate);
+      document.getElementById('startTime').value = task.startTime;
+      document.getElementById('startTimeText').textContent = task.startTime;
+      
+      document.getElementById('endDate').value = task.endDate;
+      document.getElementById('endDateText').textContent = formatDisplayDate(task.endDate);
+      document.getElementById('endTime').value = task.endTime;
+      document.getElementById('endTimeText').textContent = task.endTime;
+      
+      document.getElementById('taskModal').classList.add('show');
+    }
+
+    function closeModal() { 
+      document.getElementById('taskModal').classList.remove('show'); 
+      document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('show'));
+    }
+
+    function deleteTask() {
+      if (editingTaskId) {
+        tasks = tasks.filter(t => t.id !== editingTaskId);
+        closeModal();
+        renderCalendar();
+      }
+    }
+
+    function saveTask() {
+      const type = document.getElementById('eventType').value;
+      const startDate = document.getElementById('startDate').value;
+      const startTime = document.getElementById('startTime').value;
+      const endDate = document.getElementById('endDate').value;
+      const endTime = document.getElementById('endTime').value;
+
+      if (!startDate || !endDate) {
+        alert("Укажите даты начала и конца.");
+        return;
+      }
+
+      const newTask = {
+        id: editingTaskId || Date.now(),
+        type: type,
+        startDate: startDate,
+        startTime: startTime,
+        endDate: endDate,
+        endTime: endTime
+      };
+
+      if (type === 'lesson') {
+        newTask.student = document.getElementById('studentInput').value;
+        newTask.subject = document.getElementById('subjectInput').value;
+      } else {
+        newTask.title = document.getElementById('personalTitle').value || 'Личное дело';
+      }
+
+      if (editingTaskId) {
+        const idx = tasks.findIndex(t => t.id === editingTaskId);
+        tasks[idx] = newTask;
+      } else {
+        tasks.push(newTask);
+      }
+      
+      closeModal();
+      renderCalendar();
+    }
+  </script>
+</body>
+</html>
