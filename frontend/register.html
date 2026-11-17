@@ -152,21 +152,23 @@
     }
   </style>
 </head>
+
 <body>
 
   <div class="register-card">
     <h1>TUTOR SPACE</h1>
     
     <form id="registerForm">
-      <input type="email" name="email" class="input-field" placeholder="Почта" required />
-      <input type="password" name="password" class="input-field" placeholder="Пароль" required />
-      <input type="text" name="username" class="input-field" placeholder="Имя пользователя" required />
+      <input type="email" id="email" name="email" class="input-field" placeholder="Почта" required />
+      <input type="password" id="password" name="password" class="input-field" placeholder="Пароль" required />
+      <input type="text" id="username" name="username" class="input-field" placeholder="Имя пользователя" required />
 
       <div class="role-buttons">
+        <!-- Скрытое поле для хранения роли (по умолчанию student) -->
         <input type="hidden" id="selectedRole" value="student">
         
-        <button type="button" class="role-btn active" id="btn-student" onclick="selectRole('student')">Ученик</button>
-        <button type="button" class="role-btn" id="btn-teacher" onclick="selectRole('teacher')">Преподаватель</button>
+        <button type="button" class="role-btn active" id="btn-student" onclick="selectRole('student', this)">Ученик</button>
+        <button type="button" class="role-btn" id="btn-teacher" onclick="selectRole('tutor', this)">Преподаватель</button>
       </div>
 
       <label class="agreement-label">
@@ -178,34 +180,59 @@
     </form>
   </div>
 
+  <!-- СКРИПТЫ -->
   <script>
-    function selectRole(role) {
-      document.getElementById('btn-student').classList.remove('active');
-      document.getElementById('btn-teacher').classList.remove('active');
+    // Функция переключения ролей (Визуал + запись в скрытое поле)
+    function selectRole(role, btnElement) {
+      // Записываем выбранную роль (student или tutor) в скрытое поле
       document.getElementById('selectedRole').value = role;
-
-      if (role === 'student') {
-        document.getElementById('btn-student').classList.add('active');
-      } else {
-        document.getElementById('btn-teacher').classList.add('active');
-      }
+      
+      // Убираем класс active у всех кнопок
+      document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+      
+      // Добавляем класс active на нажатую кнопку
+      btnElement.classList.add('active');
     }
 
-    document.getElementById('registerForm').addEventListener('submit', function(e) {
-      e.preventDefault();
+    // Обработка отправки формы
+    document.getElementById('registerForm').addEventListener('submit', async function(e) {
+      e.preventDefault(); // Останавливаем перезагрузку страницы
 
+      // Собираем данные
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const username = document.getElementById('username').value;
       const role = document.getElementById('selectedRole').value;
 
-      // Если это преподаватель — на его дашборд
-      if (role === 'teacher') {
-        window.location.href = 'dashboard.html';
-      } 
-      // Если ученик — на его дашборд
-      else {
-        window.location.href = 'student_dashboard.html';
+      try {
+        // Отправляем запрос на наш Django-сервер
+        const response = await fetch('http://127.0.0.1:8000/api/auth/register/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            email: email,
+            password: password,
+            first_name: username,
+            role: role
+          })
+        });
+
+        if (response.ok) {
+          alert('Регистрация прошла успешно! Сейчас перенаправим на вход.');
+          window.location.href = 'index.html'; // Переход на страницу входа
+        } else {
+          // Если ошибка (например, такой email уже есть)
+          const errorData = await response.json();
+          console.error(errorData);
+          alert('Ошибка при регистрации: ' + JSON.stringify(errorData));
+        }
+      } catch (error) {
+        console.error(error);
+        alert('Ошибка сети. Убедись, что сервер Django запущен (py manage.py runserver).');
       }
     });
   </script>
-
 </body>
 </html>

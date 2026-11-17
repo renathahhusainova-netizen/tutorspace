@@ -433,6 +433,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <header class="header">
@@ -598,22 +599,139 @@
     </div>
   </footer>
 
-  <!-- Скрипт для работы меню -->
+   <!-- СКРИПТ ДЛЯ РАБОТЫ ДАШБОРДА -->
   <script>
+    // --- 1. Логика выпадающего меню (твоя старая логика) ---
     function toggleMenu(event) {
-      // Останавливаем всплытие события, чтобы клик по аватарке не закрывал меню сразу же
       event.stopPropagation();
       const menu = document.getElementById('profileMenu');
       menu.classList.toggle('show');
     }
 
-    // Закрываем меню, если кликнули в любое другое место на странице
     window.onclick = function(event) {
       const menu = document.getElementById('profileMenu');
       if (menu.classList.contains('show')) {
         menu.classList.remove('show');
       }
     }
+
+    // --- 2. Логика связи с бэкендом ---
+    document.addEventListener('DOMContentLoaded', async () => {
+      const token = localStorage.getItem('token');
+      const role = localStorage.getItem('role');
+      const userName = localStorage.getItem('user_name');
+
+      // Если токена нет — на страницу входа
+         if (token === 'undefined' || token === null || token === '') {
+          alert('Пожалуйста, войдите заново. Токен устарел.');
+          localStorage.clear();
+          window.location.href = 'index.html';
+          return;
+      }
+
+            // Если зашел ученик — выкидываем его
+      if (role !== 'tutor' && role !== 'admin') {
+        alert('Это страница преподавателя. Вы вошли как ученик.');
+        window.location.href = 'index.html'; 
+        return;
+      }
+
+      // Подставляем имя преподавателя
+      const greetingTitle = document.querySelector('.greeting-title');
+      if (greetingTitle && userName) {
+        greetingTitle.textContent = `Привет, ${userName}`;
+      }
+
+      // Делаем кнопку "Выйти" рабочей
+      document.querySelectorAll('.dropdown-link').forEach(link => {
+        if (link.textContent.trim() === 'Выйти') {
+          link.addEventListener('click', (e) => {
+            e.preventDefault();
+            localStorage.clear(); // Удаляем токен
+            window.location.href = 'index.html';
+          });
+        }
+      });
+
+      // --- 3. Загружаем реальное расписание из базы ---
+      try {
+        const response = await fetch('http://127.0.0.1:8000/api/schedule/lessons/', {
+          method: 'GET',
+          headers: {
+                        'Authorization': `Token ${token}`,  // <--- ПРОВЕРЬ ЭТУ СТРОКУ
+            'Content-Type': 'application/json'
+          }
+        });
+
+        // Если сервер вернул 403, значит токен не подошел
+        if (response.status === 403) {
+          console.log("Токен не подошел. Удаляем и выкидываем на вход.");
+          localStorage.clear();
+          window.location.href = 'index.html';
+          return;
+        }
+
+        if (response.ok) {
+          const lessons = await response.json();
+          console.log("Занятия загружены:", lessons); // Посмотрим в консоли, что пришло
+          
+          // Тут твой код обновления статистики и таймера...
+        }
+      } catch (error) {
+        console.error("Ошибка сети:", error);
+      }
+    });
+
+          // Обновляем статистику (пока просто считаем общее количество занятий)
+          const statValues = document.querySelectorAll('.stat-value');
+          if (statValues.length >= 2) {
+             statValues[1].textContent = lessons.length; // Второй блок (занятий)
+          }
+
+          // Ищем ближайшее занятие для таймера
+          if (lessons.length > 0) {
+            // Берем первое занятие из списка (оно уже отсортировано по времени)
+            const nextLesson = lessons[0];
+            const lessonDate = new Date(nextLesson.starts_at);
+            
+            // Меняем заголовок таймера
+            const timerHeader = document.querySelector('.timer-header');
+            if (timerHeader) {
+              timerHeader.textContent = `Урок с ${nextLesson.student ? nextLesson.student.first_name : 'учеником'}`;
+            }
+
+            // Функция для обновления таймера каждую секунду
+            function updateTimer() {
+              const now = new Date();
+              const diff = lessonDate - now;
+
+              if (diff <= 0) {
+                document.querySelectorAll('.timer-number')[0].textContent = '0';
+                document.querySelectorAll('.timer-number')[1].textContent = '00';
+                document.querySelectorAll('.timer-number')[2].textContent = '00';
+                return;
+              }
+
+              const hours = Math.floor(diff / (1000 * 60 * 60));
+              const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+              const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+              // Выводим на экран (с добавлением нуля, если число меньше 10)
+              const timerNums = document.querySelectorAll('.timer-number');
+              timerNums[0].textContent = hours;
+              timerNums[1].textContent = minutes < 10 ? '0' + minutes : minutes;
+              timerNums[2].textContent = seconds < 10 ? '0' + seconds : seconds;
+            }
+
+            // Запускаем таймер сразу и обновляем каждую секунду
+            updateTimer();
+            setInterval(updateTimer, 1000);
+          }
+        }
+      } catch (error) {
+        console.error("Ошибка при загрузке расписания:", error);
+      }
+    });
   </script>
 
 </body>
