@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
@@ -435,12 +435,12 @@
   <header class="header">
     <div class="container header-container">
       
-      <a href="dashbord.html" class="logo">
+      <a href="dashboard.html" class="logo">
         <span class="logo-text">TUTOR<br>SPACE</span>
       </a>
       
       <nav class="header-nav">
-        <a href="dashbord.html" class="nav-link active">Главная</a>
+        <a href="dashboard.html" class="nav-link active">Главная</a>
         <a href="#" class="nav-link">Ученики</a>
         <a href="#" class="nav-link">Календарь</a>
         <a href="#" class="nav-link">Пакеты</a>
@@ -456,18 +456,14 @@
         </div>
 
         <div class="dropdown-menu" id="profileMenu">
-          <!-- Добавлен onclick для гарантированного перехода -->
-          <a href="teacherprofil.html" class="dropdown-link" onclick="window.location.href='teacherprofil.html'; return false;">Мой профиль</a>
-          
+          <a href="teacherprofil.html" class="dropdown-link">Мой профиль</a>
           <a href="#" class="dropdown-link">Ученики</a>
           <a href="#" class="dropdown-link">Тариф и оплата</a>
           <a href="#" class="dropdown-link">Материалы</a>
           <a href="#" class="dropdown-link">Пригласить друга</a>
-          
           <div class="dropdown-divider"></div>
-          
           <a href="#" class="dropdown-link">Помощь и поддержка</a>
-          <a href="#" class="dropdown-link">Выйти</a>
+          <a href="#" class="dropdown-link" id="logoutBtn">Выйти</a> <!-- Добавили ID -->
         </div>
       </div>
     </div>
@@ -480,24 +476,24 @@
       <p class="greeting-subtitle">Ближайшие события</p>
 
       <div class="timer-card">
-        <div class="timer-header">Урок по (предмету) с (именем ученика)</div>
+        <div class="timer-header" id="timer-title">Урок по (предмету) с (именем ученика)</div>
         
         <div class="timer-digits">
           <div class="timer-unit">
             <div class="timer-square">
-              <span class="timer-number">2</span>
+              <span class="timer-number" id="timer-hours">0</span>
             </div>
             <span class="timer-label">часа (ов)</span>
           </div>
           <div class="timer-unit">
             <div class="timer-square">
-              <span class="timer-number">48</span>
+              <span class="timer-number" id="timer-minutes">00</span>
             </div>
             <span class="timer-label">минут</span>
           </div>
           <div class="timer-unit">
             <div class="timer-square">
-              <span class="timer-number">28</span>
+              <span class="timer-number" id="timer-seconds">00</span>
             </div>
             <span class="timer-label">секунд</span>
           </div>
@@ -562,15 +558,15 @@
       <h2 class="stats-title">Краткая статистика</h2>
       <div class="stats-card">
         <div class="stat-item">
-          <span class="stat-value">(15)</span>
+          <span class="stat-value" id="stat-students">0</span>
           <span class="stat-label">учеников</span>
         </div>
         <div class="stat-item">
-          <span class="stat-value">(45)</span>
+          <span class="stat-value" id="stat-lessons">0</span>
           <span class="stat-label">занятий</span>
         </div>
         <div class="stat-item">
-          <span class="stat-value">(105)</span>
+          <span class="stat-value" id="stat-hours">0</span>
           <span class="stat-label">часов</span>
         </div>
       </div>
@@ -581,7 +577,7 @@
   <footer class="footer">
     <div class="container footer-container">
       
-      <a href="dashbord.html" class="footer-logo">
+      <a href="dashboard.html" class="footer-logo">
         <span class="logo-text">TUTOR<br>SPACE</span>
       </a>
       
@@ -596,6 +592,7 @@
   </footer>
 
   <script>
+    // --- Логика меню ---
     function toggleMenu(event) {
       event.stopPropagation();
       const menu = document.getElementById('profileMenu');
@@ -608,6 +605,103 @@
         menu.classList.remove('show');
       }
     }
+
+    // --- Логика дашборда ---
+    document.addEventListener('DOMContentLoaded', async () => {
+      const token = localStorage.getItem('token');
+      const role = localStorage.getItem('role');
+      const userName = localStorage.getItem('user_name');
+
+      // Проверка на вход
+      if (!token) {
+        window.location.href = 'index.html'; 
+        return;
+      }
+
+      // Если зашел ученик — перенаправляем на его страницу
+      if (role === 'student') {
+        window.location.href = 'student_dashboard.html'; 
+        return;
+      }
+
+      // Подставляем имя
+      const greetingTitle = document.querySelector('.greeting-title');
+      if (greetingTitle && userName) {
+        greetingTitle.textContent = `Привет, ${userName}`;
+      }
+
+      // Кнопка Выйти
+      document.getElementById('logoutBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.clear();
+        window.location.href = 'index.html';
+      });
+
+      // Загрузка расписания
+      try {
+        const response = await fetch('http://127.0.0.1:8000/api/schedule/lessons/', {
+          method: 'GET',
+          headers: {
+            'Authorization': `Token ${token}`,
+            'Content-Type': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          const lessons = await response.json();
+          
+          // Выводим количество занятий
+          document.getElementById('stat-lessons').textContent = lessons.length;
+          
+          // Считаем количество часов
+          let totalHours = 0;
+          lessons.forEach(lesson => {
+            const start = new Date(lesson.starts_at);
+            const end = new Date(lesson.ends_at);
+            totalHours += (end - start) / (1000 * 60 * 60);
+          });
+          document.getElementById('stat-hours').textContent = Math.round(totalHours);
+
+          // Ищем ближайшее занятие
+          if (lessons.length > 0) {
+            const nextLesson = lessons[0]; // Первое по дате
+            const lessonDate = new Date(nextLesson.starts_at);
+            
+            document.getElementById('timer-title').textContent = `Урок с ${nextLesson.student ? nextLesson.student.first_name : 'учеником'}`;
+
+            function updateTimer() {
+              const now = new Date();
+              const diff = lessonDate - now;
+
+              if (diff <= 0) {
+                document.getElementById('timer-hours').textContent = '0';
+                document.getElementById('timer-minutes').textContent = '00';
+                document.getElementById('timer-seconds').textContent = '00';
+                return;
+              }
+
+              const hours = Math.floor(diff / (1000 * 60 * 60));
+              const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+              const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+              document.getElementById('timer-hours').textContent = hours;
+              document.getElementById('timer-minutes').textContent = minutes < 10 ? '0' + minutes : minutes;
+              document.getElementById('timer-seconds').textContent = seconds < 10 ? '0' + seconds : seconds;
+            }
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
+          }
+        } else if (response.status === 403) {
+          // Если токен протух
+          alert('Сессия истекла. Войдите заново.');
+          localStorage.clear();
+          window.location.href = 'index.html';
+        }
+      } catch (error) {
+        console.error("Ошибка при загрузке расписания:", error);
+      }
+    });
   </script>
 
 </body>

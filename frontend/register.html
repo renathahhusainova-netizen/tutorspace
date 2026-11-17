@@ -157,16 +157,18 @@
   <div class="register-card">
     <h1>TUTOR SPACE</h1>
     
+    <!-- ДОБАВИЛ ID ПОЛЯМ, ЧТОБЫ СКРИПТ МОГ ИХ ПРОЧИТАТЬ -->
     <form id="registerForm">
-      <input type="email" name="email" class="input-field" placeholder="Почта" required />
-      <input type="password" name="password" class="input-field" placeholder="Пароль" required />
-      <input type="text" name="username" class="input-field" placeholder="Имя пользователя" required />
+      <input type="email" id="email" name="email" class="input-field" placeholder="Почта" required />
+      <input type="password" id="password" name="password" class="input-field" placeholder="Пароль" required />
+      <input type="text" id="username" name="username" class="input-field" placeholder="Имя пользователя" required />
 
       <div class="role-buttons">
         <input type="hidden" id="selectedRole" value="student">
         
         <button type="button" class="role-btn active" id="btn-student" onclick="selectRole('student')">Ученик</button>
-        <button type="button" class="role-btn" id="btn-teacher" onclick="selectRole('teacher')">Преподаватель</button>
+        <!-- ИСПРАВИЛ teacher НА tutor, ЧТОБЫ БАЗА ПОНИМАЛА РОЛЬ -->
+        <button type="button" class="role-btn" id="btn-teacher" onclick="selectRole('tutor')">Преподаватель</button>
       </div>
 
       <label class="agreement-label">
@@ -191,18 +193,40 @@
       }
     }
 
-    document.getElementById('registerForm').addEventListener('submit', function(e) {
+    // ЗАМЕНИЛ ТЕСТОВЫЙ ПЕРЕХОД НА РЕАЛЬНУЮ ОТПРАВКУ В БАЗУ
+    document.getElementById('registerForm').addEventListener('submit', async function(e) {
       e.preventDefault();
 
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const username = document.getElementById('username').value;
       const role = document.getElementById('selectedRole').value;
 
-      // Если это преподаватель — на его дашборд
-      if (role === 'teacher') {
-        window.location.href = 'dashboard.html';
-      } 
-      // Если ученик — на его дашборд
-      else {
-        window.location.href = 'student_dashboard.html';
+      try {
+        // Отправляем данные на твой Django сервер
+        const response = await fetch('http://127.0.0.1:8000/api/auth/register/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            email: email,
+            password: password,
+            first_name: username, // Используем имя пользователя как имя
+            role: role
+          })
+        });
+
+        if (response.ok) {
+          alert('Регистрация прошла успешно! Теперь войдите.');
+          window.location.href = 'index.html'; // Перенаправляем на страницу входа
+        } else {
+          const err = await response.json();
+          console.error(err);
+          alert('Ошибка регистрации. Проверьте, возможно такой email уже существует.');
+        }
+      } catch (error) {
+        alert('Сервер выключен. Включите Django!');
       }
     });
   </script>

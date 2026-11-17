@@ -29,7 +29,8 @@
     <section class="login-card" aria-labelledby="page-title">
       <h1 class="login-title" id="page-title">TUTOR SPACE</h1>
 
-      <form action="#" method="post" class="login-form" id="loginForm">
+      <!-- Убрал action="#" и method="post", чтобы страница не перезагружалась -->
+      <form class="login-form" id="loginForm">
         
         <!-- Поле Почты -->
         <input
@@ -64,19 +65,53 @@
   </main>
 
   <script>
-    document.getElementById('loginForm').addEventListener('submit', function(e) {
-      e.preventDefault(); 
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault(); // Останавливаем перезагрузку страницы
       
-      // Получаем то, что ввели в поле "Почта"
-      const emailValue = document.getElementById('email').value.toLowerCase();
+      // Получаем данные из полей
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
 
-      // Проверка для теста: если ввели слово "student", идем на страницу ученика
-      if (emailValue === 'student') {
-        window.location.href = 'student_dashboard.html';
-      } 
-      // В остальных случаях идем на страницу преподавателя
-      else {
-        window.location.href = 'dashboard.html';
+      try {
+        // Отправляем запрос на твой Django-сервер
+        const response = await fetch('http://127.0.0.1:8000/api/auth/login/', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            email: email,
+            password: password
+          })
+        });
+
+        if (response.ok) {
+          // Если пароль верный, получаем ответ от сервера
+          const result = await response.json();
+          
+          // СОХРАНЯЕМ ДАННЫЕ В БРАУЗЕРЕ (токен и роль)
+          localStorage.setItem('token', result.token);
+          localStorage.setItem('role', result.user.role);
+          localStorage.setItem('user_name', result.user.first_name);
+          
+          alert('Успешный вход!');
+          
+          // ПЕРЕНАПРАВЛЕНИЕ В ЗАВИСИМОСТИ ОТ РОЛИ ИЗ БАЗЫ
+          if (result.user.role === 'tutor') {
+            window.location.href = 'dashboard.html'; // Страница преподавателя
+          } else if (result.user.role === 'student') {
+            window.location.href = 'student_dashboard.html'; // Страница ученика
+          } else {
+            window.location.href = 'dashboard.html'; // Для админа (на всякий случай)
+          }
+
+        } else {
+          // Если сервер вернул ошибку (неверный пароль)
+          alert('Неверный email или пароль!');
+        }
+      } catch (error) {
+        console.error(error);
+        alert('Ошибка сети. Убедись, что сервер Django запущен (py manage.py runserver).');
       }
     });
   </script>
