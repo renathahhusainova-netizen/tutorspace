@@ -92,7 +92,7 @@
 
     /* --- ПРОФИЛЬ И ВЫПАДАЮЩЕЕ МЕНЮ --- */
     .header-profile {
-      position: relative; /* Важно для позиционирования меню */
+      position: relative;
     }
 
     .avatar {
@@ -111,23 +111,21 @@
       opacity: 0.8;
     }
 
-    /* Выпадающее меню */
     .dropdown-menu {
       position: absolute;
-      top: 70px; /* Отступ от аватарки */
+      top: 70px;
       right: 0;
       width: 273px;
-      background: var(--bg-main); /* Бежевый фон */
+      background: var(--bg-main);
       border: 1px solid var(--purple);
       border-radius: 22px;
       padding: 29px 0;
-      display: none; /* Скрыто по умолчанию */
+      display: none;
       flex-direction: column;
       z-index: 100;
-      box-shadow: 0 10px 30px rgba(115, 96, 249, 0.15); /* Легкая тень для объема */
+      box-shadow: 0 10px 30px rgba(115, 96, 249, 0.15);
     }
 
-    /* Класс, который показывает меню */
     .dropdown-menu.show {
       display: flex;
     }
@@ -138,20 +136,19 @@
       font-weight: 400;
       color: var(--purple);
       text-decoration: none;
-      padding: 9px 45px; /* Отступы как в вашем коде (слева 45px) */
+      padding: 9px 45px;
       transition: background 0.2s;
     }
 
     .dropdown-link:hover {
-      background: rgba(115, 96, 249, 0.05); /* Легкая подсветка при наведении */
+      background: rgba(115, 96, 249, 0.05);
     }
 
-    /* Линия-разделитель перед блоком "Помощь и поддержка" */
     .dropdown-divider {
       height: 1px;
       background: var(--purple);
       opacity: 0.2;
-      margin: 20px 45px; /* Отступы по бокам */
+      margin: 20px 45px;
     }
 
     /* --- ОСНОВНОЙ КОНТЕНТ --- */
@@ -438,12 +435,12 @@
   <header class="header">
     <div class="container header-container">
       
-      <a href="#" class="logo">
+      <a href="dashbord.html" class="logo">
         <span class="logo-text">TUTOR<br>SPACE</span>
       </a>
       
       <nav class="header-nav">
-        <a href="#" class="nav-link active">Главная</a>
+        <a href="dashbord.html" class="nav-link active">Главная</a>
         <a href="#" class="nav-link">Ученики</a>
         <a href="#" class="nav-link">Календарь</a>
         <a href="#" class="nav-link">Пакеты</a>
@@ -451,7 +448,6 @@
       </nav>
 
       <div class="header-profile">
-        <!-- Иконка аватарки, при клике вызываем функцию toggleMenu() -->
         <div class="avatar" onclick="toggleMenu(event)">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="#7360F9"/>
@@ -459,9 +455,10 @@
           </svg>
         </div>
 
-        <!-- Само выпадающее меню (скрыто по умолчанию) -->
         <div class="dropdown-menu" id="profileMenu">
-          <a href="#" class="dropdown-link">Мой профиль</a>
+          <!-- Добавлен onclick для гарантированного перехода -->
+          <a href="teacherprofil.html" class="dropdown-link" onclick="window.location.href='teacherprofil.html'; return false;">Мой профиль</a>
+          
           <a href="#" class="dropdown-link">Ученики</a>
           <a href="#" class="dropdown-link">Тариф и оплата</a>
           <a href="#" class="dropdown-link">Материалы</a>
@@ -584,7 +581,7 @@
   <footer class="footer">
     <div class="container footer-container">
       
-      <a href="#" class="footer-logo">
+      <a href="dashbord.html" class="footer-logo">
         <span class="logo-text">TUTOR<br>SPACE</span>
       </a>
       
@@ -598,16 +595,13 @@
     </div>
   </footer>
 
-  <!-- Скрипт для работы меню -->
   <script>
     function toggleMenu(event) {
-      // Останавливаем всплытие события, чтобы клик по аватарке не закрывал меню сразу же
       event.stopPropagation();
       const menu = document.getElementById('profileMenu');
       menu.classList.toggle('show');
     }
 
-    // Закрываем меню, если кликнули в любое другое место на странице
     window.onclick = function(event) {
       const menu = document.getElementById('profileMenu');
       if (menu.classList.contains('show')) {

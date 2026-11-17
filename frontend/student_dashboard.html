@@ -111,7 +111,6 @@
       opacity: 0.8;
     }
 
-    /* Выпадающее меню */
     .dropdown-menu {
       position: absolute;
       top: 70px;
@@ -436,12 +435,12 @@
   <header class="header">
     <div class="container header-container">
       
-      <a href="#" class="logo">
+      <a href="student_dashboard.html" class="logo">
         <span class="logo-text">TUTOR<br>SPACE</span>
       </a>
       
       <nav class="header-nav">
-        <a href="#" class="nav-link active">Главная</a>
+        <a href="student_dashboard.html" class="nav-link active">Главная</a>
         <a href="#" class="nav-link">Занятия</a>
         <a href="#" class="nav-link">Календарь</a>
         <a href="#" class="nav-link">Задания</a>
@@ -456,9 +455,9 @@
           </svg>
         </div>
 
-        <!-- ВЫПАДАЮЩЕЕ МЕНЮ УЧЕНИКА -->
         <div class="dropdown-menu" id="profileMenu">
-          <a href="#" class="dropdown-link">Мой профиль</a>
+          <!-- Ссылка на профиль ученика -->
+          <a href="studentprofil.html" class="dropdown-link" onclick="window.location.href='studentprofil.html'; return false;">Мой профиль</a>
           <a href="#" class="dropdown-link">Преподаватели</a>
           <a href="#" class="dropdown-link">Тариф и оплата</a>
           <a href="#" class="dropdown-link">Материалы</a>
@@ -510,7 +509,6 @@
       </div>
 
       <div class="action-grid">
-        <!-- Левая колонка -->
         <div class="grid-col">
           <a href="#" class="action-card bg-green">
             <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -530,7 +528,6 @@
           </a>
         </div>
 
-        <!-- Центральная кнопка -->
         <a href="#" class="action-main">
           <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -542,7 +539,6 @@
           </svg>
         </a>
 
-        <!-- Правая колонка -->
         <div class="grid-col">
           <a href="#" class="action-card bg-purple">
             <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -584,7 +580,7 @@
   <footer class="footer">
     <div class="container footer-container">
       
-      <a href="#" class="footer-logo">
+      <a href="student_dashboard.html" class="footer-logo">
         <span class="logo-text">TUTOR<br>SPACE</span>
       </a>
       
@@ -598,7 +594,6 @@
     </div>
   </footer>
 
-  <!-- Скрипт для работы меню -->
   <script>
     function toggleMenu(event) {
       event.stopPropagation();
