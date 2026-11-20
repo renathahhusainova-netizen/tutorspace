@@ -9,6 +9,9 @@ env/
 __pycache__/
 *.py[cod]
 *$py.class
+*.pyc
+*.pyo
+*.pyd
 
 # Базы данных
 db.sqlite3
@@ -22,3 +25,5 @@ db.sqlite3
 .DS_Store
 Thumbs.db
 .vscode
+.git
+.venv
