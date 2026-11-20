@@ -91,7 +91,7 @@
       position: relative;
     }
 
-    /* Заголовки дней */
+    /* Заголовки дней (для недели) */
     .header-row {
       display: flex;
       background: var(--purple-light);
@@ -128,7 +128,8 @@
     .calendar-scroll-container {
       display: flex;
       flex: 1;
-      overflow: auto; 
+      overflow-y: auto; 
+      overflow-x: hidden;
       padding-top: 10px; 
     }
 
@@ -175,31 +176,30 @@
       box-shadow: 0 2px 5px rgba(255, 77, 79, 0.4);
     }
 
-    /* Сетка с днями */
+    /* Сетка с днями (Неделя) */
     .days-grid { 
       display: grid; 
       grid-template-columns: repeat(7, 1fr); 
       min-width: 800px;
       position: relative;
       flex: 1;
-      transition: all 0.3s;
     }
 
-    /* Режим День - растягиваем на всю доступную ширину */
-.days-grid.view-day {
-    min-width: 0;
-    width: 0;
-    flex: 1 1 0;
-    grid-template-columns: minmax(0, 1fr);
-    box-sizing: border-box;
-}
+    /* Сетка для отдельного Дня (на всю ширину) */
+    .days-grid.single-day {
+      display: flex;
+      flex-direction: column;
+      min-width: 100%;
+      width: 100%;
+      flex: 1;
+    }
 
     .day-column { 
       border-right: 1px solid rgba(115, 96, 249, 0.1); 
       display: flex; 
       flex-direction: column; 
       position: relative; 
-      width: 100%; /* Гарантируем заполнение */
+      width: 100%;
     }
     .day-column:last-child { border-right: none; }
     .day-column.today { background: rgba(255, 255, 255, 0.4); }
@@ -659,15 +659,9 @@
     let editingTaskId = null;
     let selectedDateStr = '';
 
-    let incomingRequests = [
-      { id: 101, student: 'Новиков Алексей', subject: 'Математика', date: getFormatDate(new Date()), start: '15:00', duration: 60 }
-    ];
-
-    let tasks = [
-      { id: 1, type: 'lesson', startDate: getFormatDate(currentDate), startTime: '10:00', endDate: getFormatDate(currentDate), endTime: '11:00', student: 'Иванов Иван', subject: 'Математика' },
-      { id: 2, type: 'lesson', startDate: getFormatDate(new Date(currentDate.getTime() + 86400000)), startTime: '14:00', endDate: getFormatDate(new Date(currentDate.getTime() + 86400000)), endTime: '15:30', student: 'Петров Петр', subject: 'Физика' },
-      { id: 3, type: 'personal', startDate: getFormatDate(currentDate), startTime: '13:00', endDate: getFormatDate(currentDate), endTime: '15:00', title: 'Поход к стоматологу' }
-    ];
+    // Очищенные массивы
+    let incomingRequests = [];
+    let tasks = [];
 
     document.addEventListener('DOMContentLoaded', () => {
       renderRequests();
@@ -842,13 +836,21 @@
           });
 
           cell.innerHTML = html;
-          cell.onclick = () => openModal(year, month + 1, d, "09:00");
+          
+          cell.onclick = () => {
+              currentDate = new Date(year, month, d);
+              currentView = 'day';
+              document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+              document.querySelectorAll('.tab-btn')[0].classList.add('active');
+              renderCalendar();
+          };
+          
           daysGrid.appendChild(cell);
         }
         return;
       }
 
-  
+      // ================= ДЕНЬ И НЕДЕЛЯ =================
       timeCol.style.display = 'block';
       document.getElementById('headerRow').style.display = 'flex';
 
@@ -863,7 +865,7 @@
       if (currentView === 'day') {
         datesToRender = [new Date(currentDate)];
         dateLabel.textContent = `${currentDate.getDate()} ${getMonthName(currentDate.getMonth())} ${currentDate.getFullYear()}`;
-        daysGrid.classList.add('view-day'); 
+        daysGrid.classList.add('single-day');
         headerDays.style.gridTemplateColumns = '1fr';
       } else if (currentView === 'week') {
         let dayOfWeek = currentDate.getDay();
@@ -982,14 +984,14 @@
       document.getElementById('lessonFields').style.display = type === 'lesson' ? 'block' : 'none';
       document.getElementById('personalFields').style.display = type === 'personal' ? 'block' : 'none';
     }
+
+    // --- ЛОГИКА КАСТОМНЫХ ДРОПДАУНОВ ---
     
-    // Открытие/закрытие
     function toggleDropdown(event, id) {
       event.stopPropagation();
       const drop = document.getElementById(id);
       const isOpen = drop.classList.contains('show');
       
-      // Закрываем все остальные
       document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('show'));
       
       if (!isOpen) {
@@ -1002,7 +1004,6 @@
       }
     }
 
-    // Отрисовка календаря в дропдауне
     function renderCalendarDropdown(dropId) {
       const inputId = dropId.replace('Drop', '');
       const currentInputValue = document.getElementById(inputId).value;
@@ -1042,7 +1043,6 @@
           if (dateStr === currentInputValue) classes += ' selected';
           if (dateStr === todayStr) classes += ' today-ui';
           
-          // ЗАПРЕТ ПРОШЛЫХ ДАТ
           if (dateStr < todayStr) classes += ' disabled';
           
           html += `<div class="${classes}" onclick="selectDate(event, '${dropId}', '${dateStr}')">${d}</div>`;
@@ -1053,8 +1053,6 @@
       }
       
       drawCal(viewDate);
-      
-      // Сохраняем состояние текущего месяца в data-атрибуте
       drop.dataset.viewDate = getFormatDate(viewDate);
     }
 
@@ -1065,7 +1063,6 @@
       viewDate.setMonth(viewDate.getMonth() + dir);
       drop.dataset.viewDate = getFormatDate(viewDate);
       
-      // Перерисовка
       renderCalendarDropdown(dropId);
       drop.classList.add('show');
     }
@@ -1081,7 +1078,6 @@
       document.getElementById(dropId).classList.remove('show');
     }
 
-    // Отрисовка времени в дропдауне (с шагом 15 минут)
     function renderTimeDropdown(dropId) {
       const inputId = dropId.replace('Drop', '');
       const currentVal = document.getElementById(inputId).value;
@@ -1089,7 +1085,7 @@
       
       let html = '';
       for (let i = 0; i < 24; i++) {
-        for (let m = 0; m < 60; m += 15) { // Шаг 15 минут
+        for (let m = 0; m < 60; m += 15) {
           const timeStr = `${String(i).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
           let classes = 'time-item';
           if (timeStr === currentVal) classes += ' selected';
@@ -1098,7 +1094,6 @@
       }
       drop.innerHTML = html;
       
-      // Автоскролл к выбранному времени
       setTimeout(() => {
         const selected = drop.querySelector('.selected');
         if(selected) selected.scrollIntoView({ block: "center" });
@@ -1115,7 +1110,6 @@
       
       document.getElementById(dropId).classList.remove('show');
       
-      // АВТО-ВРЕМЯ (+1 час)
       if (inputId === 'startTime') {
         const [h, m] = timeStr.split(':').map(Number);
         const endH = (h + 1) % 24;
@@ -1124,7 +1118,6 @@
         document.getElementById('endTime').value = endTimeStr;
         document.getElementById('endTimeText').textContent = endTimeStr;
         
-        // Если перешли через полночь, меняем дату конца
         if (h === 23) {
            let startDateVal = document.getElementById('startDate').value;
            if (startDateVal) {
@@ -1152,7 +1145,6 @@
       document.getElementById('startTime').value = time;
       document.getElementById('startTimeText').textContent = time;
       
-      // АВТО-ВРЕМЯ
       const [h, m] = time.split(':').map(Number);
       const endH = (h + 1) % 24;
       
