@@ -9,6 +9,9 @@ env/
 __pycache__/
 *.py[cod]
 *$py.class
+*.pyc
+*.pyo
+*.pyd
 
 # Базы данных
 db.sqlite3
