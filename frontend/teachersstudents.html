@@ -18,6 +18,8 @@
       --purple-field: #E6DCF6;
       --green: #B9D440;
       --text-dark: #111111;
+      --red: #D44040;
+      --orange: #F5A623;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -27,9 +29,7 @@
       font-family: 'Inter', sans-serif;
       color: var(--text-dark);
       -webkit-font-smoothing: antialiased;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
+      display: flex; flex-direction: column; min-height: 100vh;
     }
 
     .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; width: 100%; }
@@ -38,246 +38,183 @@
     .header { padding: 24px 0; }
     .header-container { display: flex; justify-content: space-between; align-items: center; }
     .logo { display: flex; align-items: center; justify-content: center; text-decoration: none; }
-    .logo-text {
-      font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 600;
-      color: var(--purple); line-height: 1.1; text-transform: uppercase;
-      display: inline-block; text-align: center;
-    }
+    .logo-text { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 600; color: var(--purple); line-height: 1.1; text-transform: uppercase; display: inline-block; text-align: center; }
     .header-nav { display: flex; gap: 40px; }
-    .nav-link {
-      font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 400;
-      color: var(--text-dark); text-decoration: none; text-transform: uppercase; transition: color 0.2s;
-    }
+    .nav-link { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 400; color: var(--text-dark); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
     .nav-link:hover, .nav-link.active { color: var(--purple); }
 
     .header-profile { position: relative; }
-    .avatar {
-      width: 56px; height: 56px; background: var(--purple-field); border-radius: 50%;
-      display: flex; align-items: center; justify-content: center; cursor: pointer; transition: opacity 0.2s;
-    }
+    .avatar { width: 56px; height: 56px; background: var(--purple-field); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: opacity 0.2s; }
     .avatar:hover { opacity: 0.8; }
-    .dropdown-menu {
-      position: absolute; top: 70px; right: 0; width: 273px; background: var(--bg-main);
-      border: 1px solid var(--purple); border-radius: 22px; padding: 29px 0;
-      display: none; flex-direction: column; z-index: 100;
-      box-shadow: 0 10px 30px rgba(115, 96, 249, 0.15);
-    }
+    .dropdown-menu { position: absolute; top: 70px; right: 0; width: 340px; background: var(--bg-main); border: 1px solid var(--purple); border-radius: 22px; padding: 32px 0; display: none; flex-direction: column; z-index: 100; box-shadow: 0 10px 30px rgba(115, 96, 249, 0.15); }
     .dropdown-menu.show { display: flex; }
-    .dropdown-link {
-      font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 400;
-      color: var(--purple); text-decoration: none; padding: 9px 45px; transition: background 0.2s;
-    }
+    .dropdown-link { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 400; color: var(--purple); text-decoration: none; padding: 12px 40px; transition: background 0.2s; white-space: nowrap; }
     .dropdown-link:hover { background: rgba(115, 96, 249, 0.05); }
-    .dropdown-divider { height: 1px; background: var(--purple); opacity: 0.2; margin: 20px 45px; }
+    .dropdown-divider { height: 1px; background: var(--purple); opacity: 0.2; margin: 20px 40px; }
 
     /* --- ОСНОВНОЙ КОНТЕНТ --- */
     .main-content { padding: 40px 0 80px; flex: 1; }
-
-    .page-title {
-      font-family: 'Unbounded', sans-serif; font-size: 48px; font-weight: 500; margin-bottom: 8px;
-    }
+    .page-title { font-family: 'Unbounded', sans-serif; font-size: 48px; font-weight: 500; margin-bottom: 8px; }
     .page-subtitle { font-size: 24px; font-weight: 500; margin-bottom: 40px; color: var(--text-dark); }
 
-    .toolbar {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 20px; flex-wrap: wrap; margin-bottom: 40px;
-    }
-
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 40px; }
     .view-tabs { display: flex; gap: 15px; }
-    .view-tab {
-      font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 500;
-      color: var(--purple); background: transparent; border: 2px solid transparent;
-      padding: 8px 16px; border-radius: 10px; cursor: pointer; transition: 0.2s; opacity: 0.5;
-    }
+    .view-tab { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 500; color: var(--purple); background: transparent; border: 2px solid transparent; padding: 8px 16px; border-radius: 10px; cursor: pointer; transition: 0.2s; opacity: 0.5; }
     .view-tab:hover { opacity: 0.8; }
     .view-tab.active { opacity: 1; border-color: var(--purple); }
-
     .toolbar-right { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; }
 
-    .search-input {
-      width: 280px; height: 45px; background: var(--purple-field);
-      border: none; border-radius: 10px; padding: 0 18px;
-      font-family: 'Inter', sans-serif; font-size: 16px; color: var(--text-dark); outline: none;
-    }
+    .search-input { width: 280px; height: 45px; background: var(--purple-field); border: none; border-radius: 10px; padding: 0 18px; font-family: 'Inter', sans-serif; font-size: 16px; color: var(--text-dark); outline: none; }
     .search-input::placeholder { color: #8E8D8D; }
     .search-input:focus { box-shadow: 0 0 0 2px var(--purple); }
 
-    .btn-add {
-      font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 500;
-      background: var(--green); color: var(--purple); border: none; border-radius: 10px;
-      height: 45px; padding: 0 24px; cursor: pointer; transition: opacity 0.2s;
-    }
+    .btn-add { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 500; background: var(--green); color: var(--purple); border: none; border-radius: 10px; height: 45px; padding: 0 24px; cursor: pointer; transition: opacity 0.2s; }
     .btn-add:hover { opacity: 0.85; }
 
     /* --- СЕТКИ КАРТОЧЕК --- */
-    .students-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 40px 25px; margin-bottom: 60px;
-    }
-
-    .student-card {
-      position: relative; display: flex; flex-direction: column; align-items: center;
-      cursor: pointer; transition: transform 0.15s;
-    }
+    .students-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 40px 25px; margin-bottom: 60px; }
+    .student-card { position: relative; display: flex; flex-direction: column; align-items: center; cursor: pointer; transition: transform 0.15s; }
     .student-card:hover { transform: translateY(-3px); }
-
-    .card-photo {
-      width: 100%; aspect-ratio: 24 / 26; border-radius: 15px;
-      display: flex; align-items: center; justify-content: center;
-    }
+    .card-photo { width: 100%; aspect-ratio: 24 / 26; border-radius: 15px; display: flex; align-items: center; justify-content: center; }
     .card-photo.purple { background: var(--purple-card); }
     .card-photo.green { background: var(--green); }
-
-    .avatar-placeholder {
-      width: 110px; height: 110px; border-radius: 50%; background: var(--bg-main);
-      display: flex; align-items: center; justify-content: center;
-      color: #8E8D8D; font-size: 22px; font-weight: 500; font-family: 'Inter', sans-serif;
-      overflow: hidden;
-    }
+    .avatar-placeholder { width: 110px; height: 110px; border-radius: 50%; background: var(--bg-main); display: flex; align-items: center; justify-content: center; color: #8E8D8D; font-size: 22px; font-weight: 500; font-family: 'Inter', sans-serif; overflow: hidden; }
     .avatar-placeholder img { width: 100%; height: 100%; object-fit: cover; }
-
-    .card-name {
-      margin-top: 14px; font-size: 20px; font-weight: 500; text-align: center; line-height: 1.3;
-    }
+    .card-name { margin-top: 14px; font-size: 20px; font-weight: 500; text-align: center; line-height: 1.3; }
     .card-meta { font-size: 15px; color: #555; text-align: center; margin-top: 4px; }
+    .card-pkg-hint { font-family: 'Unbounded', sans-serif; font-size: 12px; font-weight: 500; color: var(--purple); margin-top: 6px; text-align: center; }
 
-    .archive-btn {
-      position: absolute; top: 10px; right: 10px; z-index: 5;
-      font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600;
-      background: rgba(255, 255, 255, 0.85); color: var(--purple);
-      border: none; border-radius: 8px; padding: 6px 10px; cursor: pointer; transition: opacity 0.2s;
-    }
+    .archive-btn { position: absolute; top: 10px; right: 10px; z-index: 5; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, 0.85); color: var(--purple); border: none; border-radius: 8px; padding: 6px 10px; cursor: pointer; transition: opacity 0.2s; }
     .archive-btn:hover { opacity: 0.7; }
 
-    /* Архив */
     .archive-section { display: none; }
     .archive-section.show { display: block; }
-    .archive-title {
-      font-family: 'Unbounded', sans-serif; font-size: 24px; font-weight: 500;
-      color: var(--purple); margin-bottom: 24px;
-    }
+    .archive-title { font-family: 'Unbounded', sans-serif; font-size: 24px; font-weight: 500; color: var(--purple); margin-bottom: 24px; }
     .student-card.archived { opacity: 0.55; filter: grayscale(0.4); }
-    .restore-btn {
-      position: absolute; top: 10px; right: 10px; z-index: 5;
-      font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600;
-      background: rgba(255, 255, 255, 0.9); color: var(--text-dark);
-      border: none; border-radius: 8px; padding: 6px 10px; cursor: pointer;
-    }
+    .restore-btn { position: absolute; top: 10px; right: 10px; z-index: 5; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, 0.9); color: var(--text-dark); border: none; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
     .restore-btn:hover { opacity: 0.7; }
 
-    /* --- БЛИЖАЙШИЕ ЗАНЯТИЯ (большие карточки) --- */
-    .upcoming-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 350px));
-      gap: 40px 25px; justify-content: center;
-    }
-
+    .upcoming-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 350px)); gap: 40px 25px; justify-content: center; }
     .student-card.big .card-photo { aspect-ratio: 35 / 45; border-radius: 20px; }
     .student-card.big .avatar-placeholder { width: 150px; height: 150px; font-size: 28px; }
-
     .big-info { text-align: center; margin-top: 16px; font-size: 22px; font-weight: 500; line-height: 1.35; }
-    .lesson-badge {
-      margin-top: 12px; display: inline-block;
-      font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 500;
-      background: var(--purple-light); color: var(--purple);
-      border-radius: 10px; padding: 8px 16px;
-    }
-    .profile-link {
-      margin-top: 14px; font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 500;
-      color: var(--purple); text-decoration: none; border-bottom: 2px dashed transparent;
-      transition: border-color 0.2s;
-    }
+    .lesson-badge { margin-top: 12px; display: inline-block; font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 500; background: var(--purple-light); color: var(--purple); border-radius: 10px; padding: 8px 16px; }
+    .profile-link { margin-top: 14px; font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 500; color: var(--purple); text-decoration: none; border-bottom: 2px dashed transparent; transition: border-color 0.2s; }
     .profile-link:hover { border-bottom-color: var(--purple); }
 
-    /* --- ПУСТЫЕ СОСТОЯНИЯ --- */
-    .empty-state {
-      display: none; text-align: center; padding: 80px 20px;
-      color: var(--purple); font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 400;
-      line-height: 1.6;
-    }
+    .empty-state { display: none; text-align: center; padding: 80px 20px; color: var(--purple); font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 400; line-height: 1.6; }
     .empty-state.show { display: block; }
 
     /* --- МОДАЛЬНОЕ ОКНО --- */
-    .modal-overlay {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(0, 0, 0, 0.4); display: none; justify-content: center; align-items: center; z-index: 1000;
-    }
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); display: none; justify-content: center; align-items: center; z-index: 1000; }
     .modal-overlay.show { display: flex; }
-
-    .modal-content {
-      width: 480px; max-width: calc(100% - 40px); background: var(--bg-main);
-      border-radius: 20px; border: 1px solid var(--purple);
-      position: relative; padding: 30px 30px 35px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-    }
-    .modal-title {
-      color: var(--purple); font-size: 20px; font-family: 'Unbounded', sans-serif;
-      font-weight: 500; margin-bottom: 22px;
-    }
-    .close-modal {
-      position: absolute; top: 15px; right: 20px; font-size: 24px;
-      color: var(--purple); cursor: pointer; background: none; border: none;
-    }
-
+    .modal-content { width: 480px; max-width: calc(100% - 40px); background: var(--bg-main); border-radius: 20px; border: 1px solid var(--purple); position: relative; padding: 30px 30px 35px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+    .modal-title { color: var(--purple); font-size: 20px; font-family: 'Unbounded', sans-serif; font-weight: 500; margin-bottom: 22px; }
+    .close-modal { position: absolute; top: 15px; right: 20px; font-size: 24px; color: var(--purple); cursor: pointer; background: none; border: none; }
     .search-row { display: flex; gap: 10px; margin-bottom: 18px; }
-    .search-row input {
-      flex: 1; height: 45px; background: var(--purple-light); border: none; border-radius: 10px;
-      padding: 0 15px; font-family: 'Inter', sans-serif; font-size: 15px; color: var(--text-dark); outline: none;
-    }
-    .search-row button {
-      height: 45px; padding: 0 20px; border: none; border-radius: 10px; cursor: pointer;
-      font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 500;
-      background: var(--green); color: var(--purple); transition: opacity 0.2s;
-    }
+    .search-row input { flex: 1; height: 45px; background: var(--purple-light); border: none; border-radius: 10px; padding: 0 15px; font-family: 'Inter', sans-serif; font-size: 15px; color: var(--text-dark); outline: none; }
+    .search-row button { height: 45px; padding: 0 20px; border: none; border-radius: 10px; cursor: pointer; font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 500; background: var(--green); color: var(--purple); transition: opacity 0.2s; }
     .search-row button:hover { opacity: 0.85; }
-
     .found-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; min-height: 20px; }
-    .found-item {
-      display: flex; justify-content: space-between; align-items: center;
-      background: #fff; border: 1px solid rgba(115, 96, 249, 0.2); border-radius: 12px; padding: 12px 15px;
-    }
+    .found-item { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid rgba(115, 96, 249, 0.2); border-radius: 12px; padding: 12px 15px; }
     .found-item .fi-name { font-size: 16px; font-weight: 600; }
     .found-item .fi-meta { font-size: 13px; color: #666; margin-top: 2px; }
-    .found-item button {
-      border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer;
-      font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 500;
-      background: var(--purple); color: #fff; transition: opacity 0.2s;
-    }
+    .found-item button { border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer; font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 500; background: var(--purple); color: #fff; transition: opacity 0.2s; }
     .found-item button:hover { opacity: 0.85; }
     .found-item button:disabled { background: #ccc; cursor: default; }
-
     .found-empty { font-size: 14px; color: #888; text-align: center; padding: 6px 0; }
-
     .modal-divider { height: 1px; background: var(--purple); opacity: 0.2; margin: 22px 0; }
-
     .visibility-text { font-size: 14px; color: #666; line-height: 1.5; margin-bottom: 16px; }
-    .btn-visibility {
-      width: 100%; height: 48px; border: none; border-radius: 10px; cursor: pointer;
-      font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 500;
-      transition: opacity 0.2s;
-    }
+    .btn-visibility { width: 100%; height: 48px; border: none; border-radius: 10px; cursor: pointer; font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 500; transition: opacity 0.2s; }
     .btn-visibility.off { background: var(--purple); color: var(--green); }
     .btn-visibility.on { background: var(--green); color: var(--purple); }
     .btn-visibility:hover { opacity: 0.85; }
 
-    /* --- ПОДВАЛ --- */
+    /* ====== МОДАЛКА ДЕТАЛЕЙ УЧЕНИКА ====== */
+    .student-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(17, 17, 17, 0.45); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 1100; padding: 20px; }
+    .student-modal-overlay.show { display: flex; }
+    .student-modal { background: var(--bg-main); border: 1px solid var(--purple); border-radius: 26px; width: 860px; max-width: 100%; max-height: 92vh; overflow-y: auto; padding: 36px 40px 40px; position: relative; box-shadow: 0 20px 60px rgba(115, 96, 249, 0.25); animation: modalIn 0.25s ease-out; }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    .sm-close { position: absolute; top: 18px; right: 22px; width: 40px; height: 40px; border-radius: 12px; background: var(--purple-field); border: none; color: var(--purple); font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+    .sm-close:hover { background: var(--purple); color: var(--green); transform: rotate(90deg); }
+    .sm-header { display: flex; align-items: center; gap: 22px; margin-bottom: 28px; }
+    .sm-avatar { width: 96px; height: 96px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-size: 30px; font-weight: 600; color: var(--purple); flex-shrink: 0; overflow: hidden; }
+    .sm-avatar.purple { background: var(--purple-card); }
+    .sm-avatar.green { background: var(--green); }
+    .sm-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .sm-title-block { flex: 1; min-width: 0; }
+    .sm-name { font-family: 'Unbounded', sans-serif; font-size: 28px; font-weight: 500; line-height: 1.2; margin-bottom: 6px; }
+    .sm-meta { font-size: 16px; font-weight: 500; color: var(--purple); }
+    .sm-status { display: inline-block; margin-top: 8px; font-family: 'Unbounded', sans-serif; font-size: 12px; font-weight: 500; padding: 5px 14px; border-radius: 20px; }
+    .sm-status.active { background: var(--green); color: var(--purple); }
+    .sm-status.archived { background: rgba(17,17,17,0.08); color: #777; }
+    .sm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+    .sm-block { background: #fff; border: 1px solid rgba(115, 96, 249, 0.15); border-radius: 18px; padding: 22px 24px; }
+    .sm-block-title { font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 500; color: var(--purple); text-transform: uppercase; opacity: 0.75; margin-bottom: 16px; }
+    .sm-teacher { display: flex; align-items: center; gap: 16px; }
+    .sm-teacher-avatar { width: 64px; height: 64px; border-radius: 50%; background: var(--purple-card); display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-size: 22px; font-weight: 600; color: var(--purple); flex-shrink: 0; }
+    .sm-teacher-name { font-family: 'Unbounded', sans-serif; font-size: 17px; font-weight: 500; }
+    .sm-teacher-subject { font-size: 14px; font-weight: 600; color: var(--purple); margin-top: 3px; }
+    .sm-contacts { display: flex; flex-direction: column; gap: 10px; }
+    .sm-contact-row { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
+    .sm-contact-label { color: #777; }
+    .sm-contact-value { font-weight: 600; color: var(--purple); text-align: right; word-break: break-word; }
+    .sm-section-title { font-family: 'Unbounded', sans-serif; font-size: 22px; font-weight: 500; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+    .sm-count-badge { font-size: 14px; font-weight: 400; background: var(--purple-field); color: var(--purple); padding: 3px 12px; border-radius: 20px; }
+    .sm-packages { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+    .sm-pkg { border-radius: 18px; padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+    .sm-pkg:nth-child(odd) { background: var(--purple-card); color: var(--text-dark); }
+    .sm-pkg:nth-child(even) { background: var(--green); color: var(--purple); }
+    .sm-pkg-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .sm-pkg-name { font-family: 'Unbounded', sans-serif; font-size: 19px; font-weight: 500; }
+    .sm-pkg:nth-child(even) .sm-pkg-name { color: var(--purple); }
+    .sm-pkg-subject { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; padding: 4px 12px; border-radius: 8px; background: rgba(115, 96, 249, 0.15); color: var(--purple); white-space: nowrap; }
+    .sm-pkg:nth-child(even) .sm-pkg-subject { background: rgba(115, 96, 249, 0.25); }
+    .sm-pkg-stats { display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; }
+    .sm-pkg-remain { font-family: 'Unbounded', sans-serif; font-size: 17px; }
+    .sm-progress-bg { width: 100%; height: 12px; border-radius: 10px; overflow: hidden; background: rgba(115, 96, 249, 0.15); }
+    .sm-pkg:nth-child(even) .sm-progress-bg { background: rgba(115, 96, 249, 0.25); }
+    .sm-progress-fill { height: 100%; border-radius: 10px; transition: width 0.6s ease-out; }
+    .fill-green { background: var(--purple); }
+    .fill-orange { background: var(--orange); }
+    .fill-red { background: var(--red); }
+    .sm-pkg:nth-child(even) .fill-green { background: var(--purple); }
+    .sm-pkg-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; font-weight: 600; }
+    .sm-pkg-next { opacity: 0.85; }
+    .sm-pkg-price { font-family: 'Unbounded', sans-serif; font-size: 17px; white-space: nowrap; }
+    .sm-pkg-empty { background: var(--purple-card); border-radius: 18px; padding: 28px; text-align: center; font-family: 'Inter', sans-serif; font-size: 16px; font-weight: 500; color: #251B50; opacity: 0.75; margin-bottom: 32px; }
+    .sm-history { background: #fff; border: 1px solid rgba(115, 96, 249, 0.15); border-radius: 18px; overflow: hidden; margin-bottom: 32px; }
+    .sm-h-item { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 22px; border-bottom: 1px solid rgba(115, 96, 249, 0.1); flex-wrap: wrap; }
+    .sm-h-item:last-child { border-bottom: none; }
+    .sm-h-date { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 500; }
+    .sm-h-topic { font-size: 14px; color: #555; margin-top: 3px; }
+    .sm-h-status { font-family: 'Unbounded', sans-serif; font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 20px; white-space: nowrap; }
+    .st-done { background: var(--green); color: var(--purple); }
+    .st-cancelled { background: #FFE5E5; color: var(--red); }
+    .st-planned { background: var(--purple-light); color: var(--purple); }
+    .sm-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .sm-btn { flex: 1; min-width: 160px; height: 52px; border: none; border-radius: 14px; font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 500; cursor: pointer; transition: opacity 0.2s; }
+    .sm-btn:hover { opacity: 0.85; }
+    .sm-btn.primary { background: var(--purple); color: var(--green); }
+    .sm-btn.secondary { background: var(--green); color: var(--purple); }
+    .sm-btn.danger { background: rgba(17,17,17,0.06); color: var(--text-dark); }
+
+    /* --- ПОДВАЛ И УВЕДОМЛЕНИЯ --- */
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 15px; padding: 16px 28px; border-radius: 16px; box-shadow: 0 10px 30px rgba(115,96,249,0.3); opacity: 0; pointer-events: none; transition: .3s; z-index: 2000; max-width: 90%; text-align: center; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .footer { background: var(--purple-card); padding: 60px 0 40px; margin-top: auto; }
     .footer-container { display: flex; flex-direction: column; align-items: flex-start; }
     .footer-logo { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-bottom: 40px; }
     .footer-nav { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
-    .footer-link {
-      font-family: 'Inter', sans-serif; font-size: 30px; font-weight: 500;
-      color: var(--purple); text-decoration: none; transition: opacity 0.2s;
-    }
+    .footer-link { font-family: 'Inter', sans-serif; font-size: 30px; font-weight: 500; color: var(--purple); text-decoration: none; transition: opacity 0.2s; }
     .footer-link:hover { opacity: 0.7; }
-    .footer-copy {
-      font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500;
-      color: var(--purple); align-self: flex-end;
-    }
+    .footer-copy { font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500; color: var(--purple); align-self: flex-end; }
 
     @media (max-width: 1024px) {
       .page-title { font-size: 36px; }
       .toolbar { flex-direction: column; align-items: flex-start; }
       .search-input { width: 100%; }
+      .sm-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 768px) {
       .header-nav { display: none; }
@@ -286,9 +223,15 @@
       .upcoming-grid { grid-template-columns: 1fr; }
       .footer-link { font-size: 22px; }
       .footer-copy { align-self: center; text-align: center; margin-top: 16px; }
+      .student-modal { padding: 26px 20px 30px; }
+      .sm-header { flex-direction: column; text-align: center; }
+      .sm-name { font-size: 22px; }
+      .sm-h-item { flex-direction: column; align-items: flex-start; }
+      .sm-btn { min-width: 100%; }
+      .dropdown-menu { width: 280px; }
+      .dropdown-link { font-size: 14px; padding: 10px 30px; }
     }
   </style>
-<base target="_blank">
 </head>
 <body>
 
@@ -297,8 +240,8 @@
       <a href="dashbord.html" class="logo"><span class="logo-text">TUTOR<br>SPACE</span></a>
       <nav class="header-nav">
         <a href="dashbord.html" class="nav-link">Главная</a>
-        <a href="teacher_students.html" class="nav-link active">Ученики</a>
-        <a href="#" class="nav-link">Календарь</a>
+        <a href="teachersstudents.html" class="nav-link active">Ученики</a>
+        <a href="schedule.html" class="nav-link">Календарь</a>
         <a href="#" class="nav-link">Пакеты</a>
         <a href="#" class="nav-link">Библиотека</a>
       </nav>
@@ -311,7 +254,8 @@
         </div>
         <div class="dropdown-menu" id="profileMenu">
           <a href="teacherprofil.html" class="dropdown-link">Мой профиль</a>
-          <a href="teacher_students.html" class="dropdown-link">Ученики</a>
+          <a href="teachersstudents.html" class="dropdown-link">Ученики</a>
+          <a href="schedule.html" class="dropdown-link">Календарь</a>
           <a href="#" class="dropdown-link">Тариф и оплата</a>
           <a href="#" class="dropdown-link">Материалы</a>
           <a href="#" class="dropdown-link">Пригласить друга</a>
@@ -325,7 +269,6 @@
 
   <main class="main-content">
     <div class="container">
-
       <h1 class="page-title">Ученики</h1>
       <p class="page-subtitle" id="pageSubtitle">Список всех учеников</p>
 
@@ -340,52 +283,81 @@
         </div>
       </div>
 
-      <!-- ВИД 1: ВСЕ УЧЕНИКИ -->
       <section id="viewAll">
         <div class="students-grid" id="studentsGrid"></div>
-        <div class="empty-state" id="emptyAll">
-          Пока нет учеников.<br>Нажмите «+ Добавить ученика», чтобы найти ученика по имени и фамилии.
-        </div>
-
+        <div class="empty-state" id="emptyAll">Пока нет учеников.<br>Нажмите «+ Добавить ученика», чтобы найти ученика по имени и фамилии.</div>
         <div class="archive-section" id="archiveSection">
           <h2 class="archive-title">Архив</h2>
           <div class="students-grid" id="archiveGrid"></div>
         </div>
       </section>
 
-      <!-- ВИД 2: БЛИЖАЙШИЕ ЗАНЯТИЯ -->
       <section id="viewUpcoming" style="display: none;">
         <div class="upcoming-grid" id="upcomingGrid"></div>
-        <div class="empty-state" id="emptyUpcoming">
-          Нет запланированных занятий.<br>Занятия появятся здесь, как только ученик запишется на урок.
-        </div>
+        <div class="empty-state" id="emptyUpcoming">Нет запланированных занятий.<br>Занятия появятся здесь, как только вы добавите их в Календаре.</div>
       </section>
-
     </div>
   </main>
 
-  <!-- Модальное окно «+ Добавить ученика» -->
   <div class="modal-overlay" id="addModal">
     <div class="modal-content">
       <button class="close-modal" onclick="closeAddModal()">×</button>
       <div class="modal-title">Добавить ученика</div>
-
       <div class="search-row">
         <input type="text" id="findInput" placeholder="Имя и фамилия ученика" oninput="searchPlatformUsers()">
         <button onclick="searchPlatformUsers()">Найти</button>
       </div>
-
       <div class="found-list" id="foundList"></div>
-
       <div class="modal-divider"></div>
-
-      <p class="visibility-text">
-        Не находите ученика? Откройте свой профиль для поиска — тогда ученики смогут найти вас
-        и отправить заявку на занятия.
-      </p>
+      <p class="visibility-text">Не находите ученика? Откройте свой профиль для поиска — тогда ученики смогут найти вас и отправить заявку на занятия.</p>
       <button class="btn-visibility off" id="visibilityBtn" onclick="toggleVisibility()">Открыть профиль для поиска</button>
     </div>
   </div>
+
+  <div class="student-modal-overlay" id="studentModal">
+    <div class="student-modal">
+      <button class="sm-close" onclick="closeStudentModal()">✕</button>
+      <div class="sm-header">
+        <div class="sm-avatar purple" id="smAvatar">АС</div>
+        <div class="sm-title-block">
+          <div class="sm-name" id="smName">Имя ученика</div>
+          <div class="sm-meta" id="smMeta">Класс · Предмет</div>
+          <span class="sm-status active" id="smStatus">Активный</span>
+        </div>
+      </div>
+      <div class="sm-grid">
+        <div class="sm-block">
+          <div class="sm-block-title">Преподаватель</div>
+          <div class="sm-teacher">
+            <div class="sm-teacher-avatar" id="smTeacherAvatar">ИП</div>
+            <div>
+              <div class="sm-teacher-name" id="smTeacherName">Иван Петров</div>
+              <div class="sm-teacher-subject" id="smTeacherSubject">Физика • Математика</div>
+            </div>
+          </div>
+        </div>
+        <div class="sm-block">
+          <div class="sm-block-title">Контакты и цель</div>
+          <div class="sm-contacts">
+            <div class="sm-contact-row"><span class="sm-contact-label">Телефон:</span><span class="sm-contact-value" id="smPhone">—</span></div>
+            <div class="sm-contact-row"><span class="sm-contact-label">Мессенджер:</span><span class="sm-contact-value" id="smMessenger">—</span></div>
+            <div class="sm-contact-row"><span class="sm-contact-label">Цель:</span><span class="sm-contact-value" id="smGoal">—</span></div>
+          </div>
+        </div>
+      </div>
+      <h3 class="sm-section-title">Купленные пакеты <span class="sm-count-badge" id="smPkgCount">0</span></h3>
+      <div id="smPackagesWrap"></div>
+      <h3 class="sm-section-title">История занятий</h3>
+      <div class="sm-history" id="smHistory"></div>
+      <div class="sm-actions">
+        <button class="sm-btn primary" onclick="smAction('schedule')">+ Записать занятие</button>
+        <button class="sm-btn secondary" onclick="smAction('message')">Написать ученику</button>
+        <button class="sm-btn danger" id="smArchiveBtn" onclick="smToggleArchive()">В архив</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
 
   <footer class="footer">
     <div class="container footer-container">
@@ -400,72 +372,67 @@
   </footer>
 
   <script>
-    // ============ ДАННЫЕ ============
-    // Ученики преподавателя. Пусто по умолчанию — заполняется из базы
-    // после регистрации учеников / их заявок.
-    // Поля: id, name, course (класс/курс), subject, avatar (url или null), archived
+    const PROFILE_KEY = 'tutorProfileData';
+    const STUDENTS_KEY = 'tutorStudentsData';
+    const SCHEDULE_KEY = 'tutorSchedule';
+
     let students = [];
-
-    // Ближайшие занятия. Пусто по умолчанию — появляются после записи учеников.
-    // Поля: id, studentId, date 'YYYY-MM-DD', time 'HH:MM'
-    let lessons = [];
-
-    // Демо-реестр зарегистрированных на платформе учеников.
-    // В продакшене заменить запросом к API: GET /api/users/search?q=...
-    const platformUsers = [
-      { id: 901, name: 'Смирнов Алексей', course: '9 класс',  subject: 'Математика',   avatar: null },
-      { id: 902, name: 'Козлова Мария',   course: '11 класс', subject: 'Физика',       avatar: null },
-      { id: 903, name: 'Петров Иван',     course: '2 курс',   subject: 'Русский язык', avatar: null },
-      { id: 904, name: 'Соколова Анна',   course: '10 класс', subject: 'Математика',   avatar: null }
-    ];
-
     let currentView = 'all';
-    let profileVisible = false; // профиль преподавателя скрыт из поиска по умолчанию
+    let profileVisible = false;
+    let currentStudentId = null;
+    const CARD_COLORS = ['purple', 'green'];
 
-    const CARD_COLORS = ['purple', 'green']; // чередование цветов карточек как в макете
-
-    // ============ ШАПКА ============
-    function toggleMenu(event) {
-      event.stopPropagation();
-      document.getElementById('profileMenu').classList.toggle('show');
+    function persistStudents() { localStorage.setItem(STUDENTS_KEY, JSON.stringify({ students })); }
+    function loadStudents() {
+      const saved = localStorage.getItem(STUDENTS_KEY);
+      if (!saved) return;
+      try {
+        const data = JSON.parse(saved);
+        if (Array.isArray(data.students)) students = data.students;
+      } catch (e) { console.error('Ошибка загрузки учеников:', e); }
     }
-    window.onclick = function(event) {
-      const menu = document.getElementById('profileMenu');
-      if (menu.classList.contains('show')) menu.classList.remove('show');
-    };
+    function readSchedule() {
+      try {
+        const d = JSON.parse(localStorage.getItem(SCHEDULE_KEY));
+        return Array.isArray(d) ? d : [];
+      } catch (e) { return []; }
+    }
 
-    // ============ ПЕРЕКЛЮЧЕНИЕ ВИДОВ ============
+    function getTeacherFromProfile() {
+      const saved = localStorage.getItem(PROFILE_KEY);
+      if (saved) {
+        try {
+          const data = JSON.parse(saved);
+          if (data.name && data.name !== 'ФИО') {
+            const parts = data.name.trim().split(/\s+/);
+            const initials = parts.map(w => w[0]).join('').slice(0,2).toUpperCase();
+            const subjects = (data.subjects || []).map(s => s.sub ? s.name + ': ' + s.sub : s.name).join(' • ');
+            return { name: data.name, initials: initials || 'ТП', subject: subjects || 'Преподаватель' };
+          }
+        } catch (e) {}
+      }
+      return null;
+    }
+
+    function toggleMenu(event) { event.stopPropagation(); document.getElementById('profileMenu').classList.toggle('show'); }
+    window.onclick = function(event) { const menu = document.getElementById('profileMenu'); if (menu.classList.contains('show')) menu.classList.remove('show'); };
+
     function switchView(view) {
       currentView = view;
       document.getElementById('tabAll').classList.toggle('active', view === 'all');
       document.getElementById('tabUpcoming').classList.toggle('active', view === 'upcoming');
       document.getElementById('viewAll').style.display = view === 'all' ? 'block' : 'none';
       document.getElementById('viewUpcoming').style.display = view === 'upcoming' ? 'block' : 'none';
-      document.getElementById('pageSubtitle').textContent =
-        view === 'all' ? 'Список всех учеников' : 'Карточки учеников';
+      document.getElementById('pageSubtitle').textContent = view === 'all' ? 'Список всех учеников' : 'Карточки учеников';
       render();
     }
 
-    // ============ РЕНДЕР ============
-    function getInitials(name) {
-      return name.split(' ').map(w => w[0]).join('').slice(0, 3).toUpperCase();
-    }
+    function getInitials(name) { return name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(); }
+    function getSearchQuery() { return document.getElementById('searchInput').value.trim().toLowerCase(); }
+    function matchesQuery(student, q) { if (!q) return true; return student.name.toLowerCase().includes(q) || student.subject.toLowerCase().includes(q) || student.course.toLowerCase().includes(q); }
+    function getStudent(id) { return students.find(s => s.id === id); }
 
-    function getSearchQuery() {
-      return document.getElementById('searchInput').value.trim().toLowerCase();
-    }
-
-    function matchesQuery(student, q) {
-      if (!q) return true;
-      return student.name.toLowerCase().includes(q) ||
-             student.subject.toLowerCase().includes(q) ||
-             student.course.toLowerCase().includes(q);
-    }
-
-    function render() {
-      if (currentView === 'all') renderAll();
-      else renderUpcoming();
-    }
+    function render() { currentView === 'all' ? renderAll() : renderUpcoming(); }
 
     function renderAll() {
       const q = getSearchQuery();
@@ -473,16 +440,13 @@
       const archSection = document.getElementById('archiveSection');
       const archGrid = document.getElementById('archiveGrid');
       const emptyAll = document.getElementById('emptyAll');
-
-      grid.innerHTML = '';
-      archGrid.innerHTML = '';
+      grid.innerHTML = ''; archGrid.innerHTML = '';
 
       const active = students.filter(s => !s.archived && matchesQuery(s, q));
       const archived = students.filter(s => s.archived && matchesQuery(s, q));
 
       active.forEach((s, i) => grid.appendChild(buildSmallCard(s, i, false)));
       emptyAll.classList.toggle('show', active.length === 0);
-
       archSection.classList.toggle('show', archived.length > 0);
       archived.forEach((s, i) => archGrid.appendChild(buildSmallCard(s, i, true)));
     }
@@ -491,28 +455,21 @@
       const card = document.createElement('div');
       card.className = 'student-card small' + (isArchived ? ' archived' : '');
       const color = CARD_COLORS[index % 2];
+      const totalRemain = student.packages.reduce((sum, p) => sum + (p.total - p.used), 0);
+      const pkgHint = student.packages.length > 0 ? `<div class="card-pkg-hint">${student.packages.length} пакет(ов) · осталось ${totalRemain}</div>` : `<div class="card-pkg-hint">Пакеты не куплены</div>`;
 
       card.innerHTML = `
-        ${isArchived
-          ? `<button class="restore-btn" title="Вернуть из архива">Вернуть</button>`
-          : `<button class="archive-btn" title="В архив">Архив</button>`}
+        ${isArchived ? '<button class="restore-btn">Вернуть</button>' : '<button class="archive-btn">Архив</button>'}
         <div class="card-photo ${color}">
-          <div class="avatar-placeholder">
-            ${student.avatar ? `<img src="${student.avatar}" alt="${student.name}">` : getInitials(student.name)}
-          </div>
+          <div class="avatar-placeholder">${student.avatar ? `<img src="${student.avatar}" alt="${student.name}">` : getInitials(student.name)}</div>
         </div>
         <div class="card-name">${student.name}</div>
         <div class="card-meta">${student.course} · ${student.subject}</div>
-      `;
+        ${pkgHint}`;
 
       const btn = card.querySelector(isArchived ? '.restore-btn' : '.archive-btn');
-      btn.onclick = (e) => {
-        e.stopPropagation();
-        student.archived = !student.archived;
-        render();
-      };
-
-      card.onclick = () => goToProfile(student.id);
+      btn.onclick = (e) => { e.stopPropagation(); student.archived = !student.archived; persistStudents(); render(); };
+      card.onclick = () => openStudentModal(student.id);
       return card;
     }
 
@@ -522,11 +479,16 @@
       const empty = document.getElementById('emptyUpcoming');
       grid.innerHTML = '';
 
-      // Берем занятия активных (не архивных) учеников, сортируем по дате и времени
-      const upcoming = lessons
-        .map(l => ({ ...l, student: students.find(s => s.id === l.studentId && !s.archived) }))
-        .filter(l => l.student && matchesQuery(l.student, q))
-        .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+      const now = Date.now();
+      // Читаем занятия из общего расписания (Календаря)
+      const upcoming = readSchedule()
+        .filter(l => l.status === 'planned')
+        .map(l => {
+          const dt = new Date(`${l.date}T${l.time || '00:00'}`).getTime();
+          return { ...l, dt, student: students.find(s => s.id === l.studentId && !s.archived) };
+        })
+        .filter(l => l.student && l.dt >= now && matchesQuery(l.student, q))
+        .sort((a, b) => a.dt - b.dt);
 
       upcoming.forEach((l, i) => grid.appendChild(buildBigCard(l, i)));
       empty.classList.toggle('show', upcoming.length === 0);
@@ -542,105 +504,168 @@
 
       card.innerHTML = `
         <div class="card-photo ${color}">
-          <div class="avatar-placeholder">
-            ${s.avatar ? `<img src="${s.avatar}" alt="${s.name}">` : getInitials(s.name)}
-          </div>
+          <div class="avatar-placeholder">${s.avatar ? `<img src="${s.avatar}" alt="${s.name}">` : getInitials(s.name)}</div>
         </div>
         <div class="big-info">${s.name}<br>${s.subject}</div>
-        <div class="lesson-badge">Занятие: ${dateLabel}</div>
-        <a class="profile-link" href="student_profile.html?id=${s.id}">Перейти в профиль →</a>
-      `;
-
-      card.onclick = (e) => {
-        if (e.target.closest('.profile-link')) return;
-        goToProfile(s.id);
-      };
+        <div class="lesson-badge">Занятие: ${dateLabel}</div>`;
+      card.onclick = () => openStudentModal(s.id);
       return card;
     }
 
-    function goToProfile(studentId) {
-      // Ссылка на карточку ученика; страницу student_profile.html можно сделать отдельно
-      window.location.href = `student_profile.html?id=${studentId}`;
+    function openStudentModal(studentId) {
+      const student = getStudent(studentId);
+      if (!student) return;
+      currentStudentId = studentId;
+
+      const avatarEl = document.getElementById('smAvatar');
+      avatarEl.className = 'sm-avatar ' + CARD_COLORS[students.indexOf(student) % 2];
+      avatarEl.innerHTML = student.avatar ? `<img src="${student.avatar}" alt="${student.name}">` : getInitials(student.name);
+
+      document.getElementById('smName').textContent = student.name;
+      document.getElementById('smMeta').textContent = `${student.course} · ${student.subject}`;
+      const statusEl = document.getElementById('smStatus');
+      if (student.archived) { statusEl.textContent = 'В архиве'; statusEl.className = 'sm-status archived'; }
+      else { statusEl.textContent = 'Активный'; statusEl.className = 'sm-status active'; }
+
+      const tp = getTeacherFromProfile();
+      if (tp) {
+        document.getElementById('smTeacherName').textContent = tp.name;
+        document.getElementById('smTeacherAvatar').textContent = tp.initials;
+        document.getElementById('smTeacherSubject').textContent = tp.subject;
+      } else {
+        document.getElementById('smTeacherName').textContent = student.teacher.name;
+        document.getElementById('smTeacherAvatar').textContent = getInitials(student.teacher.name);
+        document.getElementById('smTeacherSubject').textContent = student.teacher.subject;
+      }
+
+      document.getElementById('smPhone').textContent = student.phone || '—';
+      document.getElementById('smMessenger').textContent = student.messenger || '—';
+      document.getElementById('smGoal').textContent = student.goal || '—';
+
+      renderStudentPackages(student);
+      renderStudentHistory(student);
+      document.getElementById('smArchiveBtn').textContent = student.archived ? 'Вернуть из архива' : 'В архив';
+      document.getElementById('studentModal').classList.add('show');
+      document.body.style.overflow = 'hidden';
     }
 
-    // ============ МОДАЛКА «ДОБАВИТЬ УЧЕНИКА» ============
-    function openAddModal() {
-      document.getElementById('addModal').classList.add('show');
-      document.getElementById('foundList').innerHTML = '';
-      document.getElementById('findInput').value = '';
-      document.getElementById('findInput').focus();
+    function renderStudentPackages(student) {
+      const wrap = document.getElementById('smPackagesWrap');
+      document.getElementById('smPkgCount').textContent = student.packages.length;
+      if (student.packages.length === 0) {
+        wrap.innerHTML = `<div class="sm-pkg-empty">Ученик ещё не покупал пакеты.<br>Предложите пакет из своего профиля преподавателя.</div>`;
+        return;
+      }
+      wrap.innerHTML = '<div class="sm-packages">' + student.packages.map(p => {
+        const remain = p.total - p.used;
+        const percent = Math.round((p.used / p.total) * 100);
+        let fillClass = 'fill-green';
+        if (remain <= 3) fillClass = 'fill-red';
+        else if (remain <= 6) fillClass = 'fill-orange';
+        const perLesson = Math.round(p.price / p.total);
+        return `
+          <div class="sm-pkg">
+            <div class="sm-pkg-top"><div class="sm-pkg-name">${p.name}</div><div class="sm-pkg-subject">${p.subject}</div></div>
+            <div class="sm-pkg-stats"><span>Проведено: ${p.used} из ${p.total}</span><span class="sm-pkg-remain">Осталось: ${remain}</span></div>
+            <div class="sm-progress-bg"><div class="sm-progress-fill ${fillClass}" style="width: ${percent}%;"></div></div>
+            <div class="sm-pkg-footer"><span class="sm-pkg-next">Следующее: ${p.next}</span><span class="sm-pkg-price">${p.price.toLocaleString('ru-RU')} ₽ · ${perLesson} ₽/урок</span></div>
+          </div>`;
+      }).join('') + '</div>';
     }
 
-    function closeAddModal() {
-      document.getElementById('addModal').classList.remove('show');
+    function renderStudentHistory(student) {
+      const list = document.getElementById('smHistory');
+      if (student.history.length === 0) { list.innerHTML = '<div class="sm-h-item"><div class="sm-h-topic">Занятий ещё не было</div></div>'; return; }
+      const statusMap = { done: ['st-done', 'Проведено'], cancelled: ['st-cancelled', 'Отменено'], planned: ['st-planned', 'Запланировано'] };
+      list.innerHTML = student.history.map(h => {
+        const st = statusMap[h.status] || statusMap.planned;
+        return `<div class="sm-h-item"><div><div class="sm-h-date">${h.date}</div><div class="sm-h-topic">${h.topic}</div></div><div class="sm-h-status ${st[0]}">${st[1]}</div></div>`;
+      }).join('');
     }
 
-    // Поиск ученика по имени и фамилии в реестре платформы
+    function closeStudentModal() { document.getElementById('studentModal').classList.remove('show'); currentStudentId = null; document.body.style.overflow = ''; }
+    document.getElementById('studentModal').addEventListener('click', function(e) { if (e.target === this) closeStudentModal(); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeStudentModal(); closeAddModal(); } });
+
+    function smAction(type) {
+      const student = getStudent(currentStudentId);
+      if (!student) return;
+      if (type === 'schedule') { window.location.href = 'schedule.html?student=' + student.id; }
+      else if (type === 'message') { alert(`Сообщение ученику: ${student.name}\n${student.messenger}`); }
+    }
+
+    function smToggleArchive() {
+      const student = getStudent(currentStudentId);
+      if (!student) return;
+      student.archived = !student.archived;
+      persistStudents();
+      closeStudentModal();
+      render();
+    }
+
+    function openAddModal() { document.getElementById('addModal').classList.add('show'); document.getElementById('foundList').innerHTML = ''; document.getElementById('findInput').value = ''; document.getElementById('findInput').focus(); }
+    function closeAddModal() { document.getElementById('addModal').classList.remove('show'); if (window.history.replaceState) window.history.replaceState({}, document.title, window.location.pathname); }
+
     function searchPlatformUsers() {
       const q = document.getElementById('findInput').value.trim().toLowerCase();
       const list = document.getElementById('foundList');
       list.innerHTML = '';
-
-      if (!q) {
-        list.innerHTML = '<div class="found-empty">Введите имя и фамилию ученика</div>';
-        return;
-      }
-
+      if (!q) { list.innerHTML = '<div class="found-empty">Введите имя и фамилию ученика</div>'; return; }
       const found = platformUsers.filter(u => u.name.toLowerCase().includes(q));
-
-      if (found.length === 0) {
-        list.innerHTML = '<div class="found-empty">Никого не нашлось. Попробуйте изменить запрос<br>или откройте профиль, чтобы ученики нашли вас сами.</div>';
-        return;
-      }
-
+      if (found.length === 0) { list.innerHTML = '<div class="found-empty">Никого не нашлось. Попробуйте изменить запрос<br>или откройте профиль, чтобы ученики нашли вас сами.</div>'; return; }
       found.forEach(u => {
         const alreadyAdded = students.some(s => s.id === u.id);
         const item = document.createElement('div');
         item.className = 'found-item';
-        item.innerHTML = `
-          <div>
-            <div class="fi-name">${u.name}</div>
-            <div class="fi-meta">${u.course} · ${u.subject}</div>
-          </div>
-          <button ${alreadyAdded ? 'disabled' : ''}>${alreadyAdded ? 'Добавлен' : '+ Добавить'}</button>
-        `;
-        if (!alreadyAdded) {
-          item.querySelector('button').onclick = () => addStudent(u);
-        }
+        item.innerHTML = `<div><div class="fi-name">${u.name}</div><div class="fi-meta">${u.course} · ${u.subject}</div></div><button ${alreadyAdded ? 'disabled' : ''}>${alreadyAdded ? 'Добавлен' : '+ Добавить'}</button>`;
+        if (!alreadyAdded) item.querySelector('button').onclick = () => addStudent(u);
         list.appendChild(item);
       });
     }
 
     function addStudent(user) {
       students.push({
-        id: user.id,
-        name: user.name,
-        course: user.course,
-        subject: user.subject,
-        avatar: user.avatar,
-        archived: false
+        id: user.id, name: user.name, course: user.course, subject: user.subject, avatar: user.avatar,
+        archived: false, goal: user.goal, phone: user.phone, messenger: user.messenger,
+        teacher: { ...user.teacher }, packages: user.packages.map(p => ({ ...p })), history: user.history.map(h => ({ ...h }))
       });
-      // В продакшене: POST /api/teacher/students { userId: user.id }
+      persistStudents();
       closeAddModal();
       switchView('all');
+      showToast('Ученик добавлен. Запишите занятие в Календаре.');
     }
 
-    // «Открыть профиль для поиска» — преподаватель становится видимым для учеников
     function toggleVisibility() {
       profileVisible = !profileVisible;
       const btn = document.getElementById('visibilityBtn');
       btn.className = 'btn-visibility ' + (profileVisible ? 'on' : 'off');
       btn.textContent = profileVisible ? 'Профиль открыт для поиска' : 'Открыть профиль для поиска';
-      // В продакжене: PATCH /api/teacher/profile { searchable: profileVisible }
+    }
+    document.getElementById('addModal').addEventListener('click', function(e) { if (e.target === this) closeAddModal(); });
+
+    let toastTimer;
+    function showToast(msg) {
+      let t = document.getElementById('toast');
+      if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); }
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
     }
 
-    // Закрытие модалки по клику на фон
-    document.getElementById('addModal').addEventListener('click', function(e) {
-      if (e.target === this) closeAddModal();
+    document.addEventListener('DOMContentLoaded', function() {
+      loadStudents();
+      switchView('all');
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('add') === '1') openAddModal();
     });
 
-    // Первая отрисовка
-    switchView('all');
+    const platformUsers = [
+      { id: 901, name: 'Смирнов Алексей', course: '11 класс', subject: 'Физика, Математика', avatar: null, goal: 'ЕГЭ на 85+ баллов', phone: '+7 (999) 123-45-67', messenger: 'Telegram: @alex_smirnov', teacher: { name: 'Иван Петров', initials: 'ИП', subject: 'Физика • Математика' }, packages: [{ name: 'Интенсив к ЕГЭ', subject: 'Физика', total: 20, used: 5, price: 24000, next: '25.11.2026 · 16:00' }, { name: 'Комбо: Физика + Мат', subject: 'Физика, Математика', total: 16, used: 14, price: 18000, next: '28.11.2026 · 18:00' }], history: [{ date: '21.11.2026', topic: 'Кинематика. Законы Ньютона', status: 'done' }, { date: '18.11.2026', topic: 'Производная. Дифференцирование', status: 'done' }, { date: '15.11.2026', topic: 'Механические колебания', status: 'cancelled' }, { date: '12.11.2026', topic: 'Тригонометрические уравнения', status: 'done' }] },
+      { id: 902, name: 'Козлова Мария', course: '9 класс', subject: 'Математика', avatar: null, goal: 'Подготовка к ОГЭ', phone: '+7 (916) 555-12-34', messenger: 'WhatsApp: +7 916 555-12-34', teacher: { name: 'Анна Смирнова', initials: 'АС', subject: 'Математика' }, packages: [{ name: 'Базовый курс ОГЭ', subject: 'Математика', total: 12, used: 3, price: 12000, next: '26.11.2026 · 15:00' }], history: [{ date: '20.11.2026', topic: 'Линейные уравнения', status: 'done' }, { date: '17.11.2026', topic: 'Степени и корни', status: 'done' }] },
+      { id: 903, name: 'Петров Иван', course: '2 курс', subject: 'Программирование: Python', avatar: null, goal: 'Первая работа junior-разработчиком', phone: '+7 (921) 777-88-99', messenger: 'Telegram: @ivan_code', teacher: { name: 'Дмитрий Волков', initials: 'ДВ', subject: 'Программирование: Python • Информатика' }, packages: [{ name: 'Python с нуля', subject: 'Программирование: Python', total: 12, used: 11, price: 20000, next: '24.11.2026 · 19:00' }, { name: 'Алгоритмы и структуры данных', subject: 'Информатика', total: 10, used: 2, price: 18000, next: '27.11.2026 · 12:00' }], history: [{ date: '22.11.2026', topic: 'ООП: классы и объекты', status: 'done' }, { date: '19.11.2026', topic: 'Работа с файлами', status: 'done' }, { date: '16.11.2026', topic: 'Списки и словари', status: 'done' }] },
+      { id: 904, name: 'Соколова Анна', course: '10 класс', subject: 'Английский язык: IELTS', avatar: null, goal: 'IELTS Band 7.0 для поступления', phone: '+7 (985) 222-33-44', messenger: 'Telegram: @anna_ielts', teacher: { name: 'Елена Козлова', initials: 'ЕК', subject: 'Английский язык: IELTS' }, packages: [{ name: 'IELTS Intensive', subject: 'Английский язык: IELTS', total: 20, used: 8, price: 35000, next: '25.11.2026 · 17:00' }], history: [{ date: '21.11.2026', topic: 'Writing Task 1: graphs', status: 'done' }, { date: '18.11.2026', topic: 'Speaking Part 2', status: 'done' }, { date: '14.11.2026', topic: 'Reading: True/False/NG', status: 'done' }] }
+    ];
   </script>
 </body>
 </html>
