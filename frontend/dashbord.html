@@ -69,6 +69,13 @@
     .app-modal-close { width:40px; height:40px; border-radius:12px; background:var(--purple-field); border:none; color:var(--purple); font-size:20px; cursor:pointer; transition:.2s; }
     .app-modal-close:hover { background:var(--purple); color:var(--green); transform:rotate(90deg); }
     .app-modal-body { padding:24px 30px; overflow-y:auto; flex:1; }
+    
+    /* Заглушка когда нет учеников */
+    .empty-placeholder { text-align:center; padding:60px 20px; color:#847BC5; }
+    .empty-placeholder h3 { font-family:'Unbounded',sans-serif; font-size:22px; color:var(--purple); margin-bottom:16px; }
+    .empty-placeholder p { font-size:16px; margin-bottom:24px; line-height:1.5; }
+    .empty-placeholder .btn { width:auto; padding:0 32px; margin:0 auto; }
+    
     .chat-layout { display:grid; grid-template-columns:260px 1fr; gap:20px; height:460px; }
     .chat-list { display:flex; flex-direction:column; gap:10px; overflow-y:auto; }
     .chat-person { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:14px; cursor:pointer; background:#fff; border:1px solid rgba(115,96,249,.15); transition:.2s; }
@@ -158,7 +165,7 @@
     <p class="greeting-subtitle">Ближайшие события</p>
 
     <div class="timer-card" id="timerCard">
-      <div class="timer-header" id="timerHeader">Ближайшие события</div>
+      <div class="timer-header" id="timerHeader" style="display:none;"></div>
       <div id="timerBody" style="width:100%;"></div>
     </div>
     <div class="timer-actions" id="timerActions"></div>
@@ -184,13 +191,13 @@
   </div></main>
 
   <div class="app-modal-overlay" id="chatModal"><div class="app-modal">
-    <div class="app-modal-head"><div class="app-modal-title">Чат · активные ученики</div><button class="app-modal-close" onclick="closeModal('chatModal')">✕</button></div>
-    <div class="app-modal-body"><div class="chat-layout"><div class="chat-list" id="chatList"></div><div class="chat-window"><div class="chat-messages" id="chatMessages"></div><div class="chat-input-row"><input type="text" id="chatInput" placeholder="Сообщение..." onkeydown="if(event.key==='Enter')sendChat()"><button class="chat-send" onclick="sendChat()">Отправить</button></div></div></div></div>
+    <div class="app-modal-head"><div class="app-modal-title">Чат с учениками</div><button class="app-modal-close" onclick="closeModal('chatModal')">✕</button></div>
+    <div class="app-modal-body" id="chatBody"></div>
   </div></div>
 
   <div class="app-modal-overlay" id="matModal"><div class="app-modal">
     <div class="app-modal-head"><div class="app-modal-title">Материалы и задания по ученикам</div><button class="app-modal-close" onclick="closeModal('matModal')">✕</button></div>
-    <div class="app-modal-body"><div class="mat-layout"><div class="mat-students" id="matStudents"></div><div class="mat-panel"><div class="mat-panel-head"><h3 id="matPanelTitle">Выберите ученика</h3><button class="mat-add-btn" onclick="toggleMatForm()">+ Добавить материал</button></div><div class="mat-form" id="matForm"><div><label>Выбрать из библиотеки сайта</label><select id="matLibSelect" style="width:100%;margin-top:6px;"></select></div><div><label>Или загрузить файл с компьютера</label><input type="file" id="matFileInput" style="width:100%;margin-top:6px;"></div><div class="mat-form-actions"><button class="mat-add-btn" onclick="addMaterial()">Прикрепить ученику</button><button class="mat-add-btn" style="background:var(--purple-field);color:var(--purple);" onclick="toggleMatForm()">Отмена</button></div></div><div class="mat-list" id="matList"></div></div></div></div>
+    <div class="app-modal-body" id="matBody"></div>
   </div></div>
 
   <div class="app-modal-overlay" id="doneModal"><div class="app-modal">
@@ -226,11 +233,10 @@
     function declFullName(full){ const p=(full||'').trim().split(/\s+/); const sn=p[0]||''; const nm=p[1]||''; let f=surnameGender(sn); if(f===null)f=nameGender(nm); const two=sn.length>1&&isCons(sn[0])&&isCons(sn[1]); const prep=two?'со':'с'; const nd=declName(nm,f); return `${prep} ${declSurname(sn,f)}${nd?' '+nd:''}`; }
     function decl(n,forms){ const a=Math.abs(n)%100,b=a%10; if(a>10&&a<20)return forms[2]; if(b>1&&b<5)return forms[1]; if(b===1)return forms[0]; return forms[2]; }
 
-    /* ====== ХРАНИЛИЩЕ (единый формат событий) ====== */
+    /* ====== ХРАНИЛИЩЕ ====== */
     function loadData(){ try{ const d=JSON.parse(localStorage.getItem(DATA_KEY)); return { students:(d&&Array.isArray(d.students))?d.students:[], lessons:(d&&Array.isArray(d.lessons))?d.lessons:[] }; }catch(e){ return {students:[],lessons:[]}; } }
     function saveData(students, lessons){ const cur=JSON.parse(localStorage.getItem(DATA_KEY))||{}; localStorage.setItem(DATA_KEY, JSON.stringify({...cur, students, lessons})); }
 
-    // Универсальные геттеры события — понимают и date/time, и startDate/startTime
     function evDate(e){ return e.date || e.startDate || ''; }
     function evTime(e){ return e.time || e.startTime || '00:00'; }
     function evStatus(e){ return e.status || 'planned'; }
@@ -238,28 +244,33 @@
     function parseDT(d,t){ if(!d) return null; const x=new Date(`${d}T${t||'00:00'}`); return isNaN(x)?null:x.getTime(); }
     function formatDate(d){ if(!d) return ''; const [y,m,dd]=d.split('-'); return `${dd}.${m}.${y}`; }
 
-    function getStudentById(id){ const r=loadData().students.find(s=>s.id===id); if(r) return {id:r.id, full:r.name, subject:r.subject}; const d=demoStudents.find(s=>s.id===id); return d||null; }
+    function getStudentById(id){ const r=loadData().students.find(s=>s.id===id); if(r) return {id:r.id, full:r.name, subject:r.subject}; return null; }
 
     /* ====== ФИО ====== */
     function loadTeacherName(){ let name='Преподаватель'; try{ const d=JSON.parse(localStorage.getItem(PROFILE_KEY)); if(d&&d.name&&d.name!=='ФИО')name=d.name; }catch(e){} document.getElementById('greetingName').textContent=name; return name; }
 
-    /* ====== ДЕМО-ФОЛБЭК (только для чата/материалов, в статистику НЕ входит) ====== */
-    let demoStudents=[
-      {id:1,full:'Смирнов Алексей',subject:'Математика',online:true,packages:[]},
-      {id:2,full:'Козлова Мария',subject:'Физика',online:true,packages:[]},
-      {id:3,full:'Петров Иван',subject:'Программирование: Python',online:false,packages:[]},
-      {id:4,full:'Соколова Анна',subject:'Английский язык: IELTS',online:true,packages:[]}
-    ];
-    let students=demoStudents;
-    let chatData={1:[{in:true,t:'Здравствуйте! Готов к занятию.'},{in:false,t:'Отлично, открываю доску.'}],2:[{in:true,t:'Не поняла задачу 3.'}],3:[{in:true,t:'Код работает!'}],4:[{in:true,t:'Можно перенести?'}]};
-    let studentMaterials={1:[{name:'домашнее задание.математика.интегралы',tag:'ДЗ'}],2:[{name:'конспект.физика.кинематика',tag:'Материал'}],3:[],4:[{name:'тест.математика.производные',tag:'Тест'}]};
-    const libraryFiles=['конспект.физика.кинематика.pdf','конспект.математика.производные.pdf','домашнее задание.математика.интегралы.docx','тест.математика.производные.pdf','презентация.python.ООП.pptx'];
-    let submissions=[{id:101,studentId:1,original:'домашнее задание.математика.интегралы',content:'1) ∫x dx = x²/2 + C',status:'new'},{id:102,studentId:2,original:'домашнее задание.физика.кинематика',content:'v = s/t',status:'new'},{id:103,studentId:4,original:'тест.математика.производные',content:'1-в,2-а',status:'checked'}];
+    /* ====== УЧЕНИКИ (только реальные) ====== */
+    let students = [];
+    let chatData = {};
+    let studentMaterials = {};
+    const libraryFiles = ['конспект.физика.кинематика.pdf','конспект.математика.производные.pdf','домашнее задание.математика.интегралы.docx','тест.математика.производные.pdf','презентация.python.ООП.pptx'];
+    let submissions = [];
 
     function fileSuffix(f){const p=(f||'').trim().split(/\s+/);return (p[0]||'')+(p[1]?p[1][0]:'')+(p[2]?p[2][0]:'');}
     function makeSubmittedName(o,f){return o+'.'+fileSuffix(f);}
     function avatarInitials(f){const p=(f||'').trim().split(/\s+/);return ((p[1]||'')[0]||(p[0]||'')[0]||'')+((p[0]||'')[0]||'');}
     function getStudent(id){return students.find(s=>s.id===id);}
+
+    /* ====== ЗАГЛУШКА ДЛЯ ПУСТОГО СОСТОЯНИЯ ====== */
+    function emptyPlaceholderHTML(title, text) {
+      return `
+        <div class="empty-placeholder">
+          <h3>${title}</h3>
+          <p>${text}</p>
+          <button class="btn btn-filled" onclick="goToStudents(); closeModal('chatModal'); closeModal('matModal');">Добавить ученика</button>
+        </div>
+      `;
+    }
 
     /* ====== НАВИГАЦИЯ ====== */
     function goToStudents(){window.location.href='teachersstudents.html?add=1';}
@@ -299,8 +310,15 @@
     function renderTimer(){
       const n=computeNearest(); cachedNearest=n;
       const header=document.getElementById('timerHeader'), body=document.getElementById('timerBody'), actions=document.getElementById('timerActions');
-      if(!n){ curMode='empty'; header.textContent='Ближайшие события'; body.innerHTML='<div class="timer-empty">Пока нет запланированных занятий.<br><a href="schedule.html">Добавьте занятие в Календаре →</a></div>'; actions.innerHTML=''; actions.style.display='none'; return; }
+      if(!n){
+        curMode='empty';
+        header.style.display='none';
+        body.innerHTML='<div class="timer-empty">Пока нет запланированных занятий.<br><a href="schedule.html">Добавьте занятие в Календаре →</a></div>';
+        actions.innerHTML=''; actions.style.display='none';
+        return;
+      }
       actions.style.display='flex';
+      header.style.display='block';
       header.textContent=buildEventHeader(n);
       const diff=n.dt-Date.now();
       if(diff<24*3600*1000){
@@ -315,14 +333,16 @@
     }
     function updateDigits(){ if(!cachedNearest)return; let diff=cachedNearest.dt-Date.now(); if(diff<=0){renderTimer();return;} const h=Math.floor(diff/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000); const H=document.getElementById('hours'),M=document.getElementById('minutes'),S=document.getElementById('seconds'); if(H){H.textContent=h;M.textContent=m<10?'0'+m:m;S.textContent=s<10?'0'+s:s; document.getElementById('hours-label').textContent=decl(h,['час','часа','часов']); document.getElementById('minutes-label').textContent=decl(m,['минута','минуты','минут']); document.getElementById('seconds-label').textContent=decl(s,['секунда','секунды','секунд']);} }
     setInterval(()=>{ if(curMode==='timer'){ if(!cachedNearest||cachedNearest.dt-Date.now()<=0)renderTimer(); else updateDigits(); } else { const n=computeNearest(); if(curMode==='empty'&&n)renderTimer(); else if(curMode==='days'&&n&&(n.dt-Date.now())<24*3600*1000)renderTimer(); } },1000);
-    window.addEventListener('storage',e=>{ if(e.key===DATA_KEY||e.key===PROFILE_KEY){ renderTimer(); refreshStudentsAndStats(); } });
+    window.addEventListener('storage',e=>{ if(e.key===DATA_KEY||e.key===PROFILE_KEY){ refreshStudentsAndStats(); renderTimer(); } });
 
     /* ====== СТАТИСТИКА ====== */
     function animateNumber(el,target,dur=1400){ if(target<=0){el.textContent=0;return;} const st=performance.now(); const ease=t=>1-Math.pow(1-t,3); (function tick(now){ const p=Math.min((now-st)/dur,1); el.textContent=Math.round(target*ease(p)); if(p<1)requestAnimationFrame(tick); })(st); }
     function refreshStudentsAndStats(){
       const data=loadData();
       const real=data.students;
-      if(real.length){ students=real.map(s=>({id:s.id,full:s.name,subject:s.subject,online:!s.archived,packages:s.packages||[]})); students.forEach(s=>{if(!chatData[s.id])chatData[s.id]=[];if(!studentMaterials[s.id])studentMaterials[s.id]=[];}); } else { students=demoStudents; }
+      students = real.map(s=>({id:s.id,full:s.name,subject:s.subject,online:!s.archived,packages:s.packages||[]}));
+      students.forEach(s=>{if(!chatData[s.id])chatData[s.id]=[];if(!studentMaterials[s.id])studentMaterials[s.id]=[];});
+      
       const activeCount=real.filter(s=>!s.archived).length;
       const doneCount=data.lessons.filter(e=>evStatus(e)==='done' && evType(e)==='lesson').length;
       animateNumber(document.getElementById('statStudents'),activeCount);
@@ -332,14 +352,35 @@
 
     /* ====== ЧАТ ====== */
     let currentChat=null;
-    function openChat(){ renderChatList(); selectChat(students.find(s=>s.online)?.id||students[0]?.id); document.getElementById('chatModal').classList.add('show'); }
+    function openChat(){ 
+      const body = document.getElementById('chatBody');
+      if(students.length === 0) {
+        body.innerHTML = emptyPlaceholderHTML('Нет учеников', 'Добавьте первого ученика, чтобы начать общение в чате.');
+      } else {
+        body.innerHTML = `<div class="chat-layout"><div class="chat-list" id="chatList"></div><div class="chat-window"><div class="chat-messages" id="chatMessages"></div><div class="chat-input-row"><input type="text" id="chatInput" placeholder="Сообщение..." onkeydown="if(event.key==='Enter')sendChat()"><button class="chat-send" onclick="sendChat()">Отправить</button></div></div></div>`;
+        renderChatList(); 
+        selectChat(students.find(s=>s.online)?.id||students[0]?.id);
+      }
+      document.getElementById('chatModal').classList.add('show'); 
+    }
     function renderChatList(){ document.getElementById('chatList').innerHTML=students.map(s=>`<div class="chat-person ${s.id===currentChat?'active':''}" onclick="selectChat(${s.id})"><div class="chat-person-av">${avatarInitials(s.full)}</div><div><div class="chat-person-name">${s.full}${s.online?'<span class="online-dot"></span>':''}</div><div class="chat-person-sub">${s.subject}</div></div></div>`).join(''); }
     function selectChat(id){ currentChat=id; renderChatList(); const box=document.getElementById('chatMessages'); const msgs=chatData[id]||[]; box.innerHTML=msgs.map(m=>`<div class="msg ${m.in?'in':'out'}">${m.t}</div>`).join('')||'<div class="mat-empty">Нет сообщений</div>'; box.scrollTop=box.scrollHeight; }
     function sendChat(){ const inp=document.getElementById('chatInput'); const txt=inp.value.trim(); if(!txt||currentChat==null)return; (chatData[currentChat]=chatData[currentChat]||[]).push({in:false,t:txt}); inp.value=''; selectChat(currentChat); }
 
     /* ====== МАТЕРИАЛЫ ====== */
     let currentMatStudent=null;
-    function openMaterials(){ document.getElementById('matLibSelect').innerHTML='<option value="">— Не выбран —</option>'+libraryFiles.map(f=>`<option value="${f}">${f}</option>`).join(''); renderMatStudents(); selectMatStudent(students[0]?.id); document.getElementById('matModal').classList.add('show'); }
+    function openMaterials(){ 
+      const body = document.getElementById('matBody');
+      if(students.length === 0) {
+        body.innerHTML = emptyPlaceholderHTML('Нет учеников', 'Добавьте ученика, чтобы прикреплять материалы и задания.');
+      } else {
+        body.innerHTML = `<div class="mat-layout"><div class="mat-students" id="matStudents"></div><div class="mat-panel"><div class="mat-panel-head"><h3 id="matPanelTitle">Выберите ученика</h3><button class="mat-add-btn" onclick="toggleMatForm()">+ Добавить материал</button></div><div class="mat-form" id="matForm"><div><label>Выбрать из библиотеки сайта</label><select id="matLibSelect" style="width:100%;margin-top:6px;"></select></div><div><label>Или загрузить файл с компьютера</label><input type="file" id="matFileInput" style="width:100%;margin-top:6px;"></div><div class="mat-form-actions"><button class="mat-add-btn" onclick="addMaterial()">Прикрепить ученику</button><button class="mat-add-btn" style="background:var(--purple-field);color:var(--purple);" onclick="toggleMatForm()">Отмена</button></div></div><div class="mat-list" id="matList"></div></div></div>`;
+        document.getElementById('matLibSelect').innerHTML='<option value="">— Не выбран —</option>'+libraryFiles.map(f=>`<option value="${f}">${f}</option>`).join(''); 
+        renderMatStudents(); 
+        selectMatStudent(students[0]?.id); 
+      }
+      document.getElementById('matModal').classList.add('show'); 
+    }
     function renderMatStudents(){ document.getElementById('matStudents').innerHTML=students.map(s=>`<div class="mat-student ${s.id===currentMatStudent?'active':''}" onclick="selectMatStudent(${s.id})">${s.full}</div>`).join(''); }
     function selectMatStudent(id){ currentMatStudent=id; renderMatStudents(); const s=getStudent(id); document.getElementById('matPanelTitle').textContent=s?`Материалы: ${s.full}`:'Выберите ученика'; const items=studentMaterials[id]||[]; document.getElementById('matList').innerHTML=items.length?items.map((m,i)=>`<div class="mat-item"><span class="mat-item-name">${m.name}</span><span style="display:flex;gap:10px;align-items:center;"><span class="mat-item-tag">${m.tag}</span><button class="done-open" style="background:var(--purple-field);color:var(--purple);" onclick="removeMaterial(${i})">✕</button></span></div>`).join(''):'<div class="mat-empty">Материалов пока нет.</div>'; }
     function toggleMatForm(){ document.getElementById('matForm').classList.toggle('show'); }
@@ -348,7 +389,16 @@
 
     /* ====== ВЫПОЛНЕННОЕ ====== */
     let currentDoc=null;
-    function openDone(){ renderDone(); document.getElementById('docEditor').classList.remove('show'); document.getElementById('doneList').style.display='flex'; document.getElementById('doneModal').classList.add('show'); }
+    function openDone(){ 
+      if(students.length === 0) {
+        document.getElementById('doneList').innerHTML = emptyPlaceholderHTML('Нет учеников', 'Добавьте ученика, чтобы видеть выполненные работы.');
+      } else {
+        renderDone(); 
+      }
+      document.getElementById('docEditor').classList.remove('show'); 
+      document.getElementById('doneList').style.display='flex'; 
+      document.getElementById('doneModal').classList.add('show'); 
+    }
     function renderDone(){ document.getElementById('doneList').innerHTML=submissions.map(sub=>{ const s=getStudent(sub.studentId); if(!s)return ''; const fn=makeSubmittedName(sub.original,s.full); return `<div class="done-item"><div class="done-info"><div class="done-student">${s.full} · ${s.subject}</div><div class="done-orig">Исходное: ${sub.original}</div><div class="done-final">📄 ${fn}</div></div><span class="done-status ${sub.status==='new'?'ds-new':'ds-checked'}">${sub.status==='new'?'Новое':'Проверено'}</span><button class="done-open" onclick="openDoc(${sub.id})">Открыть</button></div>`; }).join('')||'<div class="mat-empty">Сданных работ пока нет.</div>'; }
     function openDoc(id){ currentDoc=submissions.find(s=>s.id===id); const s=getStudent(currentDoc.studentId); document.getElementById('docTitle').textContent=`Работа: ${s.full}`; document.getElementById('docFilename').textContent='Имя файла: '+makeSubmittedName(currentDoc.original,s.full); document.getElementById('docContent').value=currentDoc.content; document.getElementById('doneList').style.display='none'; document.getElementById('docEditor').classList.add('show'); }
     function closeDoc(){ document.getElementById('docEditor').classList.remove('show'); document.getElementById('doneList').style.display='flex'; }
