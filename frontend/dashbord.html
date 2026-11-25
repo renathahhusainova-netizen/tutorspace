@@ -142,7 +142,8 @@
       <a href="teachersstudents.html" class="nav-link">Ученики</a>
       <a href="schedule.html" class="nav-link">Календарь</a>
       <a href="#" class="nav-link">Пакеты</a>
-      <a href="#" class="nav-link">Библиотека</a>
+      <!-- ДОБАВЛЕНА ССЫЛКА НА БИБЛИОТЕКУ -->
+      <a href="library.html" class="nav-link">Библиотека</a>
     </nav>
     <div class="header-profile">
       <div class="avatar" onclick="toggleMenu(event)"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="#7360F9"/><path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="#7360F9"/></svg></div>
@@ -151,7 +152,8 @@
         <a href="teachersstudents.html" class="dropdown-link">Ученики</a>
         <a href="schedule.html" class="dropdown-link">Календарь</a>
         <a href="#" class="dropdown-link">Тариф и оплата</a>
-        <a href="#" class="dropdown-link">Материалы</a>
+        <!-- ДОБАВЛЕНА ССЫЛКА НА БИБЛИОТЕКУ В МЕНЮ -->
+        <a href="library.html" class="dropdown-link">Библиотека</a>
         <a href="#" class="dropdown-link">Пригласить друга</a>
         <div class="dropdown-divider"></div>
         <a href="#" class="dropdown-link">Помощь и поддержка</a>
@@ -216,6 +218,7 @@
   <script>
     const DATA_KEY = 'tutorStudentsData';
     const PROFILE_KEY = 'tutorProfileData';
+    const LIBRARY_KEY = 'tutorLibrary'; // Добавлен ключ для синхронизации с библиотекой
     const LESSON_HOURS = 2;
 
     /* ====== ДВИЖОК СКЛОНЕНИЯ ====== */
@@ -236,6 +239,7 @@
     /* ====== ХРАНИЛИЩЕ ====== */
     function loadData(){ try{ const d=JSON.parse(localStorage.getItem(DATA_KEY)); return { students:(d&&Array.isArray(d.students))?d.students:[], lessons:(d&&Array.isArray(d.lessons))?d.lessons:[] }; }catch(e){ return {students:[],lessons:[]}; } }
     function saveData(students, lessons){ const cur=JSON.parse(localStorage.getItem(DATA_KEY))||{}; localStorage.setItem(DATA_KEY, JSON.stringify({...cur, students, lessons})); }
+    function loadLibrary(){ try{ return JSON.parse(localStorage.getItem(LIBRARY_KEY))||[]; }catch(e){ return []; } } // Функция для чтения библиотеки
 
     function evDate(e){ return e.date || e.startDate || ''; }
     function evTime(e){ return e.time || e.startTime || '00:00'; }
@@ -253,7 +257,6 @@
     let students = [];
     let chatData = {};
     let studentMaterials = {};
-    const libraryFiles = ['конспект.физика.кинематика.pdf','конспект.математика.производные.pdf','домашнее задание.математика.интегралы.docx','тест.математика.производные.pdf','презентация.python.ООП.pptx'];
     let submissions = [];
 
     function fileSuffix(f){const p=(f||'').trim().split(/\s+/);return (p[0]||'')+(p[1]?p[1][0]:'')+(p[2]?p[2][0]:'');}
@@ -333,7 +336,9 @@
     }
     function updateDigits(){ if(!cachedNearest)return; let diff=cachedNearest.dt-Date.now(); if(diff<=0){renderTimer();return;} const h=Math.floor(diff/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000); const H=document.getElementById('hours'),M=document.getElementById('minutes'),S=document.getElementById('seconds'); if(H){H.textContent=h;M.textContent=m<10?'0'+m:m;S.textContent=s<10?'0'+s:s; document.getElementById('hours-label').textContent=decl(h,['час','часа','часов']); document.getElementById('minutes-label').textContent=decl(m,['минута','минуты','минут']); document.getElementById('seconds-label').textContent=decl(s,['секунда','секунды','секунд']);} }
     setInterval(()=>{ if(curMode==='timer'){ if(!cachedNearest||cachedNearest.dt-Date.now()<=0)renderTimer(); else updateDigits(); } else { const n=computeNearest(); if(curMode==='empty'&&n)renderTimer(); else if(curMode==='days'&&n&&(n.dt-Date.now())<24*3600*1000)renderTimer(); } },1000);
-    window.addEventListener('storage',e=>{ if(e.key===DATA_KEY||e.key===PROFILE_KEY){ refreshStudentsAndStats(); renderTimer(); } });
+    
+    // Слушаем изменения и в библиотеке тоже
+    window.addEventListener('storage',e=>{ if(e.key===DATA_KEY || e.key===PROFILE_KEY || e.key===LIBRARY_KEY){ refreshStudentsAndStats(); renderTimer(); } });
 
     /* ====== СТАТИСТИКА ====== */
     function animateNumber(el,target,dur=1400){ if(target<=0){el.textContent=0;return;} const st=performance.now(); const ease=t=>1-Math.pow(1-t,3); (function tick(now){ const p=Math.min((now-st)/dur,1); el.textContent=Math.round(target*ease(p)); if(p<1)requestAnimationFrame(tick); })(st); }
@@ -367,7 +372,7 @@
     function selectChat(id){ currentChat=id; renderChatList(); const box=document.getElementById('chatMessages'); const msgs=chatData[id]||[]; box.innerHTML=msgs.map(m=>`<div class="msg ${m.in?'in':'out'}">${m.t}</div>`).join('')||'<div class="mat-empty">Нет сообщений</div>'; box.scrollTop=box.scrollHeight; }
     function sendChat(){ const inp=document.getElementById('chatInput'); const txt=inp.value.trim(); if(!txt||currentChat==null)return; (chatData[currentChat]=chatData[currentChat]||[]).push({in:false,t:txt}); inp.value=''; selectChat(currentChat); }
 
-    /* ====== МАТЕРИАЛЫ ====== */
+    /* ====== МАТЕРИАЛЫ (теперь берёт файлы из реальной библиотеки) ====== */
     let currentMatStudent=null;
     function openMaterials(){ 
       const body = document.getElementById('matBody');
@@ -375,16 +380,53 @@
         body.innerHTML = emptyPlaceholderHTML('Нет учеников', 'Добавьте ученика, чтобы прикреплять материалы и задания.');
       } else {
         body.innerHTML = `<div class="mat-layout"><div class="mat-students" id="matStudents"></div><div class="mat-panel"><div class="mat-panel-head"><h3 id="matPanelTitle">Выберите ученика</h3><button class="mat-add-btn" onclick="toggleMatForm()">+ Добавить материал</button></div><div class="mat-form" id="matForm"><div><label>Выбрать из библиотеки сайта</label><select id="matLibSelect" style="width:100%;margin-top:6px;"></select></div><div><label>Или загрузить файл с компьютера</label><input type="file" id="matFileInput" style="width:100%;margin-top:6px;"></div><div class="mat-form-actions"><button class="mat-add-btn" onclick="addMaterial()">Прикрепить ученику</button><button class="mat-add-btn" style="background:var(--purple-field);color:var(--purple);" onclick="toggleMatForm()">Отмена</button></div></div><div class="mat-list" id="matList"></div></div></div>`;
-        document.getElementById('matLibSelect').innerHTML='<option value="">— Не выбран —</option>'+libraryFiles.map(f=>`<option value="${f}">${f}</option>`).join(''); 
         renderMatStudents(); 
         selectMatStudent(students[0]?.id); 
       }
       document.getElementById('matModal').classList.add('show'); 
     }
     function renderMatStudents(){ document.getElementById('matStudents').innerHTML=students.map(s=>`<div class="mat-student ${s.id===currentMatStudent?'active':''}" onclick="selectMatStudent(${s.id})">${s.full}</div>`).join(''); }
-    function selectMatStudent(id){ currentMatStudent=id; renderMatStudents(); const s=getStudent(id); document.getElementById('matPanelTitle').textContent=s?`Материалы: ${s.full}`:'Выберите ученика'; const items=studentMaterials[id]||[]; document.getElementById('matList').innerHTML=items.length?items.map((m,i)=>`<div class="mat-item"><span class="mat-item-name">${m.name}</span><span style="display:flex;gap:10px;align-items:center;"><span class="mat-item-tag">${m.tag}</span><button class="done-open" style="background:var(--purple-field);color:var(--purple);" onclick="removeMaterial(${i})">✕</button></span></div>`).join(''):'<div class="mat-empty">Материалов пока нет.</div>'; }
+    
+    function selectMatStudent(id){ 
+      currentMatStudent=id; 
+      renderMatStudents(); 
+      const s=getStudent(id); 
+      document.getElementById('matPanelTitle').textContent=s?`Материалы: ${s.full}`:'Выберите ученика'; 
+      
+      // Фильтруем файлы из библиотеки: не приватные И (общедоступные ИЛИ конкретно для этого ученика)
+      const lib = loadLibrary().filter(f => !f.isPrivate && (f.sharedWithAll || (f.sharedWith||[]).includes(id)));
+      const sel = document.getElementById('matLibSelect');
+      if (sel) {
+        if (lib.length === 0) sel.innerHTML = '<option value="">— нет доступных файлов —</option>';
+        else sel.innerHTML = '<option value="">— Выберите файл —</option>' + lib.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
+      }
+      
+      const items=studentMaterials[id]||[]; 
+      document.getElementById('matList').innerHTML=items.length?items.map((m,i)=>`<div class="mat-item"><span class="mat-item-name">${m.name}</span><span style="display:flex;gap:10px;align-items:center;"><span class="mat-item-tag">${m.tag}</span><button class="done-open" style="background:var(--purple-field);color:var(--purple);" onclick="removeMaterial(${i})">✕</button></span></div>`).join(''):'<div class="mat-empty">Материалов пока нет.</div>'; 
+    }
+    
     function toggleMatForm(){ document.getElementById('matForm').classList.toggle('show'); }
-    function addMaterial(){ if(currentMatStudent==null){showToast('Сначала выберите ученика');return;} const lib=document.getElementById('matLibSelect').value; const file=document.getElementById('matFileInput').files[0]; let name=lib?lib.replace(/\.[^.]+$/,''):(file?file.name.replace(/\.[^.]+$/,''):''); if(!name){showToast('Выберите файл');return;} (studentMaterials[currentMatStudent]=studentMaterials[currentMatStudent]||[]).push({name,tag:'ДЗ'}); document.getElementById('matLibSelect').value=''; document.getElementById('matFileInput').value=''; toggleMatForm(); selectMatStudent(currentMatStudent); showToast('Материал прикреплён'); }
+    function addMaterial(){ 
+      if(currentMatStudent==null){showToast('Сначала выберите ученика');return;} 
+      const libId = document.getElementById('matLibSelect').value;
+      const file = document.getElementById('matFileInput').files[0]; 
+      let name = '';
+      
+      if (libId) {
+        const libFile = loadLibrary().find(f => f.id === parseInt(libId));
+        if (libFile) name = libFile.name;
+      } else if (file) {
+        name = file.name.replace(/\.[^.]+$/,'');
+      }
+      
+      if(!name){showToast('Выберите файл из библиотеки или загрузите с компьютера');return;} 
+      (studentMaterials[currentMatStudent]=studentMaterials[currentMatStudent]||[]).push({name,tag:'ДЗ'}); 
+      document.getElementById('matLibSelect').value=''; 
+      document.getElementById('matFileInput').value=''; 
+      toggleMatForm(); 
+      selectMatStudent(currentMatStudent); 
+      showToast('Материал прикреплён'); 
+    }
     function removeMaterial(i){ studentMaterials[currentMatStudent].splice(i,1); selectMatStudent(currentMatStudent); }
 
     /* ====== ВЫПОЛНЕННОЕ ====== */
