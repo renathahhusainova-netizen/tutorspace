@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TUTOR SPACE — Библиотека (Преподаватель)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg-main:#FFF1EB; --purple:#7360F9; --purple-light:#EAE5FF; --purple-card:#CDC3FA; --purple-field:#E6DCF6; --green:#B9D440; --text-dark:#111111; --red:#D44040; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg-main); font-family:'Inter',sans-serif; color:var(--text-dark); -webkit-font-smoothing:antialiased; display:flex; flex-direction:column; min-height:100vh; }
+    .container { max-width:1200px; margin:0 auto; padding:0 40px; width:100%; }
+
+    /* --- ШАПКА --- */
+    .header { padding:24px 0; }
+    .header-container { display:flex; justify-content:space-between; align-items:center; }
+    .logo { display:flex; align-items:center; justify-content:center; text-decoration:none; }
+    .logo-text { font-family:'Unbounded',sans-serif; font-size:18px; font-weight:600; color:var(--purple); line-height:1.1; text-transform:uppercase; text-align:center; }
+    .header-nav { display:flex; gap:40px; }
+    .nav-link { font-family:'Unbounded',sans-serif; font-size:14px; color:var(--text-dark); text-decoration:none; text-transform:uppercase; transition:color .2s; }
+    .nav-link:hover,.nav-link.active { color:var(--purple); }
+    .header-profile { position:relative; }
+    .avatar { width:56px; height:56px; background:var(--purple-field); border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; transition:opacity .2s; }
+    .avatar:hover { opacity:.8; }
+    .dropdown-menu { position:absolute; top:70px; right:0; width:340px; background:var(--bg-main); border:1px solid var(--purple); border-radius:22px; padding:32px 0; display:none; flex-direction:column; z-index:100; box-shadow:0 10px 30px rgba(115,96,249,.15); }
+    .dropdown-menu.show { display:flex; }
+    .dropdown-link { font-family:'Unbounded',sans-serif; font-size:16px; color:var(--purple); text-decoration:none; padding:12px 40px; transition:background .2s; white-space:nowrap; }
+    .dropdown-link:hover { background:rgba(115,96,249,.05); }
+    .dropdown-divider { height:1px; background:var(--purple); opacity:.2; margin:20px 40px; }
+
+    /* --- КОНТЕНТ --- */
+    .main-content { padding:40px 0 80px; flex:1; }
+    .page-title { font-family:'Unbounded',sans-serif; font-size:42px; font-weight:500; margin-bottom:8px; }
+    .page-subtitle { font-size:20px; color:#666; margin-bottom:32px; }
+
+    /* --- ПАНЕЛЬ УПРАВЛЕНИЯ --- */
+    .lib-toolbar { display:flex; justify-content:space-between; align-items:center; gap:20px; margin-bottom:30px; flex-wrap:wrap; }
+    .lib-filters { display:flex; gap:10px; flex-wrap:wrap; }
+    .filter-btn { font-family:'Unbounded',sans-serif; font-size:14px; font-weight:500; color:var(--purple); background:#fff; border:2px solid transparent; padding:10px 18px; border-radius:12px; cursor:pointer; transition:.2s; }
+    .filter-btn:hover { background:var(--purple-light); }
+    .filter-btn.active { background:var(--purple); color:#fff; }
+    .filter-btn .count { background:rgba(255,255,255,.3); padding:2px 8px; border-radius:10px; font-size:12px; margin-left:6px; }
+    .filter-btn:not(.active) .count { background:var(--purple-light); color:var(--purple); }
+
+    .lib-search { flex:1; max-width:320px; height:46px; background:#fff; border:1px solid rgba(115,96,249,.15); border-radius:12px; padding:0 18px; font-family:'Inter',sans-serif; font-size:15px; outline:none; transition:.2s; }
+    .lib-search:focus { border-color:var(--purple); box-shadow:0 0 0 2px rgba(115,96,249,.15); }
+
+    .btn-upload { font-family:'Unbounded',sans-serif; font-size:15px; font-weight:500; background:var(--green); color:var(--purple); border:none; border-radius:12px; height:46px; padding:0 24px; cursor:pointer; transition:.2s; display:flex; align-items:center; gap:8px; }
+    .btn-upload:hover { opacity:.85; transform:translateY(-1px); }
+
+    /* --- СЕТКА ФАЙЛОВ --- */
+    .lib-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:20px; }
+
+    .file-card { background:#fff; border:1px solid rgba(115,96,249,.15); border-radius:18px; padding:20px; transition:.2s; position:relative; }
+    .file-card:hover { transform:translateY(-3px); box-shadow:0 8px 24px rgba(115,96,249,.15); border-color:var(--purple); }
+
+    .file-icon { width:56px; height:56px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:28px; margin-bottom:14px; }
+    .file-icon.pdf { background:#FFE5E5; }
+    .file-icon.doc { background:#E5F0FF; }
+    .file-icon.img { background:#FFF4E5; }
+    .file-icon.video { background:#F0E5FF; }
+    .file-icon.archive { background:#E5FFE5; }
+    .file-icon.other { background:var(--purple-light); }
+
+    .file-name { font-family:'Unbounded',sans-serif; font-size:15px; font-weight:500; color:var(--text-dark); margin-bottom:6px; word-break:break-word; line-height:1.3; max-height:40px; overflow:hidden; }
+    .file-meta { font-size:13px; color:#888; margin-bottom:12px; }
+    .file-meta span { margin-right:12px; }
+
+    .file-status { display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; margin-bottom:14px; padding:6px 10px; border-radius:8px; width:fit-content; }
+    .file-status .dot { width:6px; height:6px; border-radius:50%; }
+    /* Приватный */
+    .file-status.private { background:var(--purple-light); color:var(--purple); }
+    .file-status.private .dot { background:var(--purple); }
+    /* Общедоступный */
+    .file-status.public { background:rgba(185,212,64,.25); color:#5A6E18; }
+    .file-status.public .dot { background:var(--green); }
+    /* Для учеников */
+    .file-status.for-students { background:#E5F0FF; color:#3A5A8C; }
+    .file-status.for-students .dot { background:#4A7FB5; }
+
+    .file-actions { display:flex; gap:8px; }
+    .file-btn { flex:1; height:38px; border:none; border-radius:10px; font-family:'Unbounded',sans-serif; font-size:12px; font-weight:500; cursor:pointer; transition:.2s; display:flex; align-items:center; justify-content:center; gap:4px; }
+    .file-btn:hover { opacity:.85; }
+    .file-btn.share { background:var(--purple); color:#fff; }
+    .file-btn.download { background:var(--purple-field); color:var(--purple); }
+    .file-btn.delete { background:rgba(212,64,64,.1); color:var(--red); width:38px; flex:0 0 38px; }
+
+    /* --- ПУСТОЕ СОСТОЯНИЕ --- */
+    .empty-state { text-align:center; padding:80px 20px; color:var(--purple); }
+    .empty-state .icon { font-size:64px; margin-bottom:20px; opacity:.5; }
+    .empty-state h3 { font-family:'Unbounded',sans-serif; font-size:22px; margin-bottom:12px; }
+    .empty-state p { font-size:16px; color:#847BC5; margin-bottom:24px; }
+
+    /* --- МОДАЛКИ --- */
+    .modal-overlay { position:fixed; inset:0; background:rgba(17,17,17,.45); backdrop-filter:blur(4px); display:none; justify-content:center; align-items:center; z-index:1000; padding:20px; }
+    .modal-overlay.show { display:flex; }
+    .modal-content { background:var(--bg-main); border:1px solid var(--purple); border-radius:22px; width:560px; max-width:100%; max-height:90vh; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 20px 60px rgba(115,96,249,.25); animation:mIn .25s ease-out; }
+    @keyframes mIn { from{opacity:0;transform:translateY(14px) scale(.98);} to{opacity:1;transform:none;} }
+    .modal-head { display:flex; justify-content:space-between; align-items:center; padding:24px 30px; border-bottom:1px solid rgba(115,96,249,.15); }
+    .modal-title { font-family:'Unbounded',sans-serif; font-size:20px; font-weight:500; color:var(--purple); }
+    .modal-close { width:36px; height:36px; border-radius:10px; background:var(--purple-field); border:none; color:var(--purple); font-size:18px; cursor:pointer; transition:.2s; }
+    .modal-close:hover { background:var(--purple); color:var(--green); transform:rotate(90deg); }
+    .modal-body { padding:24px 30px; overflow-y:auto; flex:1; }
+
+    /* Зона загрузки */
+    .upload-zone { border:2px dashed var(--purple); border-radius:16px; padding:40px 20px; text-align:center; cursor:pointer; transition:.2s; background:rgba(115,96,249,.03); }
+    .upload-zone:hover { background:rgba(115,96,249,.08); border-color:var(--purple); }
+    .upload-zone.dragover { background:rgba(115,96,249,.15); border-color:var(--purple); transform:scale(1.02); }
+    .upload-zone .icon { font-size:48px; margin-bottom:12px; }
+    .upload-zone h4 { font-family:'Unbounded',sans-serif; font-size:16px; color:var(--purple); margin-bottom:8px; }
+    .upload-zone p { font-size:14px; color:#847BC5; }
+    .upload-zone input[type=file] { display:none; }
+
+    .upload-preview { margin-top:16px; padding:14px; background:#fff; border-radius:12px; border:1px solid rgba(115,96,249,.15); display:none; }
+    .upload-preview.show { display:flex; align-items:center; gap:12px; }
+    .upload-preview .icon { font-size:32px; }
+    .upload-preview .info { flex:1; min-width:0; }
+    .upload-preview .name { font-weight:600; font-size:14px; word-break:break-word; }
+    .upload-preview .size { font-size:12px; color:#888; }
+    .upload-preview .remove { background:none; border:none; color:var(--red); cursor:pointer; font-size:20px; padding:4px 8px; }
+
+    .upload-hint { font-size:13px; color:#847BC5; margin-top:12px; text-align:center; }
+
+    /* Модалка "Поделиться" — ТРИ режима */
+    .share-mode-toggle { display:flex; gap:8px; margin-bottom:20px; background:#fff; padding:6px; border-radius:12px; border:1px solid rgba(115,96,249,.15); }
+    .share-mode-btn { flex:1; padding:12px 6px; border:none; border-radius:8px; background:transparent; font-family:'Unbounded',sans-serif; font-size:12px; font-weight:500; color:var(--purple); cursor:pointer; transition:.2s; white-space:nowrap; }
+    .share-mode-btn.active { background:var(--purple); color:#fff; }
+    .share-mode-btn:hover:not(.active) { background:var(--purple-light); }
+
+    .share-info-box { border-radius:12px; padding:24px 20px; text-align:center; margin-bottom:20px; }
+    .share-info-box .icon { font-size:48px; margin-bottom:12px; }
+    .share-info-box h4 { font-family:'Unbounded',sans-serif; font-size:16px; margin-bottom:8px; }
+    .share-info-box p { font-size:14px; color:#666; line-height:1.5; }
+    .share-info-box.box-private { background:var(--purple-light); }
+    .share-info-box.box-private h4 { color:var(--purple); }
+    .share-info-box.box-public { background:rgba(185,212,64,.25); }
+    .share-info-box.box-public h4 { color:#5A6E18; }
+    .share-info-box.box-students { background:#E5F0FF; }
+    .share-info-box.box-students h4 { color:#3A5A8C; }
+
+    .share-student-list { display:flex; flex-direction:column; gap:10px; max-height:360px; overflow-y:auto; }
+    .share-student { display:flex; align-items:center; gap:12px; padding:12px 14px; background:#fff; border:1px solid rgba(115,96,249,.15); border-radius:12px; cursor:pointer; transition:.2s; }
+    .share-student:hover { border-color:var(--purple); }
+    .share-student.selected { background:var(--purple-light); border-color:var(--purple); }
+    .share-student input[type=checkbox] { width:18px; height:18px; accent-color:var(--purple); cursor:pointer; }
+    .share-student .av { width:36px; height:36px; border-radius:50%; background:var(--green); color:var(--purple); font-family:'Unbounded',sans-serif; font-weight:600; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .share-student .info { flex:1; min-width:0; }
+    .share-student .name { font-weight:600; font-size:14px; }
+    .share-student .subj { font-size:12px; color:#888; }
+
+    .share-selected-count { font-size:13px; font-weight:600; color:var(--purple); margin-bottom:10px; }
+
+    .share-actions { display:flex; gap:12px; margin-top:20px; padding-top:20px; border-top:1px solid rgba(115,96,249,.15); }
+    .share-btn { flex:1; height:44px; border:none; border-radius:12px; font-family:'Unbounded',sans-serif; font-size:14px; font-weight:500; cursor:pointer; transition:.2s; }
+    .share-btn.primary { background:var(--green); color:var(--purple); }
+    .share-btn.secondary { background:var(--purple-field); color:var(--purple); }
+    .share-btn:hover { opacity:.85; }
+
+    .share-empty { text-align:center; padding:30px 20px; color:#847BC5; font-style:italic; background:#fff; border-radius:12px; border:1px solid rgba(115,96,249,.15); }
+    .share-empty a { color:var(--purple); font-weight:600; text-decoration:none; }
+
+    /* --- ПОДВАЛ --- */
+    .footer { background:var(--purple-card); padding:40px 0; margin-top:auto; }
+    .footer-container { display:flex; flex-direction:column; align-items:flex-start; }
+    .footer-logo { display:flex; align-items:center; justify-content:center; text-decoration:none; margin-bottom:24px; }
+    .footer-nav { display:flex; flex-direction:column; gap:12px; margin-bottom:32px; }
+    .footer-link { font-family:'Inter',sans-serif; font-size:20px; font-weight:500; color:var(--purple); text-decoration:none; transition:opacity .2s; }
+    .footer-link:hover { opacity:.7; }
+    .footer-copy { font-family:'Inter',sans-serif; font-size:14px; font-weight:500; color:var(--purple); align-self:flex-end; }
+
+    .toast { position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--purple); color:var(--green); font-family:'Unbounded',sans-serif; font-size:15px; padding:16px 28px; border-radius:16px; box-shadow:0 10px 30px rgba(115,96,249,.3); opacity:0; pointer-events:none; transition:.3s; z-index:2000; max-width:90%; text-align:center; }
+    .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+    @media (max-width:768px){ .header-nav{display:none;} .page-title{font-size:28px;} .lib-toolbar{flex-direction:column;align-items:stretch;} .lib-search{max-width:100%;} .dropdown-menu{width:280px;} .dropdown-link{font-size:14px;padding:10px 30px;} .footer-link{font-size:18px;} .footer-copy{align-self:center;text-align:center;margin-top:16px;} .share-mode-btn{font-size:10px;padding:10px 4px;} }
+  </style>
+</head>
+<body>
+  <header class="header"><div class="container header-container">
+    <a href="dashbord.html" class="logo"><span class="logo-text">TUTOR<br>SPACE</span></a>
+    <nav class="header-nav">
+      <a href="dashbord.html" class="nav-link">Главная</a>
+      <a href="teachersstudents.html" class="nav-link">Ученики</a>
+      <a href="schedule.html" class="nav-link">Календарь</a>
+      <a href="#" class="nav-link">Пакеты</a>
+      <a href="library.html" class="nav-link active">Библиотека</a>
+    </nav>
+    <div class="header-profile">
+      <div class="avatar" onclick="toggleMenu(event)"><svg width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="#7360F9"/><path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="#7360F9"/></svg></div>
+      <div class="dropdown-menu" id="profileMenu">
+        <a href="teacherprofil.html" class="dropdown-link">Мой профиль</a>
+        <a href="teachersstudents.html" class="dropdown-link">Ученики</a>
+        <a href="schedule.html" class="dropdown-link">Календарь</a>
+        <a href="#" class="dropdown-link">Тариф и оплата</a>
+        <a href="library.html" class="dropdown-link">Библиотека</a>
+        <a href="#" class="dropdown-link">Пригласить друга</a>
+        <div class="dropdown-divider"></div>
+        <a href="#" class="dropdown-link">Помощь и поддержка</a>
+        <a href="#" class="dropdown-link">Выйти</a>
+      </div>
+    </div>
+  </div></header>
+
+  <main class="main-content"><div class="container">
+    <h1 class="page-title">Библиотека</h1>
+    <p class="page-subtitle">Учебники, рабочие тетради и другие материалы. По умолчанию файлы приватные — открывайте доступ ученикам по необходимости.</p>
+
+    <div class="lib-toolbar">
+      <div class="lib-filters">
+        <button class="filter-btn active" data-filter="all" onclick="setFilter('all', this)">Все <span class="count" id="countAll">0</span></button>
+        <button class="filter-btn" data-filter="private" onclick="setFilter('private', this)">Приватные <span class="count" id="countPrivate">0</span></button>
+        <button class="filter-btn" data-filter="public" onclick="setFilter('public', this)">Общедоступные <span class="count" id="countPublic">0</span></button>
+        <button class="filter-btn" data-filter="students" onclick="setFilter('students', this)">Для учеников <span class="count" id="countStudents">0</span></button>
+      </div>
+      <input type="text" class="lib-search" id="searchInput" placeholder="Поиск по названию..." oninput="renderLibrary()">
+      <button class="btn-upload" onclick="openUploadModal()">
+        <span>+</span> Загрузить файл
+      </button>
+    </div>
+
+    <div class="lib-grid" id="libGrid"></div>
+    <div class="empty-state" id="emptyState" style="display:none;">
+      <div class="icon">📚</div>
+      <h3>Библиотека пуста</h3>
+      <p>Загрузите первый файл — учебник, рабочую тетрадь или любой другой материал.</p>
+      <button class="btn-upload" onclick="openUploadModal()" style="margin:0 auto;">
+        <span>+</span> Загрузить файл
+      </button>
+    </div>
+  </div></main>
+
+  <!-- Модалка загрузки -->
+  <div class="modal-overlay" id="uploadModal">
+    <div class="modal-content">
+      <div class="modal-head">
+        <div class="modal-title">Загрузить файл</div>
+        <button class="modal-close" onclick="closeModal('uploadModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()">
+          <div class="icon">📁</div>
+          <h4>Перетащите файл сюда или нажмите для выбора</h4>
+          <p>Поддерживаются PDF, DOC, DOCX, XLS, XLSX, PPT, JPG, PNG, ZIP и другие форматы</p>
+          <input type="file" id="fileInput" onchange="handleFileSelect(event)">
+        </div>
+        <div class="upload-preview" id="uploadPreview">
+          <div class="icon" id="previewIcon">📄</div>
+          <div class="info">
+            <div class="name" id="previewName"></div>
+            <div class="size" id="previewSize"></div>
+          </div>
+          <button class="remove" onclick="clearUpload()">✕</button>
+        </div>
+        <div class="upload-hint">Максимальный размер файла: 5 МБ. Файл будет сохранён локально в браузере.</div>
+        <div class="share-actions">
+          <button class="share-btn secondary" onclick="closeModal('uploadModal')">Отмена</button>
+          <button class="share-btn primary" id="uploadBtn" onclick="uploadFile()" disabled>Загрузить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка "Поделиться" -->
+  <div class="modal-overlay" id="shareModal">
+    <div class="modal-content">
+      <div class="modal-head">
+        <div class="modal-title">Настроить доступ к файлу</div>
+        <button class="modal-close" onclick="closeModal('shareModal')">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:14px; color:#666; margin-bottom:16px;">
+          Файл: <strong id="shareFileName" style="color:var(--purple);"></strong>
+        </p>
+
+        <!-- ТРИ режима -->
+        <div class="share-mode-toggle">
+          <button class="share-mode-btn" id="modePrivateBtn" onclick="setShareMode('private')">🔒 Приватный</button>
+          <button class="share-mode-btn" id="modePublicBtn" onclick="setShareMode('public')">🌐 Общедоступный</button>
+          <button class="share-mode-btn" id="modeStudentsBtn" onclick="setShareMode('students')">👥 Для учеников</button>
+        </div>
+
+        <!-- Режим "Приватный" -->
+        <div id="shareModePrivate" style="display:none;">
+          <div class="share-info-box box-private">
+            <div class="icon">🔒</div>
+            <h4>Только вы видите этот файл</h4>
+            <p>Ни один ученик не сможет получить доступ к материалу, пока вы не измените настройки.</p>
+          </div>
+        </div>
+
+        <!-- Режим "Общедоступный" -->
+        <div id="shareModePublic" style="display:none;">
+          <div class="share-info-box box-public">
+            <div class="icon">🌐</div>
+            <h4>Доступен всем ученикам</h4>
+            <p>Каждый ученик из вашего списка сможет скачать и открыть этот файл.</p>
+          </div>
+        </div>
+
+        <!-- Режим "Для конкретных учеников" -->
+        <div id="shareModeStudents" style="display:none;">
+          <div class="share-info-box box-students">
+            <div class="icon">👥</div>
+            <h4>Выберите учеников</h4>
+            <p>Отметьте галочками тех, кому хотите открыть доступ.</p>
+          </div>
+          <div class="share-selected-count" id="selectedCount">Выбрано: 0</div>
+          <div class="share-student-list" id="shareStudentList"></div>
+        </div>
+
+        <div class="share-actions">
+          <button class="share-btn secondary" onclick="closeModal('shareModal')">Отмена</button>
+          <button class="share-btn primary" onclick="saveSharing()">Сохранить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer"><div class="container footer-container">
+    <a href="dashbord.html" class="footer-logo"><span class="logo-text">TUTOR<br>SPACE</span></a>
+    <nav class="footer-nav"><a href="#" class="footer-link">Помощь</a><a href="#" class="footer-link">Поддержка</a><a href="#" class="footer-link">Настройки аккаунта</a></nav>
+    <p class="footer-copy">© 2026 TutorSpace. Все права защищены.</p>
+  </div></footer>
+
+  <script>
+    const DATA_KEY = 'tutorStudentsData';
+    const LIBRARY_KEY = 'tutorLibrary';
+
+    let library = [];
+    let currentFilter = 'all';
+    let currentShareId = null;
+    let currentShareMode = 'private'; // 'private' | 'public' | 'students'
+    let pendingFile = null;
+
+    /* ====== ХРАНИЛИЩЕ ====== */
+    function loadLibrary() {
+      try {
+        const d = JSON.parse(localStorage.getItem(LIBRARY_KEY));
+        library = Array.isArray(d) ? d : [];
+      } catch(e) { library = []; }
+    }
+    function saveLibrary() {
+      localStorage.setItem(LIBRARY_KEY, JSON.stringify(library));
+    }
+    function loadStudents() {
+      try {
+        const d = JSON.parse(localStorage.getItem(DATA_KEY));
+        return (d && Array.isArray(d.students)) ? d.students.filter(s => !s.archived) : [];
+      } catch(e) { return []; }
+    }
+
+    /* ====== ОПРЕДЕЛЕНИЕ СТАТУСА ФАЙЛА ====== */
+    // Возвращает: 'private' | 'public' | 'students'
+    function getFileAccess(f) {
+      if (f.isPrivate) return 'private';
+      if (f.sharedWithAll) return 'public';
+      if (f.sharedWith && f.sharedWith.length > 0) return 'students';
+      return 'private'; // fallback
+    }
+
+    /* ====== УТИЛИТЫ ====== */
+    function getFileType(name) {
+      const ext = name.split('.').pop().toLowerCase();
+      if (['pdf'].includes(ext)) return { type: 'pdf', icon: '📕', cls: 'pdf' };
+      if (['doc','docx','txt','rtf','odt'].includes(ext)) return { type: 'doc', icon: '📄', cls: 'doc' };
+      if (['xls','xlsx','csv'].includes(ext)) return { type: 'doc', icon: '📊', cls: 'doc' };
+      if (['ppt','pptx','key'].includes(ext)) return { type: 'doc', icon: '📽️', cls: 'doc' };
+      if (['jpg','jpeg','png','gif','svg','webp'].includes(ext)) return { type: 'img', icon: '🖼️', cls: 'img' };
+      if (['mp4','mov','avi','mkv','webm'].includes(ext)) return { type: 'video', icon: '🎬', cls: 'video' };
+      if (['mp3','wav','ogg','m4a'].includes(ext)) return { type: 'video', icon: '🎵', cls: 'video' };
+      if (['zip','rar','7z','tar','gz'].includes(ext)) return { type: 'archive', icon: '📦', cls: 'archive' };
+      return { type: 'other', icon: '📎', cls: 'other' };
+    }
+
+    function formatSize(bytes) {
+      if (bytes < 1024) return bytes + ' Б';
+      if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' КБ';
+      return (bytes/1024/1024).toFixed(2) + ' МБ';
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return '';
+      const d = new Date(dateStr);
+      return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
+    }
+
+    function getInitials(name) {
+      const p = name.trim().split(/\s+/);
+      return ((p[1]||'')[0] || (p[0]||'')[0] || '') + ((p[0]||'')[0] || '');
+    }
+
+    /* ====== РЕНДЕР ====== */
+    function renderLibrary() {
+      const grid = document.getElementById('libGrid');
+      const empty = document.getElementById('emptyState');
+      const search = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      // Счётчики по трём статусам
+      document.getElementById('countAll').textContent = library.length;
+      document.getElementById('countPrivate').textContent = library.filter(f => getFileAccess(f) === 'private').length;
+      document.getElementById('countPublic').textContent = library.filter(f => getFileAccess(f) === 'public').length;
+      document.getElementById('countStudents').textContent = library.filter(f => getFileAccess(f) === 'students').length;
+
+      let filtered = library.filter(f => {
+        const acc = getFileAccess(f);
+        if (currentFilter === 'all') return true;
+        if (currentFilter === 'private' && acc === 'private') return true;
+        if (currentFilter === 'public' && acc === 'public') return true;
+        if (currentFilter === 'students' && acc === 'students') return true;
+        return false;
+      });
+
+      if (search) {
+        filtered = filtered.filter(f => f.name.toLowerCase().includes(search));
+      }
+
+      if (filtered.length === 0 && library.length === 0) {
+        grid.style.display = 'none';
+        empty.style.display = 'block';
+        return;
+      }
+
+      empty.style.display = 'none';
+      grid.style.display = 'grid';
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:#847BC5;">Ничего не найдено</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(f => {
+        const ft = getFileType(f.name);
+        const acc = getFileAccess(f);
+        const sharedCount = (f.sharedWith || []).length;
+
+        let statusCls, statusText;
+        if (acc === 'private') {
+          statusCls = 'private';
+          statusText = '🔒 Приватный';
+        } else if (acc === 'public') {
+          statusCls = 'public';
+          statusText = '🌐 Общедоступный';
+        } else {
+          statusCls = 'for-students';
+          statusText = `👥 Для учеников (${sharedCount})`;
+        }
+
+        const date = formatDate(f.uploadedAt);
+
+        return `
+          <div class="file-card">
+            <div class="file-icon ${ft.cls}">${ft.icon}</div>
+            <div class="file-name" title="${f.name}">${f.name}</div>
+            <div class="file-meta">
+              <span>${formatSize(f.size)}</span>
+              <span>${date}</span>
+            </div>
+            <div class="file-status ${statusCls}">
+              <span class="dot"></span>
+              ${statusText}
+            </div>
+            <div class="file-actions">
+              <button class="file-btn share" onclick="openShareModal(${f.id})">
+                ${acc === 'private' ? '🔓 Поделиться' : '✏️ Доступ'}
+              </button>
+              <button class="file-btn download" onclick="downloadFile(${f.id})">⬇</button>
+              <button class="file-btn delete" onclick="deleteFile(${f.id})">✕</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderLibrary();
+    }
+
+    /* ====== ЗАГРУЗКА ФАЙЛОВ ====== */
+    function openUploadModal() {
+      clearUpload();
+      document.getElementById('uploadModal').classList.add('show');
+    }
+
+    function clearUpload() {
+      pendingFile = null;
+      document.getElementById('fileInput').value = '';
+      document.getElementById('uploadPreview').classList.remove('show');
+      document.getElementById('uploadBtn').disabled = true;
+    }
+
+    function handleFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      processFile(file);
+    }
+
+    function processFile(file) {
+      if (file.size > 5 * 1024 * 1024) {
+        showToast('Файл слишком большой. Максимум 5 МБ.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        pendingFile = {
+          name: file.name,
+          size: file.size,
+          type: file.type,
+          data: ev.target.result
+        };
+        const ft = getFileType(file.name);
+        document.getElementById('previewIcon').textContent = ft.icon;
+        document.getElementById('previewName').textContent = file.name;
+        document.getElementById('previewSize').textContent = formatSize(file.size);
+        document.getElementById('uploadPreview').classList.add('show');
+        document.getElementById('uploadBtn').disabled = false;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function uploadFile() {
+      if (!pendingFile) return;
+
+      const newFile = {
+        id: Date.now(),
+        name: pendingFile.name,
+        size: pendingFile.size,
+        type: pendingFile.type,
+        data: pendingFile.data,
+        uploadedAt: new Date().toISOString(),
+        isPrivate: true,
+        sharedWithAll: false,
+        sharedWith: []
+      };
+
+      library.push(newFile);
+      saveLibrary();
+      closeModal('uploadModal');
+      renderLibrary();
+      showToast('✅ Файл загружен. По умолчанию он приватный.');
+    }
+
+    const uploadZone = document.getElementById('uploadZone');
+    if (uploadZone) {
+      uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('dragover'); });
+      uploadZone.addEventListener('dragleave', e => { e.preventDefault(); uploadZone.classList.remove('dragover'); });
+      uploadZone.addEventListener('drop', e => {
+        e.preventDefault();
+        uploadZone.classList.remove('dragover');
+        const file = e.dataTransfer.files[0];
+        if (file) processFile(file);
+      });
+    }
+
+    /* ====== ПОДЕЛИТЬСЯ (3 РЕЖИМА) ====== */
+    function setShareMode(mode) {
+      currentShareMode = mode;
+      document.getElementById('modePrivateBtn').classList.toggle('active', mode === 'private');
+      document.getElementById('modePublicBtn').classList.toggle('active', mode === 'public');
+      document.getElementById('modeStudentsBtn').classList.toggle('active', mode === 'students');
+      document.getElementById('shareModePrivate').style.display = mode === 'private' ? 'block' : 'none';
+      document.getElementById('shareModePublic').style.display = mode === 'public' ? 'block' : 'none';
+      document.getElementById('shareModeStudents').style.display = mode === 'students' ? 'block' : 'none';
+
+      // Если включили режим "Для учеников" — обновляем счётчик
+      if (mode === 'students') updateSelectedCount();
+    }
+
+    function updateSelectedCount() {
+      const checked = document.querySelectorAll('#shareStudentList input[type=checkbox]:checked').length;
+      document.getElementById('selectedCount').textContent = `Выбрано: ${checked}`;
+    }
+
+    function openShareModal(fileId) {
+      const file = library.find(f => f.id === fileId);
+      if (!file) return;
+      currentShareId = fileId;
+
+      document.getElementById('shareFileName').textContent = file.name;
+
+      // Определяем текущий режим из данных файла
+      const acc = getFileAccess(file);
+      setShareMode(acc);
+
+      const students = loadStudents();
+      const list = document.getElementById('shareStudentList');
+
+      if (students.length === 0) {
+        list.innerHTML = '<div class="share-empty">У вас пока нет учеников.<br><a href="teachersstudents.html?add=1">Добавить ученика →</a></div>';
+      } else {
+        list.innerHTML = students.map(s => {
+          const isSelected = (file.sharedWith || []).includes(s.id);
+          const initials = getInitials(s.name);
+          return `
+            <label class="share-student ${isSelected ? 'selected' : ''}">
+              <input type="checkbox" ${isSelected ? 'checked' : ''} value="${s.id}" onchange="onStudentToggle(this)">
+              <div class="av">${initials}</div>
+              <div class="info">
+                <div class="name">${s.name}</div>
+                <div class="subj">${s.subject || 'Предмет не указан'}</div>
+              </div>
+            </label>
+          `;
+        }).join('');
+      }
+
+      updateSelectedCount();
+      document.getElementById('shareModal').classList.add('show');
+    }
+
+    // Обработчик чекбокса: меняем класс .selected у label и обновляем счётчик
+    function onStudentToggle(cb) {
+      const label = cb.closest('.share-student');
+      label.classList.toggle('selected', cb.checked);
+      updateSelectedCount();
+    }
+
+    function saveSharing() {
+      const file = library.find(f => f.id === currentShareId);
+      if (!file) return;
+
+      if (currentShareMode === 'private') {
+        file.isPrivate = true;
+        file.sharedWithAll = false;
+        file.sharedWith = [];
+      } else if (currentShareMode === 'public') {
+        const students = loadStudents();
+        if (students.length === 0) {
+          showToast('⚠️ Сначала добавьте хотя бы одного ученика');
+          return;
+        }
+        file.isPrivate = false;
+        file.sharedWithAll = true;
+        file.sharedWith = [];
+      } else { // students
+        const checkboxes = document.querySelectorAll('#shareStudentList input[type=checkbox]:checked');
+        const selectedIds = Array.from(checkboxes).map(cb => parseInt(cb.value));
+
+        if (selectedIds.length === 0) {
+          showToast('⚠️ Выберите хотя бы одного ученика или смените режим');
+          return;
+        }
+        file.isPrivate = false;
+        file.sharedWithAll = false;
+        file.sharedWith = selectedIds;
+      }
+
+      saveLibrary();
+      closeModal('shareModal');
+      renderLibrary();
+
+      if (currentShareMode === 'private') {
+        showToast('🔒 Файл снова приватный');
+      } else if (currentShareMode === 'public') {
+        showToast('🌐 Файл стал общедоступным для всех учеников');
+      } else {
+        showToast(`👥 Доступ открыт для ${file.sharedWith.length} ученик(ов)`);
+      }
+    }
+
+    /* ====== СКАЧИВАНИЕ / УДАЛЕНИЕ ====== */
+    function downloadFile(fileId) {
+      const file = library.find(f => f.id === fileId);
+      if (!file) return;
+      const a = document.createElement('a');
+      a.href = file.data;
+      a.download = file.name;
+      a.click();
+    }
+
+    function deleteFile(fileId) {
+      const file = library.find(f => f.id === fileId);
+      if (!file) return;
+      if (!confirm(`Удалить файл "${file.name}"?`)) return;
+      library = library.filter(f => f.id !== fileId);
+      saveLibrary();
+      renderLibrary();
+      showToast('Файл удалён');
+    }
+
+    /* ====== ОБЩЕЕ ====== */
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+    document.querySelectorAll('.modal-overlay').forEach(ov => {
+      ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('show'); });
+    });
+
+    let toastTimer;
+    function showToast(m) {
+      const t = document.getElementById('toast');
+      t.textContent = m;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function toggleMenu(e) { e.stopPropagation(); document.getElementById('profileMenu').classList.toggle('show'); }
+    window.onclick = function(e) { const m = document.getElementById('profileMenu'); if (m.classList.contains('show')) m.classList.remove('show'); };
+
+    window.addEventListener('storage', e => {
+      if (e.key === DATA_KEY || e.key === LIBRARY_KEY) {
+        loadLibrary();
+        renderLibrary();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadLibrary();
+      renderLibrary();
+    });
+  </script>
+</body>
+</html>

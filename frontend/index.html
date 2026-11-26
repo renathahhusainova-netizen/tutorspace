@@ -13,10 +13,9 @@
   <link rel="stylesheet" href="globals.css">
   <link rel="stylesheet" href="style.css">
   
-  <!-- Добавленный блок для ссылок -->
   <style>
     .login-links .link {
-      color: #A79AFF; /* Тот самый цвет */
+      color: #A79AFF;
       text-decoration: none;
     }
     
@@ -30,17 +29,16 @@
     <section class="login-card" aria-labelledby="page-title">
       <h1 class="login-title" id="page-title">TUTOR SPACE</h1>
 
-      <form action="#" method="post" class="login-form">
+      <form action="#" method="post" class="login-form" id="loginForm">
         
         <!-- Поле Почты -->
         <input
           class="input"
           id="email"
           name="email"
-          type="email"
+          type="text" 
           placeholder="Почта"
           aria-label="Почта"
-          autocomplete="email"
           required
         >
 
@@ -52,7 +50,6 @@
           type="password"
           placeholder="Пароль"
           aria-label="Пароль"
-          autocomplete="current-password"
           required
         >
 
@@ -65,5 +62,23 @@
       </div>
     </section>
   </main>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault(); 
+      
+      // Получаем то, что ввели в поле "Почта"
+      const emailValue = document.getElementById('email').value.toLowerCase();
+
+      // Проверка для теста: если ввели слово "student", идем на страницу ученика
+      if (emailValue === 'student') {
+        window.location.href = 'student_dashboard.html';
+      } 
+      // В остальных случаях идем на страницу преподавателя
+      else {
+        window.location.href = 'dashboard.html';
+      }
+    });
+  </script>
 </body>
 </html>

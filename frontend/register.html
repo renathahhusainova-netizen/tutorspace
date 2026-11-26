@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Unbounded:wght@400;500&display=swap" rel="stylesheet">
   
-
   <style>
     * {
       box-sizing: border-box;
@@ -50,14 +49,13 @@
       gap: 15px;
     }
 
-    /* Поля ввода */
     .input-field {
       width: 100%;
       padding: 16px 20px;
       border: none;
       border-radius: 12px;
       background-color: #E6DCF6; 
-      color: #333; /* Сделал цвет текста темным, чтобы было видно, что вы печатаете */
+      color: #333; 
       font-size: 16px;
       outline: none;
       text-align: center; 
@@ -160,12 +158,13 @@
     <h1>TUTOR SPACE</h1>
     
     <form id="registerForm">
-      <!-- Поля ввода (type="text", "email", "password") -->
       <input type="email" name="email" class="input-field" placeholder="Почта" required />
       <input type="password" name="password" class="input-field" placeholder="Пароль" required />
       <input type="text" name="username" class="input-field" placeholder="Имя пользователя" required />
 
       <div class="role-buttons">
+        <input type="hidden" id="selectedRole" value="student">
+        
         <button type="button" class="role-btn active" id="btn-student" onclick="selectRole('student')">Ученик</button>
         <button type="button" class="role-btn" id="btn-teacher" onclick="selectRole('teacher')">Преподаватель</button>
       </div>
@@ -187,6 +186,7 @@
     function selectRole(role) {
       document.getElementById('btn-student').classList.remove('active');
       document.getElementById('btn-teacher').classList.remove('active');
+      document.getElementById('selectedRole').value = role;
 
       if (role === 'student') {
         document.getElementById('btn-student').classList.add('active');
@@ -197,6 +197,7 @@
       }
     }
 
+<<<<<<< HEAD
     // Отправка формы
     document.addEventListener('DOMContentLoaded', () => {
       const form = document.getElementById('registerForm');
@@ -240,6 +241,21 @@
           alert('Ошибка сети. Убедитесь, что сервер Django запущен.');
         }
       });
+=======
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const role = document.getElementById('selectedRole').value;
+
+      // Если это преподаватель — на его дашборд
+      if (role === 'teacher') {
+        window.location.href = 'dashboard.html';
+      } 
+      // Если ученик — на его дашборд
+      else {
+        window.location.href = 'student_dashboard.html';
+      }
+>>>>>>> dd12ef7bb2f2c02d4e2e3efc2971f3e66e4bbb5f
     });
   </script>
 
