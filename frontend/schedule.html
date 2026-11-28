@@ -138,8 +138,7 @@
         <a href="dashbord.html" class="nav-link">Главная</a>
         <a href="teachersstudents.html" class="nav-link">Ученики</a>
         <a href="schedule.html" class="nav-link active">Календарь</a>
-        <a href="#" class="nav-link">Пакеты</a>
-        <!-- ИЗМЕНЕНО: Ссылка на Библиотеку -->
+        <a href="packages.html" class="nav-link">Пакеты</a>
         <a href="library.html" class="nav-link">Библиотека</a>
       </nav>
       <div class="header-profile">
@@ -149,10 +148,10 @@
         <div class="dropdown-menu" id="profileMenu">
           <a href="teacherprofil.html" class="dropdown-link">Мой профиль</a>
           <a href="teachersstudents.html" class="dropdown-link">Ученики</a>
-          <a href="schedule.html" class="dropdown-link">Расписание</a>
-          <a href="#" class="dropdown-link">Тариф и оплата</a>
-          <!-- ИЗМЕНЕНО: Ссылка на Библиотеку (было "Материалы") -->
+          <a href="schedule.html" class="dropdown-link">Календарь</a>
+          <a href="packages.html" class="dropdown-link">Тариф и оплата</a>
           <a href="library.html" class="dropdown-link">Библиотека</a>
+          <a href="#" class="dropdown-link">Пригласить друга</a>
           <div class="dropdown-divider"></div>
           <a href="#" class="dropdown-link">Помощь и поддержка</a>
           <a href="#" class="dropdown-link">Выйти</a>
@@ -257,19 +256,24 @@
   <footer class="footer">
     <div class="container footer-container">
       <a href="dashbord.html" class="footer-logo"><span class="logo-text">TUTOR<br>SPACE</span></a>
-      <nav class="footer-nav"><a href="#" class="footer-link">Помощь</a><a href="#" class="footer-link">Поддержка</a><a href="#" class="footer-link">Настройки аккаунта</a></nav>
+      <nav class="footer-nav"><a href="#" class="footer-link">Помощь</a><a href="#" class="footer-link">Поддержка</a><a href="packages.html" class="footer-link">Тариф и оплата</a></nav>
       <p class="footer-copy">© 2026 TutorSpace. Все права защищены.</p>
     </div>
   </footer>
 
   <script>
+    // ===== ЕДИНЫЕ КЛЮЧИ ХРАНИЛИЩА =====
     const DATA_KEY = 'tutorStudentsData';
+    const SUB_KEY = 'tutorSubscription';
+
+    // ===== КОНФИГ ТАРИФОВ (для проверки лимита при одобрении запроса) =====
+    const PLAN_LIMITS = { free: 5, pro: 15, premium: Infinity };
 
     function loadData() {
       try {
         const d = JSON.parse(localStorage.getItem(DATA_KEY));
         return {
-          students: (d && Array.isArray(d.students)) ? d.students.filter(s => !s.archived) : [],
+          students: (d && Array.isArray(d.students)) ? d.students : [],
           lessons: (d && Array.isArray(d.lessons)) ? d.lessons : [],
           requests: (d && Array.isArray(d.requests)) ? d.requests : []
         };
@@ -278,6 +282,13 @@
     function saveData(students, lessons, requests) {
       const current = JSON.parse(localStorage.getItem(DATA_KEY)) || {};
       localStorage.setItem(DATA_KEY, JSON.stringify({ ...current, students, lessons, requests }));
+    }
+    function getSubscription() {
+      try {
+        const d = JSON.parse(localStorage.getItem(SUB_KEY));
+        if (d && PLAN_LIMITS[d.plan] !== undefined) return d.plan;
+      } catch(e) {}
+      return 'free';
     }
     function getStudentName(id){ const s=loadData().students.find(x=>x.id===id); return s?s.name:'Неизвестный ученик'; }
     function getStudentSubject(id){ const s=loadData().students.find(x=>x.id===id); return s?s.subject:''; }
@@ -324,6 +335,7 @@
         list.appendChild(div);
       });
     }
+
     function approveRequest(id) {
       const data = loadData();
       const req = data.requests.find(r => r.id === id);
@@ -331,13 +343,27 @@
         const student = data.students.find(s => s.name === req.student);
         const studentId = student ? student.id : 0;
         const endMin = timeToMinutes(req.start) + req.duration;
-        data.lessons.push({ id: Date.now(), type: 'lesson', studentId, date: req.date, time: req.start, startDate: req.date, startTime: req.start, endDate: req.date, endTime: minutesToTime(endMin), status: 'planned' });
+        data.lessons.push({
+          id: Date.now(),
+          type: 'lesson',
+          studentId,
+          date: req.date, time: req.start,
+          startDate: req.date, startTime: req.start,
+          endDate: req.date, endTime: minutesToTime(endMin),
+          status: 'planned'
+        });
         data.requests = data.requests.filter(r => r.id !== id);
         saveData(data.students, data.lessons, data.requests);
         renderRequests(); renderCalendar(); showToast('Запрос одобрен и добавлен в расписание');
       }
     }
-    function rejectRequest(id) { const data = loadData(); data.requests = data.requests.filter(r => r.id !== id); saveData(data.students, data.lessons, data.requests); renderRequests(); showToast('Запрос отклонен'); }
+
+    function rejectRequest(id) {
+      const data = loadData();
+      data.requests = data.requests.filter(r => r.id !== id);
+      saveData(data.students, data.lessons, data.requests);
+      renderRequests(); showToast('Запрос отклонен');
+    }
 
     function updateClock() {
       const now = new Date();
@@ -569,6 +595,15 @@
 
     let toastTimer;
     function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600); }
+
+    // ===== СИНХРОНИЗАЦИЯ С ДРУГИМИ ВКЛАДКАМИ =====
+    window.addEventListener('storage', e => {
+      if (e.key === DATA_KEY || e.key === SUB_KEY) {
+        renderRequests();
+        populateStudentSelect();
+        renderCalendar();
+      }
+    });
   </script>
 </body>
 </html>

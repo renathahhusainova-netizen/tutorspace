@@ -145,9 +145,8 @@
     <nav class="header-nav">
       <a href="dashbord.html" class="nav-link">Главная</a>
       <a href="teachersstudents.html" class="nav-link">Ученики</a>
-      <!-- ИЗМЕНЕНО: Ссылка на Календарь уже была правильной -->
       <a href="schedule.html" class="nav-link">Календарь</a>
-      <a href="#" class="nav-link">Пакеты</a>
+      <a href="packages.html" class="nav-link">Пакеты</a>
       <a href="library.html" class="nav-link active">Библиотека</a>
     </nav>
     <div class="header-profile">
@@ -155,9 +154,8 @@
       <div class="dropdown-menu" id="profileMenu">
         <a href="teacherprofil.html" class="dropdown-link">Мой профиль</a>
         <a href="teachersstudents.html" class="dropdown-link">Ученики</a>
-        <!-- ИЗМЕНЕНО: Ссылка на Календарь уже была правильной -->
         <a href="schedule.html" class="dropdown-link">Календарь</a>
-        <a href="#" class="dropdown-link">Тариф и оплата</a>
+        <a href="packages.html" class="dropdown-link">Тариф и оплата</a>
         <a href="library.html" class="dropdown-link">Библиотека</a>
         <a href="#" class="dropdown-link">Пригласить друга</a>
         <div class="dropdown-divider"></div>
@@ -215,7 +213,7 @@
           </div>
           <button class="remove" onclick="clearUpload()">✕</button>
         </div>
-        <div class="upload-hint">Максимальный размер файла: 5 МБ. Файл будет сохранён локально в браузере.</div>
+        <div class="upload-hint">Максимальный размер файла: 50 МБ. Файл сохраняется в IndexedDB браузера.</div>
         <div class="share-actions">
           <button class="share-btn secondary" onclick="closeModal('uploadModal')">Отмена</button>
           <button class="share-btn primary" id="uploadBtn" onclick="uploadFile()" disabled>Загрузить</button>
@@ -274,13 +272,14 @@
 
   <footer class="footer"><div class="container footer-container">
     <a href="dashbord.html" class="footer-logo"><span class="logo-text">TUTOR<br>SPACE</span></a>
-    <nav class="footer-nav"><a href="#" class="footer-link">Помощь</a><a href="#" class="footer-link">Поддержка</a><a href="#" class="footer-link">Настройки аккаунта</a></nav>
+    <nav class="footer-nav"><a href="#" class="footer-link">Помощь</a><a href="#" class="footer-link">Поддержка</a><a href="packages.html" class="footer-link">Тариф и оплата</a></nav>
     <p class="footer-copy">© 2026 TutorSpace. Все права защищены.</p>
   </div></footer>
 
   <script>
     const DATA_KEY = 'tutorStudentsData';
     const LIBRARY_KEY = 'tutorLibrary';
+    const SUB_KEY = 'tutorSubscription';
 
     let library = [];
     let currentFilter = 'all';
@@ -447,8 +446,8 @@
     }
 
     function processFile(file) {
-      if (file.size > 5 * 1024 * 1024) {
-        showToast('Файл слишком большой. Максимум 5 МБ.');
+      if (file.size > 50 * 1024 * 1024) {
+        showToast('Файл слишком большой. Максимум 50 МБ.');
         return;
       }
 
@@ -642,8 +641,9 @@
     function toggleMenu(e) { e.stopPropagation(); document.getElementById('profileMenu').classList.toggle('show'); }
     window.onclick = function(e) { const m = document.getElementById('profileMenu'); if (m.classList.contains('show')) m.classList.remove('show'); };
 
+    // Синхронизация со всеми страницами
     window.addEventListener('storage', e => {
-      if (e.key === DATA_KEY || e.key === LIBRARY_KEY) {
+      if (e.key === DATA_KEY || e.key === LIBRARY_KEY || e.key === SUB_KEY) {
         loadLibrary();
         renderLibrary();
       }

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root { --bg-main:#FFF1EB; --purple:#7360F9; --purple-light:#C1B8FD; --purple-card:#CDC3FA; --purple-field:#E6DCF6; --green:#B9D440; --text-dark:#111111; }
+    :root { --bg-main:#FFF1EB; --purple:#7360F9; --purple-light:#C1B8FD; --purple-card:#CDC3FA; --purple-field:#E6DCF6; --green:#B9D440; --text-dark:#111111; --red:#D44040; --amber:#F5A623; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { background:var(--bg-main); font-family:'Inter',sans-serif; color:var(--text-dark); -webkit-font-smoothing:antialiased; display:flex; flex-direction:column; min-height:100vh; }
     .container { max-width:1200px; margin:0 auto; padding:0 40px; width:100%; }
@@ -69,13 +69,10 @@
     .app-modal-close { width:40px; height:40px; border-radius:12px; background:var(--purple-field); border:none; color:var(--purple); font-size:20px; cursor:pointer; transition:.2s; }
     .app-modal-close:hover { background:var(--purple); color:var(--green); transform:rotate(90deg); }
     .app-modal-body { padding:24px 30px; overflow-y:auto; flex:1; }
-    
-    /* Заглушка когда нет учеников */
     .empty-placeholder { text-align:center; padding:60px 20px; color:#847BC5; }
     .empty-placeholder h3 { font-family:'Unbounded',sans-serif; font-size:22px; color:var(--purple); margin-bottom:16px; }
     .empty-placeholder p { font-size:16px; margin-bottom:24px; line-height:1.5; }
     .empty-placeholder .btn { width:auto; padding:0 32px; margin:0 auto; }
-    
     .chat-layout { display:grid; grid-template-columns:260px 1fr; gap:20px; height:460px; }
     .chat-list { display:flex; flex-direction:column; gap:10px; overflow-y:auto; }
     .chat-person { display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:14px; cursor:pointer; background:#fff; border:1px solid rgba(115,96,249,.15); transition:.2s; }
@@ -109,6 +106,9 @@
     .mat-form.show { display:flex; } .mat-form label { font-family:'Unbounded',sans-serif; font-size:13px; font-weight:500; }
     .mat-form select,.mat-form input[type=text] { height:46px; border:none; border-radius:12px; padding:0 16px; font-family:'Inter',sans-serif; font-size:15px; outline:none; background:#fff; }
     .mat-form input[type=file] { font-size:14px; } .mat-form-actions { display:flex; gap:12px; }
+    .mat-lib-hint { font-size:12px; color:#847BC5; margin-top:4px; }
+    .mat-lib-hint a { color:var(--purple); font-weight:600; text-decoration:none; }
+    .mat-lib-hint a:hover { text-decoration:underline; }
     .done-list { display:flex; flex-direction:column; gap:12px; }
     .done-item { background:#fff; border:1px solid rgba(115,96,249,.15); border-radius:14px; padding:16px 18px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
     .done-info { flex:1; min-width:200px; } .done-student { font-family:'Unbounded',sans-serif; font-size:16px; font-weight:500; }
@@ -141,8 +141,7 @@
       <a href="dashbord.html" class="nav-link active">Главная</a>
       <a href="teachersstudents.html" class="nav-link">Ученики</a>
       <a href="schedule.html" class="nav-link">Календарь</a>
-      <a href="#" class="nav-link">Пакеты</a>
-      <!-- ДОБАВЛЕНА ССЫЛКА НА БИБЛИОТЕКУ -->
+      <a href="packages.html" class="nav-link">Пакеты</a>
       <a href="library.html" class="nav-link">Библиотека</a>
     </nav>
     <div class="header-profile">
@@ -151,8 +150,7 @@
         <a href="teacherprofil.html" class="dropdown-link">Мой профиль</a>
         <a href="teachersstudents.html" class="dropdown-link">Ученики</a>
         <a href="schedule.html" class="dropdown-link">Календарь</a>
-        <a href="#" class="dropdown-link">Тариф и оплата</a>
-        <!-- ДОБАВЛЕНА ССЫЛКА НА БИБЛИОТЕКУ В МЕНЮ -->
+        <a href="packages.html" class="dropdown-link">Тариф и оплата</a>
         <a href="library.html" class="dropdown-link">Библиотека</a>
         <a href="#" class="dropdown-link">Пригласить друга</a>
         <div class="dropdown-divider"></div>
@@ -211,14 +209,15 @@
 
   <footer class="footer"><div class="container footer-container">
     <a href="dashbord.html" class="footer-logo"><span class="logo-text">TUTOR<br>SPACE</span></a>
-    <nav class="footer-nav"><a href="#" class="footer-link">Помощь</a><a href="#" class="footer-link">Поддержка</a><a href="#" class="footer-link">Настройки аккаунта</a></nav>
+    <nav class="footer-nav"><a href="#" class="footer-link">Помощь</a><a href="#" class="footer-link">Поддержка</a><a href="packages.html" class="footer-link">Тариф и оплата</a></nav>
     <p class="footer-copy">© 2026 TutorSpace. Все права защищены.</p>
   </div></footer>
 
   <script>
     const DATA_KEY = 'tutorStudentsData';
     const PROFILE_KEY = 'tutorProfileData';
-    const LIBRARY_KEY = 'tutorLibrary'; // Добавлен ключ для синхронизации с библиотекой
+    const LIBRARY_KEY = 'tutorLibrary';
+    const SUB_KEY = 'tutorSubscription';
     const LESSON_HOURS = 2;
 
     /* ====== ДВИЖОК СКЛОНЕНИЯ ====== */
@@ -239,7 +238,8 @@
     /* ====== ХРАНИЛИЩЕ ====== */
     function loadData(){ try{ const d=JSON.parse(localStorage.getItem(DATA_KEY)); return { students:(d&&Array.isArray(d.students))?d.students:[], lessons:(d&&Array.isArray(d.lessons))?d.lessons:[] }; }catch(e){ return {students:[],lessons:[]}; } }
     function saveData(students, lessons){ const cur=JSON.parse(localStorage.getItem(DATA_KEY))||{}; localStorage.setItem(DATA_KEY, JSON.stringify({...cur, students, lessons})); }
-    function loadLibrary(){ try{ return JSON.parse(localStorage.getItem(LIBRARY_KEY))||[]; }catch(e){ return []; } } // Функция для чтения библиотеки
+    function loadLibrary(){ try{ return JSON.parse(localStorage.getItem(LIBRARY_KEY))||[]; }catch(e){ return []; } }
+    function getSubscription(){ try{ const d=JSON.parse(localStorage.getItem(SUB_KEY)); if(d&&['free','pro','premium'].includes(d.plan)) return d.plan; }catch(e){} return 'free'; }
 
     function evDate(e){ return e.date || e.startDate || ''; }
     function evTime(e){ return e.time || e.startTime || '00:00'; }
@@ -253,7 +253,7 @@
     /* ====== ФИО ====== */
     function loadTeacherName(){ let name='Преподаватель'; try{ const d=JSON.parse(localStorage.getItem(PROFILE_KEY)); if(d&&d.name&&d.name!=='ФИО')name=d.name; }catch(e){} document.getElementById('greetingName').textContent=name; return name; }
 
-    /* ====== УЧЕНИКИ (только реальные) ====== */
+    /* ====== УЧЕНИКИ ====== */
     let students = [];
     let chatData = {};
     let studentMaterials = {};
@@ -264,20 +264,27 @@
     function avatarInitials(f){const p=(f||'').trim().split(/\s+/);return ((p[1]||'')[0]||(p[0]||'')[0]||'')+((p[0]||'')[0]||'');}
     function getStudent(id){return students.find(s=>s.id===id);}
 
-    /* ====== ЗАГЛУШКА ДЛЯ ПУСТОГО СОСТОЯНИЯ ====== */
+    /* ====== ЗАГЛУШКА ====== */
     function emptyPlaceholderHTML(title, text) {
-      return `
-        <div class="empty-placeholder">
-          <h3>${title}</h3>
-          <p>${text}</p>
-          <button class="btn btn-filled" onclick="goToStudents(); closeModal('chatModal'); closeModal('matModal');">Добавить ученика</button>
-        </div>
-      `;
+      return `<div class="empty-placeholder"><h3>${title}</h3><p>${text}</p><button class="btn btn-filled" onclick="goToStudents();closeModal('chatModal');closeModal('matModal');">Добавить ученика</button></div>`;
     }
 
-    /* ====== НАВИГАЦИЯ ====== */
-    function goToStudents(){window.location.href='teachersstudents.html?add=1';}
-    function goToSchedule(){window.location.href='schedule.html';}
+    /* ====== НАВИГАЦИЯ С ПРОВЕРКОЙ ЛИМИТА ====== */
+    function goToStudents(){
+      const plan = getSubscription();
+      const limits = { free: 5, pro: 15, premium: Infinity };
+      const limit = limits[plan];
+      const used = students.filter(s => !s.archived).length;
+      if (used >= limit && limit !== Infinity) {
+        showToast(`⚠️ Лимит тарифа ${plan.toUpperCase()}: ${used}/${limit}. Перейдите в «Пакеты» для апгрейда.`);
+        setTimeout(() => { window.location.href = 'packages.html'; }, 800);
+        return;
+      }
+      window.location.href = 'teachersstudents.html?add=1';
+    }
+    function goToSchedule(){ window.location.href = 'schedule.html'; }
+    function goToPackages(){ window.location.href = 'packages.html'; }
+
     function cancelLesson(){
       if(!cachedNearest)return;
       const data=loadData();
@@ -288,7 +295,7 @@
     }
     function connectLesson(){ showToast('Подключение к видеосвязи…'); }
 
-    /* ====== ТАЙМЕР / БЛИЖАЙШЕЕ СОБЫТИЕ ====== */
+    /* ====== ТАЙМЕР ====== */
     let cachedNearest=null, curMode=null;
     function computeNearest(){
       const now=Date.now();
@@ -336,9 +343,6 @@
     }
     function updateDigits(){ if(!cachedNearest)return; let diff=cachedNearest.dt-Date.now(); if(diff<=0){renderTimer();return;} const h=Math.floor(diff/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000); const H=document.getElementById('hours'),M=document.getElementById('minutes'),S=document.getElementById('seconds'); if(H){H.textContent=h;M.textContent=m<10?'0'+m:m;S.textContent=s<10?'0'+s:s; document.getElementById('hours-label').textContent=decl(h,['час','часа','часов']); document.getElementById('minutes-label').textContent=decl(m,['минута','минуты','минут']); document.getElementById('seconds-label').textContent=decl(s,['секунда','секунды','секунд']);} }
     setInterval(()=>{ if(curMode==='timer'){ if(!cachedNearest||cachedNearest.dt-Date.now()<=0)renderTimer(); else updateDigits(); } else { const n=computeNearest(); if(curMode==='empty'&&n)renderTimer(); else if(curMode==='days'&&n&&(n.dt-Date.now())<24*3600*1000)renderTimer(); } },1000);
-    
-    // Слушаем изменения и в библиотеке тоже
-    window.addEventListener('storage',e=>{ if(e.key===DATA_KEY || e.key===PROFILE_KEY || e.key===LIBRARY_KEY){ refreshStudentsAndStats(); renderTimer(); } });
 
     /* ====== СТАТИСТИКА ====== */
     function animateNumber(el,target,dur=1400){ if(target<=0){el.textContent=0;return;} const st=performance.now(); const ease=t=>1-Math.pow(1-t,3); (function tick(now){ const p=Math.min((now-st)/dur,1); el.textContent=Math.round(target*ease(p)); if(p<1)requestAnimationFrame(tick); })(st); }
@@ -347,7 +351,6 @@
       const real=data.students;
       students = real.map(s=>({id:s.id,full:s.name,subject:s.subject,online:!s.archived,packages:s.packages||[]}));
       students.forEach(s=>{if(!chatData[s.id])chatData[s.id]=[];if(!studentMaterials[s.id])studentMaterials[s.id]=[];});
-      
       const activeCount=real.filter(s=>!s.archived).length;
       const doneCount=data.lessons.filter(e=>evStatus(e)==='done' && evType(e)==='lesson').length;
       animateNumber(document.getElementById('statStudents'),activeCount);
@@ -363,8 +366,7 @@
         body.innerHTML = emptyPlaceholderHTML('Нет учеников', 'Добавьте первого ученика, чтобы начать общение в чате.');
       } else {
         body.innerHTML = `<div class="chat-layout"><div class="chat-list" id="chatList"></div><div class="chat-window"><div class="chat-messages" id="chatMessages"></div><div class="chat-input-row"><input type="text" id="chatInput" placeholder="Сообщение..." onkeydown="if(event.key==='Enter')sendChat()"><button class="chat-send" onclick="sendChat()">Отправить</button></div></div></div>`;
-        renderChatList(); 
-        selectChat(students.find(s=>s.online)?.id||students[0]?.id);
+        renderChatList(); selectChat(students.find(s=>s.online)?.id||students[0]?.id);
       }
       document.getElementById('chatModal').classList.add('show'); 
     }
@@ -372,53 +374,43 @@
     function selectChat(id){ currentChat=id; renderChatList(); const box=document.getElementById('chatMessages'); const msgs=chatData[id]||[]; box.innerHTML=msgs.map(m=>`<div class="msg ${m.in?'in':'out'}">${m.t}</div>`).join('')||'<div class="mat-empty">Нет сообщений</div>'; box.scrollTop=box.scrollHeight; }
     function sendChat(){ const inp=document.getElementById('chatInput'); const txt=inp.value.trim(); if(!txt||currentChat==null)return; (chatData[currentChat]=chatData[currentChat]||[]).push({in:false,t:txt}); inp.value=''; selectChat(currentChat); }
 
-    /* ====== МАТЕРИАЛЫ (теперь берёт файлы из реальной библиотеки) ====== */
+    /* ====== МАТЕРИАЛЫ (из библиотеки) ====== */
     let currentMatStudent=null;
     function openMaterials(){ 
       const body = document.getElementById('matBody');
       if(students.length === 0) {
         body.innerHTML = emptyPlaceholderHTML('Нет учеников', 'Добавьте ученика, чтобы прикреплять материалы и задания.');
       } else {
-        body.innerHTML = `<div class="mat-layout"><div class="mat-students" id="matStudents"></div><div class="mat-panel"><div class="mat-panel-head"><h3 id="matPanelTitle">Выберите ученика</h3><button class="mat-add-btn" onclick="toggleMatForm()">+ Добавить материал</button></div><div class="mat-form" id="matForm"><div><label>Выбрать из библиотеки сайта</label><select id="matLibSelect" style="width:100%;margin-top:6px;"></select></div><div><label>Или загрузить файл с компьютера</label><input type="file" id="matFileInput" style="width:100%;margin-top:6px;"></div><div class="mat-form-actions"><button class="mat-add-btn" onclick="addMaterial()">Прикрепить ученику</button><button class="mat-add-btn" style="background:var(--purple-field);color:var(--purple);" onclick="toggleMatForm()">Отмена</button></div></div><div class="mat-list" id="matList"></div></div></div>`;
+        body.innerHTML = `<div class="mat-layout"><div class="mat-students" id="matStudents"></div><div class="mat-panel"><div class="mat-panel-head"><h3 id="matPanelTitle">Выберите ученика</h3><button class="mat-add-btn" onclick="toggleMatForm()">+ Добавить материал</button></div><div class="mat-form" id="matForm"><div><label>Выбрать из библиотеки сайта</label><select id="matLibSelect" style="width:100%;margin-top:6px;"></select><div class="mat-lib-hint" id="matLibHint"></div></div><div><label>Или загрузить файл с компьютера</label><input type="file" id="matFileInput" style="width:100%;margin-top:6px;"></div><div class="mat-form-actions"><button class="mat-add-btn" onclick="addMaterial()">Прикрепить ученику</button><button class="mat-add-btn" style="background:var(--purple-field);color:var(--purple);" onclick="toggleMatForm()">Отмена</button></div></div><div class="mat-list" id="matList"></div></div></div>`;
         renderMatStudents(); 
         selectMatStudent(students[0]?.id); 
       }
       document.getElementById('matModal').classList.add('show'); 
     }
     function renderMatStudents(){ document.getElementById('matStudents').innerHTML=students.map(s=>`<div class="mat-student ${s.id===currentMatStudent?'active':''}" onclick="selectMatStudent(${s.id})">${s.full}</div>`).join(''); }
-    
     function selectMatStudent(id){ 
       currentMatStudent=id; 
       renderMatStudents(); 
       const s=getStudent(id); 
       document.getElementById('matPanelTitle').textContent=s?`Материалы: ${s.full}`:'Выберите ученика'; 
-      
-      // Фильтруем файлы из библиотеки: не приватные И (общедоступные ИЛИ конкретно для этого ученика)
       const lib = loadLibrary().filter(f => !f.isPrivate && (f.sharedWithAll || (f.sharedWith||[]).includes(id)));
       const sel = document.getElementById('matLibSelect');
+      const hint = document.getElementById('matLibHint');
       if (sel) {
-        if (lib.length === 0) sel.innerHTML = '<option value="">— нет доступных файлов —</option>';
-        else sel.innerHTML = '<option value="">— Выберите файл —</option>' + lib.map(f => `<option value="${f.id}">${f.name}</option>`).join('');
+        if (lib.length === 0) { sel.innerHTML = '<option value="">— нет доступных файлов —</option>'; if(hint) hint.innerHTML = 'Откройте доступ к файлам в <a href="library.html">Библиотеке →</a>'; }
+        else { sel.innerHTML = '<option value="">— Выберите файл —</option>' + lib.map(f => `<option value="${f.id}">${f.name}</option>`).join(''); if(hint) hint.innerHTML = `${lib.length} файл(ов) доступно из <a href="library.html">Библиотеки</a>`; }
       }
-      
       const items=studentMaterials[id]||[]; 
       document.getElementById('matList').innerHTML=items.length?items.map((m,i)=>`<div class="mat-item"><span class="mat-item-name">${m.name}</span><span style="display:flex;gap:10px;align-items:center;"><span class="mat-item-tag">${m.tag}</span><button class="done-open" style="background:var(--purple-field);color:var(--purple);" onclick="removeMaterial(${i})">✕</button></span></div>`).join(''):'<div class="mat-empty">Материалов пока нет.</div>'; 
     }
-    
     function toggleMatForm(){ document.getElementById('matForm').classList.toggle('show'); }
     function addMaterial(){ 
       if(currentMatStudent==null){showToast('Сначала выберите ученика');return;} 
       const libId = document.getElementById('matLibSelect').value;
       const file = document.getElementById('matFileInput').files[0]; 
       let name = '';
-      
-      if (libId) {
-        const libFile = loadLibrary().find(f => f.id === parseInt(libId));
-        if (libFile) name = libFile.name;
-      } else if (file) {
-        name = file.name.replace(/\.[^.]+$/,'');
-      }
-      
+      if (libId) { const libFile = loadLibrary().find(f => f.id === parseInt(libId)); if (libFile) name = libFile.name; }
+      else if (file) { name = file.name.replace(/\.[^.]+$/,''); }
       if(!name){showToast('Выберите файл из библиотеки или загрузите с компьютера');return;} 
       (studentMaterials[currentMatStudent]=studentMaterials[currentMatStudent]||[]).push({name,tag:'ДЗ'}); 
       document.getElementById('matLibSelect').value=''; 
@@ -434,9 +426,7 @@
     function openDone(){ 
       if(students.length === 0) {
         document.getElementById('doneList').innerHTML = emptyPlaceholderHTML('Нет учеников', 'Добавьте ученика, чтобы видеть выполненные работы.');
-      } else {
-        renderDone(); 
-      }
+      } else { renderDone(); }
       document.getElementById('docEditor').classList.remove('show'); 
       document.getElementById('doneList').style.display='flex'; 
       document.getElementById('doneModal').classList.add('show'); 
@@ -453,7 +443,15 @@
     function toggleMenu(e){ e.stopPropagation(); document.getElementById('profileMenu').classList.toggle('show'); }
     window.onclick=function(e){ const m=document.getElementById('profileMenu'); if(m.classList.contains('show'))m.classList.remove('show'); };
 
-    document.addEventListener('DOMContentLoaded',()=>{ loadTeacherName(); refreshStudentsAndStats(); renderTimer(); });
+    // ===== СИНХРОНИЗАЦИЯ МЕЖДУ ВКЛАДКАМИ =====
+    window.addEventListener('storage', e => {
+      if (e.key === DATA_KEY || e.key === PROFILE_KEY || e.key === LIBRARY_KEY || e.key === SUB_KEY) {
+        refreshStudentsAndStats();
+        renderTimer();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => { loadTeacherName(); refreshStudentsAndStats(); renderTimer(); });
   </script>
 </body>
 </html>
