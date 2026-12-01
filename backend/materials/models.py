@@ -1,17 +1,23 @@
 from django.db import models
 from django.conf import settings
+from accounts.models import User # Предполагаем, что модель User лежит в accounts
 
 class Material(models.Model):
-    # Кто загрузил файл
-    tutor = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='materials')
+    tutor = models.ForeignKey(User, on_delete=models.CASCADE, related_name='materials', limit_choices_to={'role': 'tutor'})
+    title = models.CharField(max_length=255)
+    file = models.FileField(upload_to='library/%Y/%m/')
+    uploaded_at = models.DateTimeField(auto_now_add=True)
     
-    title = models.CharField(max_length=255) # Название материала (например, "Домашнее задание. Математика")
-    file = models.FileField(upload_to='materials/') # Сам файл
-    created_at = models.DateTimeField(auto_now_add=True)
+    # Настройки доступа
+    is_private = models.BooleanField(default=True)
+    shared_with_all = models.BooleanField(default=False)
+    shared_with = models.ManyToManyField(User, blank=True, related_name='shared_materials', limit_choices_to={'role': 'student'})
+
+    class Meta:
+        ordering = ['-uploaded_at']
 
     def __str__(self):
         return self.title
-
 class Assignment(models.Model):
     STATUS_CHOICES = [
         ('assigned', 'Выдано'),

@@ -30,9 +30,19 @@ class UserSerializer(serializers.ModelSerializer):
 # ==========================================
 
 class TutorProfileSerializer(serializers.ModelSerializer):
+    # Явно указываем photo, чтобы DRF знал, что это файл
+    photo = serializers.ImageField(required=False, allow_null=True)
+    
     class Meta:
         model = TutorProfile
-        exclude = ['user'] # Все поля, кроме user (он берется из токена)
+        exclude = ['user'] 
+
+    def update(self, instance, validated_data):
+        # Стандартный update отлично работает с ImageField через FormData
+        for attr, value in validated_data.items():
+            setattr(instance, attr, value)
+        instance.save()
+        return instance
 
 class StudentProfileSerializer(serializers.ModelSerializer):
     class Meta:

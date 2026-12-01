@@ -6,6 +6,8 @@ from rest_framework.authtoken.models import Token
 from rest_framework.views import APIView
 from .serializers import RegisterSerializer, UserSerializer, TutorProfileSerializer, StudentProfileSerializer
 from .models import User, TutorProfile, StudentProfile
+from rest_framework import viewsets, filters, permissions
+from django.contrib.auth import get_user_model
 
 # --- РЕГИСТРАЦИЯ И ВХОД ---
 class RegisterView(generics.CreateAPIView):
@@ -78,3 +80,38 @@ class MyStudentsView(APIView):
             for s in students
         ]
         return Response(data)
+    def post(self, request):
+        """Добавление ученика к преподавателю"""
+        student_id = request.data.get('student_id')
+        
+        if not student_id:
+            return Response({'error': 'student_id обязателен'}, status=400)
+
+        try:
+            student_user = User.objects.get(id=student_id, role='student')
+        except User.DoesNotExist:
+            return Response({'error': 'Ученик не найден'}, status=404)
+
+        # Проверяем, не добавлен ли ученик уже
+        if StudentProfile.objects.filter(tutor=request.user, user=student_user).exists():
+            return Response({'error': 'Этот ученик уже в вашем списке'}, status=400)
+
+        # Создаем профиль ученика и привязываем к текущему преподавателю
+        StudentProfile.objects.create(
+            user=student_user,
+            tutor=request.user
+        )
+
+        return Response({'message': 'Ученик успешно добавлен'}, status=201)
+User = get_user_model()
+
+class StudentSearchViewSet(viewsets.ReadOnlyModelViewSet):
+    """
+    ViewSet для поиска учеников по имени/фамилии/email.
+    Используется на странице "Добавить ученика".
+    """
+    queryset = User.objects.filter(role='student')
+    serializer_class = UserSerializer
+    filter_backends = [filters.SearchFilter]
+    search_fields = ['first_name', 'last_name', 'email']
+    permission_classes = [permissions.IsAuthenticated] 

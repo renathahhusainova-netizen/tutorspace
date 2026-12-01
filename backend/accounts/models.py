@@ -24,6 +24,12 @@ class TutorProfile(models.Model):
     ]
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='tutor_profile')
     
+    photo = models.ImageField(upload_to='profiles/%Y/%m/', null=True, blank=True)
+    country_code = models.CharField(max_length=5, blank=True, default='') # RU, KZ, BY...
+    region_id = models.CharField(max_length=50, blank=True, default='') # ID региона из JS базы
+    city = models.CharField(max_length=100, blank=True, default='')
+    timezone = models.CharField(max_length=50, blank=True, default='')
+
     birth_date = models.CharField(max_length=50, blank=True, null=True)
     city = models.CharField(max_length=100, blank=True, null=True)
     timezone = models.CharField(max_length=50, blank=True, null=True)
