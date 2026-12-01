@@ -10,435 +10,73 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
   
   <style>
-    :root {
-      --bg-main: #FFF1EB;       
-      --purple: #7360F9;        
-      --purple-light: #C1B8FD; 
-      --purple-card: #CDC3FA;  
-      --green: #B9D440;         
-      --text-dark: #111111;     
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg-main);
-      font-family: 'Inter', sans-serif;
-      color: var(--text-dark);
-      -webkit-font-smoothing: antialiased;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 40px;
-      width: 100%;
-    }
-
-    /* --- ШАПКА --- */
-    .header {
-      padding: 24px 0;
-    }
-
-    .header-container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-    }
-
-    .logo-text {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--purple);
-      line-height: 1.1;
-      text-transform: uppercase;
-      display: inline-block;
-      text-align: center;
-    }
-
-    .header-nav {
-      display: flex;
-      gap: 40px;
-    }
-
-    .nav-link {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--text-dark);
-      text-decoration: none;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-
-    .nav-link:hover, .nav-link.active {
-      color: var(--purple);
-    }
-
-    /* --- ПРОФИЛЬ И ВЫПАДАЮЩЕЕ МЕНЮ --- */
-    .header-profile {
-      position: relative;
-    }
-
-    .avatar {
-      width: 56px;
-      height: 56px;
-      background: #E6DCF6;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: opacity 0.2s;
-    }
-
-    .avatar:hover {
-      opacity: 0.8;
-    }
-
-    .dropdown-menu {
-      position: absolute;
-      top: 70px;
-      right: 0;
-      width: 273px;
-      background: var(--bg-main);
-      border: 1px solid var(--purple);
-      border-radius: 22px;
-      padding: 29px 0;
-      display: none;
-      flex-direction: column;
-      z-index: 100;
-      box-shadow: 0 10px 30px rgba(115, 96, 249, 0.15);
-    }
-
-    .dropdown-menu.show {
-      display: flex;
-    }
-
-    .dropdown-link {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 15px;
-      font-weight: 400;
-      color: var(--purple);
-      text-decoration: none;
-      padding: 9px 45px;
-      transition: background 0.2s;
-    }
-
-    .dropdown-link:hover {
-      background: rgba(115, 96, 249, 0.05);
-    }
-
-    .dropdown-divider {
-      height: 1px;
-      background: var(--purple);
-      opacity: 0.2;
-      margin: 20px 45px;
-    }
-
-    /* --- ОСНОВНОЙ КОНТЕНТ --- */
-    .main-content {
-      padding: 40px 0 80px;
-      flex: 1;
-    }
-
-    .greeting-title {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 36px;
-      font-weight: 400;
-      margin-bottom: 16px;
-    }
-
-    .greeting-subtitle {
-      font-size: 32px;
-      font-weight: 500;
-      margin-bottom: 24px;
-    }
-
-    /* --- ТАЙМЕР --- */
-    .timer-card {
-      background: var(--purple-light);
-      border-radius: 42px;
-      padding: 32px 24px 40px;
-      margin-bottom: 24px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .timer-header {
-      font-size: 24px;
-      font-weight: 500;
-      align-self: flex-start;
-    }
-
-    .timer-digits {
-      display: flex;
-      gap: 32px;
-      justify-content: center;
-    }
-
-    .timer-unit {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .timer-square {
-      background: var(--bg-main);
-      border-radius: 20px;
-      width: 200px;
-      height: 139px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .timer-number {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 96px;
-      font-weight: 500;
-      line-height: 1;
-      color: var(--text-dark);
-    }
-
-    .timer-label {
-      font-size: 24px;
-      font-weight: 500;
-      color: var(--text-dark);
-    }
-
-    /* --- КНОПКИ --- */
-    .timer-actions {
-      display: flex;
-      gap: 20px;
-      justify-content: center;
-      margin-bottom: 48px;
-    }
-
-    .btn {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 20px;
-      font-weight: 500;
-      border: none;
-      border-radius: 15px;
-      padding: 0 32px;
-      height: 53px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: opacity 0.2s;
-      width: 329px;
-    }
-
+    :root { --bg-main: #FFF1EB; --purple: #7360F9; --purple-light: #C1B8FD; --purple-card: #CDC3FA; --green: #B9D440; --text-dark: #111111; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: var(--bg-main); font-family: 'Inter', sans-serif; color: var(--text-dark); -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; min-height: 100vh; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; width: 100%; }
+    .header { padding: 24px 0; }
+    .header-container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+    .logo-text { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 600; color: var(--purple); line-height: 1.1; text-transform: uppercase; display: inline-block; text-align: center; }
+    .header-nav { display: flex; gap: 40px; }
+    .nav-link { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 400; color: var(--text-dark); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+    .nav-link:hover, .nav-link.active { color: var(--purple); }
+    .header-profile { position: relative; }
+    .avatar { width: 56px; height: 56px; background: #E6DCF6; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: opacity 0.2s; }
+    .avatar:hover { opacity: 0.8; }
+    .dropdown-menu { position: absolute; top: 70px; right: 0; width: 273px; background: var(--bg-main); border: 1px solid var(--purple); border-radius: 22px; padding: 29px 0; display: none; flex-direction: column; z-index: 100; box-shadow: 0 10px 30px rgba(115, 96, 249, 0.15); }
+    .dropdown-menu.show { display: flex; }
+    .dropdown-link { font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 400; color: var(--purple); text-decoration: none; padding: 9px 45px; transition: background 0.2s; }
+    .dropdown-link:hover { background: rgba(115, 96, 249, 0.05); }
+    .dropdown-divider { height: 1px; background: var(--purple); opacity: 0.2; margin: 20px 45px; }
+    .main-content { padding: 40px 0 80px; flex: 1; }
+    .greeting-title { font-family: 'Unbounded', sans-serif; font-size: 36px; font-weight: 400; margin-bottom: 16px; }
+    .greeting-subtitle { font-size: 32px; font-weight: 500; margin-bottom: 24px; }
+    .timer-card { background: var(--purple-light); border-radius: 42px; padding: 32px 24px 40px; margin-bottom: 24px; display: flex; flex-direction: column; align-items: center; gap: 24px; min-height: 243px; justify-content: center; }
+    .timer-header { font-size: 24px; font-weight: 500; align-self: flex-start; display: none; }
+    .timer-digits { display: flex; gap: 32px; justify-content: center; }
+    .timer-unit { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .timer-square { background: var(--bg-main); border-radius: 20px; width: 200px; height: 139px; display: flex; align-items: center; justify-content: center; }
+    .timer-number { font-family: 'Unbounded', sans-serif; font-size: 96px; font-weight: 500; line-height: 1; color: var(--text-dark); }
+    .timer-label { font-size: 24px; font-weight: 500; color: var(--text-dark); min-width: 120px; text-align: center; }
+    .timer-days { font-family: 'Unbounded', sans-serif; font-size: 44px; font-weight: 500; color: var(--text-dark); text-align: center; }
+    .timer-date { font-size: 20px; font-weight: 600; color: var(--purple); text-align: center; margin-top: 10px; }
+    .timer-empty { text-align: center; color: #847BC5; font-size: 20px; line-height: 1.6; padding: 10px 0; }
+    .timer-actions { display: flex; gap: 20px; justify-content: center; margin-bottom: 48px; display: none; }
+    .btn { font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 500; border: none; border-radius: 15px; padding: 0 32px; height: 53px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: opacity 0.2s; width: 329px; }
     .btn:hover { opacity: 0.85; }
-
-    .btn-outline {
-      background: var(--green);
-      color: var(--purple);
-    }
-
-    .btn-filled {
-      background: var(--purple);
-      color: var(--green);
-    }
-
-    /* --- СЕТКА ДЕЙСТВИЙ --- */
-    .action-grid {
-      display: grid;
-      grid-template-columns: 254px 1fr 254px;
-      gap: 24px;
-      margin-bottom: 80px;
-      height: 596px; 
-    }
-
-    .grid-col {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      height: 100%;
-    }
-
-    .action-card {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 34px;
-      text-decoration: none;
-      flex: 1;
-      transition: transform 0.15s;
-    }
-
+    .btn-outline { background: var(--green); color: var(--purple); }
+    .btn-filled { background: var(--purple); color: var(--green); }
+    .action-grid { display: grid; grid-template-columns: 254px 1fr 254px; gap: 24px; margin-bottom: 80px; height: 596px; }
+    .grid-col { display: flex; flex-direction: column; gap: 24px; height: 100%; }
+    .action-card { display: flex; align-items: center; justify-content: center; border-radius: 34px; text-decoration: none; flex: 1; transition: transform 0.15s; }
     .action-card:hover { transform: translateY(-2px); }
-    
-    .action-card svg { 
-      width: 120px; 
-      height: 120px; 
-      stroke: var(--bg-main); 
-      stroke-width: 1.5; 
-    }
-
+    .action-card svg { width: 120px; height: 120px; stroke: var(--bg-main); stroke-width: 1.5; }
     .bg-green { background: var(--green); }
     .bg-purple { background: var(--purple-card); }
-
-    .action-main {
-      height: 100%;
-      background: var(--green);
-      border-radius: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      transition: transform 0.15s;
-    }
-    
-    .action-main svg {
-      width: 200px;
-      height: 200px;
-      stroke: var(--bg-main);
-      stroke-width: 1.5;
-    }
-
-    /* --- СТАТИСТИКА --- */
-    .stats-title {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 36px;
-      font-weight: 400;
-      margin-bottom: 32px;
-    }
-
-    .stats-card {
-      background: var(--green);
-      border-radius: 42px;
-      padding: 60px 40px;
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      text-align: center;
-    }
-
-    .stat-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .stat-value {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 100px;
-      font-weight: 500;
-      color: var(--purple);
-      line-height: 1;
-    }
-
-    .stat-label {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 36px;
-      font-weight: 500;
-      color: var(--purple);
-    }
-
-    /* --- ПОДВАЛ --- */
-    .footer {
-      background: var(--purple-card);
-      padding: 40px 0;
-      margin-top: auto;
-    }
-
-    .footer-container {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .footer-logo {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      margin-bottom: 24px;
-    }
-
-    .footer-nav {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 32px;
-    }
-
-    .footer-link {
-      font-family: 'Inter', sans-serif;
-      font-size: 20px;
-      font-weight: 500;
-      color: var(--purple);
-      text-decoration: none;
-      transition: opacity 0.2s;
-    }
-
-    .footer-link:hover {
-      opacity: 0.7;
-    }
-
-    .footer-copy {
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--purple);
-      align-self: flex-end;
-    }
-
-    /* --- АДАПТИВ --- */
-    @media (max-width: 1024px) {
-      .action-grid { height: auto; grid-template-columns: 1fr; }
-      .grid-col { flex-direction: row; height: 250px; }
-      .action-main { height: 300px; }
-      .action-card svg, .action-main svg { width: 100px; height: 100px; }
-      .stats-card { flex-direction: column; gap: 40px; }
-    }
-
-    @media (max-width: 768px) {
-      .header-nav { display: none; }
-      .timer-digits { flex-direction: column; }
-      .timer-square { width: 100%; }
-      .timer-actions { flex-direction: column; align-items: center; }
-      .btn { width: 100%; }
-      .stat-value { font-size: 64px; }
-      .stat-label { font-size: 24px; }
-      .footer-link { font-size: 18px; }
-      .greeting-subtitle { font-size: 24px; }
-      .greeting-title { font-size: 28px; }
-      .footer-copy { align-self: center; margin-top: 20px; }
-    }
+    .action-main { height: 100%; background: var(--green); border-radius: 34px; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 0.15s; }
+    .action-main svg { width: 200px; height: 200px; stroke: var(--bg-main); stroke-width: 1.5; }
+    .stats-title { font-family: 'Unbounded', sans-serif; font-size: 36px; font-weight: 400; margin-bottom: 32px; }
+    .stats-card { background: var(--green); border-radius: 42px; padding: 60px 40px; display: flex; justify-content: space-around; align-items: center; text-align: center; }
+    .stat-item { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .stat-value { font-family: 'Unbounded', sans-serif; font-size: 100px; font-weight: 500; color: var(--purple); line-height: 1; }
+    .stat-label { font-family: 'Unbounded', sans-serif; font-size: 36px; font-weight: 500; color: var(--purple); }
+    .footer { background: var(--purple-card); padding: 40px 0; margin-top: auto; }
+    .footer-container { display: flex; flex-direction: column; align-items: flex-start; }
+    .footer-logo { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-bottom: 24px; }
+    .footer-nav { display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+    .footer-link { font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 500; color: var(--purple); text-decoration: none; transition: opacity 0.2s; }
+    .footer-link:hover { opacity: 0.7; }
+    .footer-copy { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; color: var(--purple); align-self: flex-end; }
+    @media (max-width: 1024px) { .action-grid { height: auto; grid-template-columns: 1fr; } .grid-col { flex-direction: row; height: 250px; } .action-main { height: 300px; } .action-card svg, .action-main svg { width: 100px; height: 100px; } .stats-card { flex-direction: column; gap: 40px; } }
+    @media (max-width: 768px) { .header-nav { display: none; } .timer-digits { flex-direction: column; } .timer-square { width: 100%; } .timer-actions { flex-direction: column; align-items: center; } .btn { width: 100%; } .stat-value { font-size: 64px; } .stat-label { font-size: 24px; } .footer-link { font-size: 18px; } .greeting-subtitle { font-size: 24px; } .greeting-title { font-size: 28px; } .footer-copy { align-self: center; margin-top: 20px; } }
   </style>
 </head>
 <body>
 
   <header class="header">
     <div class="container header-container">
-      
-      <a href="student_dashboard.html" class="logo">
-        <span class="logo-text">TUTOR<br>SPACE</span>
-      </a>
-      
+      <a href="student_dashboard.html" class="logo"><span class="logo-text">TUTOR<br>SPACE</span></a>
       <nav class="header-nav">
         <a href="student_dashboard.html" class="nav-link active">Главная</a>
         <a href="#" class="nav-link">Занятия</a>
@@ -446,7 +84,6 @@
         <a href="#" class="nav-link">Задания</a>
         <a href="#" class="nav-link">Библиотека</a>
       </nav>
-
       <div class="header-profile">
         <div class="avatar" onclick="toggleMenu(event)">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -454,19 +91,15 @@
             <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="#7360F9"/>
           </svg>
         </div>
-
         <div class="dropdown-menu" id="profileMenu">
-          <!-- Ссылка на профиль ученика -->
-          <a href="studentprofil.html" class="dropdown-link" onclick="window.location.href='studentprofil.html'; return false;">Мой профиль</a>
+          <a href="studentprofil.html" class="dropdown-link">Мой профиль</a>
           <a href="#" class="dropdown-link">Преподаватели</a>
           <a href="#" class="dropdown-link">Тариф и оплата</a>
           <a href="#" class="dropdown-link">Материалы</a>
           <a href="#" class="dropdown-link">Пригласить друга</a>
-          
           <div class="dropdown-divider"></div>
-          
           <a href="#" class="dropdown-link">Помощь и поддержка</a>
-          <a href="#" class="dropdown-link">Выйти</a>
+          <a href="#" class="dropdown-link" id="logoutBtn">Выйти</a>
         </div>
       </div>
     </div>
@@ -474,86 +107,38 @@
 
   <main class="main-content">
     <div class="container">
-      
-      <h1 class="greeting-title">Привет, (Имя пользователя)</h1>
+      <h1 class="greeting-title">Привет, <span id="greetingName">ученик</span></h1>
       <p class="greeting-subtitle">Ближайшие события</p>
 
       <div class="timer-card">
-        <div class="timer-header">Урок по (предмету) с (именем преподавателя)</div>
-        
-        <div class="timer-digits">
-          <div class="timer-unit">
-            <div class="timer-square">
-              <span class="timer-number">2</span>
-            </div>
-            <span class="timer-label">часа (ов)</span>
-          </div>
-          <div class="timer-unit">
-            <div class="timer-square">
-              <span class="timer-number">48</span>
-            </div>
-            <span class="timer-label">минут</span>
-          </div>
-          <div class="timer-unit">
-            <div class="timer-square">
-              <span class="timer-number">28</span>
-            </div>
-            <span class="timer-label">секунд</span>
-          </div>
-        </div>
+        <div class="timer-header" id="timerHeader">Урок по (предмету) с (именем преподавателя)</div>
+        <div id="timerBody" style="width: 100%;"></div>
       </div>
 
-      <div class="timer-actions">
-        <button class="btn btn-outline">Отменить занятие</button>
-        <button class="btn btn-filled">Подключиться</button>
+      <div class="timer-actions" id="timerActions">
+        <button class="btn btn-outline" onclick="alert('В разработке')">Отменить занятие</button>
+        <button class="btn btn-filled" onclick="alert('В разработке')">Подключиться</button>
       </div>
 
+      <!-- Блоки действий оставляем как есть (ссылки на будущие страницы) -->
       <div class="action-grid">
         <div class="grid-col">
           <a href="#" class="action-card bg-green">
-            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-              <circle cx="8" cy="11" r="1.5" fill="#FFF1EB" stroke="none"></circle>
-              <circle cx="12" cy="11" r="1.5" fill="#FFF1EB" stroke="none"></circle>
-              <circle cx="16" cy="11" r="1.5" fill="#FFF1EB" stroke="none"></circle>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path><circle cx="8" cy="11" r="1.5" fill="#FFF1EB" stroke="none"></circle><circle cx="12" cy="11" r="1.5" fill="#FFF1EB" stroke="none"></circle><circle cx="16" cy="11" r="1.5" fill="#FFF1EB" stroke="none"></circle></svg>
           </a>
           <a href="#" class="action-card bg-purple">
-            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-              <circle cx="8.5" cy="7" r="4"></circle>
-              <line x1="20" y1="8" x2="20" y2="14"></line>
-              <line x1="23" y1="11" x2="17" y2="11"></line>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
           </a>
         </div>
-
         <a href="#" class="action-main">
-          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
-            <line x1="12" y1="14" x2="12" y2="18"></line>
-            <line x1="10" y1="16" x2="14" y2="16"></line>
-          </svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line><line x1="12" y1="14" x2="12" y2="18"></line><line x1="10" y1="16" x2="14" y2="16"></line></svg>
         </a>
-
         <div class="grid-col">
           <a href="#" class="action-card bg-purple">
-            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path>
-              <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
-              <rect x="2" y="13" width="12" height="10" rx="2"></rect>
-              <line x1="8" y1="16" x2="8" y2="20"></line>
-              <line x1="6" y1="18" x2="10" y2="18"></line>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><rect x="2" y="13" width="12" height="10" rx="2"></rect><line x1="8" y1="16" x2="8" y2="20"></line><line x1="6" y1="18" x2="10" y2="18"></line></svg>
           </a>
           <a href="#" class="action-card bg-green">
-            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-              <polyline points="9 11 12 14 22 4"></polyline>
-            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><polyline points="9 11 12 14 22 4"></polyline></svg>
           </a>
         </div>
       </div>
@@ -561,53 +146,133 @@
       <h2 class="stats-title">Краткая статистика</h2>
       <div class="stats-card">
         <div class="stat-item">
-          <span class="stat-value">(15)</span>
+          <span class="stat-value" id="statLessons">0</span>
           <span class="stat-label">занятий</span>
         </div>
         <div class="stat-item">
-          <span class="stat-value">(25)</span>
+          <span class="stat-value" id="statTasks">0</span>
           <span class="stat-label">работ</span>
         </div>
         <div class="stat-item">
-          <span class="stat-value">(88)</span>
+          <span class="stat-value" id="statGrade">0</span>
           <span class="stat-label">балл</span>
         </div>
       </div>
-
     </div>
   </main>
 
   <footer class="footer">
     <div class="container footer-container">
-      
-      <a href="student_dashboard.html" class="footer-logo">
-        <span class="logo-text">TUTOR<br>SPACE</span>
-      </a>
-      
+      <a href="student_dashboard.html" class="footer-logo"><span class="logo-text">TUTOR<br>SPACE</span></a>
       <nav class="footer-nav">
         <a href="#" class="footer-link">Помощь</a>
         <a href="#" class="footer-link">Поддержка</a>
         <a href="#" class="footer-link">Настройки аккаунта</a>
       </nav>
-      
       <p class="footer-copy">© 2026 TutorSpace. Все права защищены.</p>
     </div>
   </footer>
 
   <script>
-    function toggleMenu(event) {
-      event.stopPropagation();
-      const menu = document.getElementById('profileMenu');
-      menu.classList.toggle('show');
+    const token = localStorage.getItem('token');
+    const role = localStorage.getItem('role');
+    const userName = localStorage.getItem('user_name');
+
+    // Проверка авторизации
+    if (!token) {
+      window.location.href = 'index.html';
+    } else if (role === 'tutor') {
+      window.location.href = 'dashbord.html';
+    } else {
+      document.getElementById('greetingName').textContent = userName || 'ученик';
     }
 
-    window.onclick = function(event) {
-      const menu = document.getElementById('profileMenu');
-      if (menu.classList.contains('show')) {
-        menu.classList.remove('show');
+    function toggleMenu(event) { event.stopPropagation(); document.getElementById('profileMenu').classList.toggle('show'); }
+    window.onclick = function() { document.getElementById('profileMenu').classList.remove('show'); };
+    
+    document.getElementById('logoutBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      localStorage.clear();
+      window.location.href = 'index.html';
+    });
+
+    // Функция склонения для красивого вывода (взята из логики препода)
+    function decl(n, forms) {
+        const a = Math.abs(n) % 100, b = a % 10;
+        if (a > 10 && a < 20) return forms[2];
+        if (b > 1 && b < 5) return forms[1];
+        if (b === 1) return forms[0];
+        return forms[2];
+    }
+
+    // Загрузка данных из базы
+    async function loadStudentDashboard() {
+      try {
+        const res = await fetch('http://127.0.0.1:8000/api/schedule/lessons/', {
+          headers: { 'Authorization': `Token ${token}` }
+        });
+
+        if (res.ok) {
+          const lessons = await res.json();
+          
+          document.getElementById('statLessons').textContent = lessons.length;
+          
+          // Считаем ближайший урок
+          const now = new Date().getTime();
+          const future = lessons.filter(l => new Date(l.starts_at).getTime() > now && l.status === 'scheduled').sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at));
+          
+          if (future.length > 0) {
+            renderTimer(future[0]);
+          } else {
+            document.getElementById('timerBody').innerHTML = '<div class="timer-empty">У вас пока нет запланированных занятий.</div>';
+            document.getElementById('timerActions').style.display = 'none';
+          }
+        }
+      } catch (e) { console.error("Ошибка загрузки:", e); }
+    }
+
+    function renderTimer(lesson) {
+      const date = new Date(lesson.starts_at);
+      const diff = date - new Date();
+      
+      const header = document.getElementById('timerHeader');
+      header.style.display = 'block';
+      
+      // Для ученика выводим имя преподавателя (предполагаем, что бэк отдает tutor)
+      header.textContent = `Урок с преподавателем ${lesson.tutor ? lesson.tutor.first_name : ''}`;
+
+      const actions = document.getElementById('timerActions');
+      actions.style.display = 'flex';
+
+      const body = document.getElementById('timerBody');
+
+      if (diff < 24 * 3600 * 1000) {
+        body.innerHTML = `
+          <div class="timer-digits">
+            <div class="timer-unit"><div class="timer-square"><span class="timer-number" id="h">0</span></div><span class="timer-label" id="hl">часов</span></div>
+            <div class="timer-unit"><div class="timer-square"><span class="timer-number" id="m">0</span></div><span class="timer-label" id="ml">минут</span></div>
+            <div class="timer-unit"><div class="timer-square"><span class="timer-number" id="s">0</span></div><span class="timer-label" id="sl">секунд</span></div>
+          </div>
+        `;
+        setInterval(() => {
+          const d = date - new Date(); if (d <= 0) return;
+          const h = Math.floor(d / 3600000), m = Math.floor((d % 3600000) / 60000), s = Math.floor((d % 60000) / 1000);
+          if(document.getElementById('h')) {
+            document.getElementById('h').textContent = h;
+            document.getElementById('m').textContent = m < 10 ? '0' + m : m;
+            document.getElementById('s').textContent = s < 10 ? '0' + s : s;
+            document.getElementById('hl').textContent = decl(h, ['час', 'часа', 'часов']);
+            document.getElementById('ml').textContent = decl(m, ['минута', 'минуты', 'минут']);
+            document.getElementById('sl').textContent = decl(s, ['секунда', 'секунды', 'секунд']);
+          }
+        }, 1000);
+      } else {
+        const days = Math.round(diff / 86400000);
+        body.innerHTML = `<div class="timer-days">Будет через ${days} ${decl(days, ['день', 'дня', 'дней'])}</div><div class="timer-date">${date.toLocaleDateString('ru-RU')} · ${date.toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'})}</div>`;
       }
     }
-  </script>
 
+    document.addEventListener('DOMContentLoaded', loadStudentDashboard);
+  </script>
 </body>
 </html>

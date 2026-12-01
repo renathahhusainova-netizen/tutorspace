@@ -416,418 +416,460 @@
   </footer>
 
   <script>
-    // ===== КЛЮЧИ ХРАНИЛИЩА (единые со schedule.html, packages.html, dashbord.html) =====
-    const DATA_KEY = 'tutorStudentsData';
-    const PROFILE_KEY = 'tutorProfileData';
-    const SUB_KEY = 'tutorSubscription';
+    // ===== КОНФИГУРАЦИЯ И АВТОРИЗАЦИЯ =====
+    const token = localStorage.getItem('token');
+    if (!token) window.location.href = 'index.html';
 
-    // ===== КОНФИГ ТАРИФОВ =====
-    const PLAN_LIMITS = { free: 5, pro: 15, premium: Infinity };
-    const PLAN_NAMES = { free: 'Free', pro: 'Pro', premium: 'Premium' };
-    const PLAN_PRICES = { free: '0 ₽', pro: '490 ₽/мес', premium: '990 ₽/мес' };
-    const PLAN_NEXT = { free: 'pro', pro: 'premium', premium: null };
+    const API_URL = 'http://127.0.0.1:8000/api';
+    const HEADERS = { 'Authorization': `Token ${token}` };
 
-    let students = [];
+    // Глобальные переменные состояния
+    let students = []; 
     let currentView = 'all';
-    let profileVisible = false;
     let currentStudentId = null;
     const CARD_COLORS = ['purple', 'green'];
 
-    // ===== ПОДПИСКА =====
-    function getPlan() {
-      try {
-        const d = JSON.parse(localStorage.getItem(SUB_KEY));
-        if (d && PLAN_LIMITS[d.plan] !== undefined) return d.plan;
-      } catch(e) {}
-      return 'free';
-    }
-    function getStudentLimit() { return PLAN_LIMITS[getPlan()]; }
-    function activeCount() { return students.filter(s => !s.archived).length; }
+    // Данные о тарифе (приходят из профиля преподавателя или отдельного эндпоинта)
+    let tutorPlan = { plan: 'free', limit: 5 }; 
 
-    // ===== ХРАНИЛИЩЕ =====
-    function loadData() {
-      try {
-        const d = JSON.parse(localStorage.getItem(DATA_KEY));
-        return {
-          students: (d && Array.isArray(d.students)) ? d.students : [],
-          lessons: (d && Array.isArray(d.lessons)) ? d.lessons : [],
-          requests: (d && Array.isArray(d.requests)) ? d.requests : []
-        };
-      } catch(e) { return { students: [], lessons: [], requests: [] }; }
-    }
-
-    function persistStudents() {
-      const data = loadData();
-      data.students = students;
-      localStorage.setItem(DATA_KEY, JSON.stringify(data));
-      updatePlanBadge();
-    }
-
-    function loadStudents() {
-      // Загружаем ВСЕХ учеников (включая архивных), чтобы не потерять их при сохранении
-      students = loadData().students;
-    }
-
-    function readSchedule() { return loadData().lessons; }
-
-    function getTeacherFromProfile() {
-      const saved = localStorage.getItem(PROFILE_KEY);
-      if (saved) {
+    // ===== ЗАГРУЗКА ДАННЫХ С СЕРВЕРА =====
+    async function fetchStudents() {
         try {
-          const data = JSON.parse(saved);
-          if (data.name && data.name !== 'ФИО') {
-            const parts = data.name.trim().split(/\s+/);
-            const initials = parts.map(w => w[0]).join('').slice(0,2).toUpperCase();
-            const subjects = (data.subjects || []).map(s => s.sub ? s.name + ': ' + s.sub : s.name).join(' • ');
-            return { name: data.name, initials: initials || 'ТП', subject: subjects || 'Преподаватель' };
-          }
-        } catch (e) {}
-      }
-      return null;
+            const res = await fetch(`${API_URL}/auth/my-students/`, { headers: HEADERS });
+            if (res.ok) {
+                const data = await res.json();
+                // Нормализуем данные под формат фронтенда
+                students = data.map(s => ({
+                    ...s,
+                    archived: s.is_archived || false, // Если такое поле есть в БД
+                    packages: s.packages || [],       // Заглушка, если пакеты не приходят
+                    history: s.history || []          // Заглушка для истории занятий
+                }));
+            }
+        } catch (e) { console.error("Ошибка загрузки учеников:", e); }
+        
+        render();
+        updatePlanBadge();
     }
 
-    // ===== ШАПКА =====
-    function toggleMenu(event) { event.stopPropagation(); document.getElementById('profileMenu').classList.toggle('show'); }
-    window.onclick = function(event) { const menu = document.getElementById('profileMenu'); if (menu.classList.contains('show')) menu.classList.remove('show'); };
+    // Загрузка данных профиля для получения лимитов тарифа
+    async function fetchTutorProfile() {
+        try {
+            const res = await fetch(`${API_URL}/auth/tutor-profile/`, { headers: HEADERS });
+            if (res.ok) {
+                const profile = await res.json();
+                // Предполагаем, что в профиле есть поля tariff_plan и student_limit
+                // Если их нет, используем дефолтные значения
+                tutorPlan = {
+                    plan: profile.tariff_plan || 'free',
+                    limit: profile.student_limit || 5
+                };
+            }
+        } catch (e) { console.error("Ошибка загрузки тарифа:", e); }
+        updatePlanBadge();
+    }
 
-    // ===== БЕЙДЖ ТАРИФА =====
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchStudents();
+        fetchTutorProfile();
+        
+        // Обработка параметра ?add=1 в URL
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('add') === '1') openAddModal();
+    });
+
+    // ===== УТИЛИТЫ И ПОМОЩНИКИ =====
+    function getInitials(name) { 
+        return (name || '').split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(); 
+    }
+    
+    function getSearchQuery() { 
+        return document.getElementById('searchInput').value.trim().toLowerCase(); 
+    }
+    
+    function matchesQuery(student, q) { 
+        if (!q) return true; 
+        const name = (student.name || '').toLowerCase();
+        const subject = (student.subject || '').toLowerCase();
+        return name.includes(q) || subject.includes(q); 
+    }
+
+    function activeCount() { 
+        return students.filter(s => !s.archived).length; 
+    }
+
+    // ===== ОБНОВЛЕНИЕ БЕЙДЖА ТАРИФА =====
     function updatePlanBadge() {
-      const plan = getPlan();
-      const limit = PLAN_LIMITS[plan];
-      const used = activeCount();
-      const badge = document.getElementById('planBadge');
-      document.getElementById('planBadgeText').textContent = `${PLAN_NAMES[plan]} · ${used}/${limit === Infinity ? '∞' : limit}`;
-      badge.classList.remove('warn', 'danger');
-      if (limit !== Infinity) {
-        if (used >= limit) badge.classList.add('danger');
-        else if (used / limit >= 0.8) badge.classList.add('warn');
-      }
+        const limit = tutorPlan.limit;
+        const used = activeCount();
+        const badge = document.getElementById('planBadge');
+        const textEl = document.getElementById('planBadgeText');
+        
+        if(textEl) textEl.textContent = `${tutorPlan.plan.toUpperCase()} · ${used}/${limit === Infinity ? '∞' : limit}`;
+        
+        if(badge) {
+            badge.classList.remove('warn', 'danger');
+            if (limit !== Infinity) {
+                if (used >= limit) badge.classList.add('danger');
+                else if (used / limit >= 0.8) badge.classList.add('warn');
+            }
+        }
     }
 
-    // ===== ВИДЫ =====
+    // ===== ПЕРЕКЛЮЧЕНИЕ ВИДОВ =====
     function switchView(view) {
-      currentView = view;
-      document.getElementById('tabAll').classList.toggle('active', view === 'all');
-      document.getElementById('tabUpcoming').classList.toggle('active', view === 'upcoming');
-      document.getElementById('viewAll').style.display = view === 'all' ? 'block' : 'none';
-      document.getElementById('viewUpcoming').style.display = view === 'upcoming' ? 'block' : 'none';
-      document.getElementById('pageSubtitle').textContent = view === 'all' ? 'Список всех учеников' : 'Карточки учеников';
-      render();
+        currentView = view;
+        document.getElementById('tabAll').classList.toggle('active', view === 'all');
+        document.getElementById('tabUpcoming').classList.toggle('active', view === 'upcoming');
+        document.getElementById('viewAll').style.display = view === 'all' ? 'block' : 'none';
+        document.getElementById('viewUpcoming').style.display = view === 'upcoming' ? 'block' : 'none';
+        document.getElementById('pageSubtitle').textContent = view === 'all' ? 'Список всех учеников' : 'Ближайшие занятия';
+        render();
     }
 
-    // ===== УТИЛИТЫ =====
-    function getInitials(name) { return name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(); }
-    function getSearchQuery() { return document.getElementById('searchInput').value.trim().toLowerCase(); }
-    function matchesQuery(student, q) { if (!q) return true; return student.name.toLowerCase().includes(q) || student.subject.toLowerCase().includes(q) || student.course.toLowerCase().includes(q); }
-    function getStudent(id) { return students.find(s => s.id === id); }
-
-    // ===== РЕНДЕР =====
-    function render() { currentView === 'all' ? renderAll() : renderUpcoming(); }
+    // ===== РЕНДЕРИНГ СПИСКА =====
+    function render() { 
+        if (currentView === 'all') renderAll(); 
+        else renderUpcoming(); 
+    }
 
     function renderAll() {
-      const q = getSearchQuery();
-      const grid = document.getElementById('studentsGrid');
-      const archSection = document.getElementById('archiveSection');
-      const archGrid = document.getElementById('archiveGrid');
-      const emptyAll = document.getElementById('emptyAll');
-      grid.innerHTML = ''; archGrid.innerHTML = '';
+        const q = getSearchQuery();
+        const grid = document.getElementById('studentsGrid');
+        const archSection = document.getElementById('archiveSection');
+        const archGrid = document.getElementById('archiveGrid');
+        const emptyAll = document.getElementById('emptyAll');
+        
+        grid.innerHTML = ''; 
+        archGrid.innerHTML = '';
 
-      const active = students.filter(s => !s.archived && matchesQuery(s, q));
-      const archived = students.filter(s => s.archived && matchesQuery(s, q));
+        const active = students.filter(s => !s.archived && matchesQuery(s, q));
+        const archived = students.filter(s => s.archived && matchesQuery(s, q));
 
-      active.forEach((s, i) => grid.appendChild(buildSmallCard(s, i, false)));
-      emptyAll.classList.toggle('show', active.length === 0);
-      archSection.classList.toggle('show', archived.length > 0);
-      archived.forEach((s, i) => archGrid.appendChild(buildSmallCard(s, i, true)));
+        active.forEach((s, i) => grid.appendChild(buildSmallCard(s, i, false)));
+        emptyAll.classList.toggle('show', active.length === 0);
+        
+        archSection.classList.toggle('show', archived.length > 0);
+        archived.forEach((s, i) => archGrid.appendChild(buildSmallCard(s, i, true)));
     }
 
     function buildSmallCard(student, index, isArchived) {
-      const card = document.createElement('div');
-      card.className = 'student-card small' + (isArchived ? ' archived' : '');
-      const color = CARD_COLORS[index % 2];
-      const pkgs = student.packages || [];
-      const totalRemain = pkgs.reduce((sum, p) => sum + Math.max(0, (p.total || 0) - (p.used || 0)), 0);
-      const pkgHint = pkgs.length > 0 ? `<div class="card-pkg-hint">${pkgs.length} пакет(ов) · осталось ${totalRemain}</div>` : `<div class="card-pkg-hint">Пакеты не куплены</div>`;
+        const card = document.createElement('div');
+        card.className = 'student-card small' + (isArchived ? ' archived' : '');
+        const color = CARD_COLORS[index % 2];
+        
+        // Расчет остатков пакетов (заглушка, пока бэкенд не отдает реальную статистику)
+        const pkgs = student.packages || [];
+        const totalRemain = pkgs.reduce((sum, p) => sum + Math.max(0, (p.total || 0) - (p.used || 0)), 0);
+        const pkgHint = pkgs.length > 0 
+            ? `<div class="card-pkg-hint">${pkgs.length} пакет(ов) · ост. ${totalRemain}</div>` 
+            : `<div class="card-pkg-hint" style="opacity:0.6">Нет активных пакетов</div>`;
 
-      card.innerHTML = `
-        ${isArchived ? '<button class="restore-btn">Вернуть</button>' : '<button class="archive-btn">Архив</button>'}
-        <div class="card-photo ${color}">
-          <div class="avatar-placeholder">${student.avatar ? `<img src="${student.avatar}" alt="${student.name}">` : getInitials(student.name)}</div>
-        </div>
-        <div class="card-name">${student.name}</div>
-        <div class="card-meta">${student.course} · ${student.subject}</div>
-        ${pkgHint}`;
+        card.innerHTML = `
+            ${isArchived 
+                ? '<button class="restore-btn">Вернуть</button>' 
+                : '<button class="archive-btn">Архив</button>'}
+            <div class="card-photo ${color}">
+                <div class="avatar-placeholder">
+                    ${student.avatar ? `<img src="${student.avatar}" alt="">` : getInitials(student.name)}
+                </div>
+            </div>
+            <div class="card-name">${student.name}</div>
+            <div class="card-meta">${student.course || ''} · ${student.subject || ''}</div>
+            ${pkgHint}`;
 
-      const btn = card.querySelector(isArchived ? '.restore-btn' : '.archive-btn');
-      btn.onclick = (e) => { e.stopPropagation(); student.archived = !student.archived; persistStudents(); render(); };
-      card.onclick = () => openStudentModal(student.id);
-      return card;
+        const btn = card.querySelector(isArchived ? '.restore-btn' : '.archive-btn');
+        btn.onclick = (e) => { 
+            e.stopPropagation(); 
+            toggleArchiveStatus(student.id); 
+        };
+        
+        card.onclick = () => openStudentModal(student.id);
+        return card;
     }
 
+    // ===== РЕНДЕР БЛИЖАЙШИХ ЗАНЯТИЙ =====
     function renderUpcoming() {
-      const q = getSearchQuery();
-      const grid = document.getElementById('upcomingGrid');
-      const empty = document.getElementById('emptyUpcoming');
-      grid.innerHTML = '';
+        const q = getSearchQuery();
+        const grid = document.getElementById('upcomingGrid');
+        const empty = document.getElementById('emptyUpcoming');
+        grid.innerHTML = '';
 
-      const now = Date.now();
-      const upcoming = readSchedule()
-        .filter(l => l.status === 'planned')
-        .map(l => {
-          const dt = new Date(`${l.date}T${l.time || '00:00'}`).getTime();
-          return { ...l, dt, student: students.find(s => s.id === l.studentId && !s.archived) };
-        })
-        .filter(l => l.student && l.dt >= now && matchesQuery(l.student, q))
-        .sort((a, b) => a.dt - b.dt);
-
-      upcoming.forEach((l, i) => grid.appendChild(buildBigCard(l, i)));
-      empty.classList.toggle('show', upcoming.length === 0);
+        // Здесь должен быть запрос к /api/schedule/lessons/?status=planned&future=true
+        // Пока используем заглушку, так как интеграция календаря идет отдельно
+        empty.classList.toggle('show', true); 
+        empty.innerHTML = "Раздел ближайших занятий находится в разработке.<br>Проверьте Календарь.";
     }
 
-    function buildBigCard(lesson, index) {
-      const s = lesson.student;
-      const card = document.createElement('div');
-      card.className = 'student-card big';
-      const color = CARD_COLORS[index % 2];
-      const [y, m, d] = lesson.date.split('-');
-      const dateLabel = `${d}.${m}.${y} · ${lesson.time}`;
-
-      card.innerHTML = `
-        <div class="card-photo ${color}">
-          <div class="avatar-placeholder">${s.avatar ? `<img src="${s.avatar}" alt="${s.name}">` : getInitials(s.name)}</div>
-        </div>
-        <div class="big-info">${s.name}<br>${s.subject}</div>
-        <div class="lesson-badge">Занятие: ${dateLabel}</div>`;
-      card.onclick = () => openStudentModal(s.id);
-      return card;
-    }
-
-    // ===== МОДАЛКА ДЕТАЛЕЙ УЧЕНИКА =====
+    // ===== МОДАЛЬНОЕ ОКНО ДЕТАЛЕЙ УЧЕНИКА =====
     function openStudentModal(studentId) {
-      const student = getStudent(studentId);
-      if (!student) return;
-      currentStudentId = studentId;
+        const student = students.find(s => s.id === studentId);
+        if (!student) return;
+        currentStudentId = studentId;
 
-      const avatarEl = document.getElementById('smAvatar');
-      avatarEl.className = 'sm-avatar ' + CARD_COLORS[students.indexOf(student) % 2];
-      avatarEl.innerHTML = student.avatar ? `<img src="${student.avatar}" alt="${student.name}">` : getInitials(student.name);
+        const avatarEl = document.getElementById('smAvatar');
+        avatarEl.className = 'sm-avatar ' + CARD_COLORS[students.indexOf(student) % 2];
+        avatarEl.innerHTML = student.avatar 
+            ? `<img src="${student.avatar}" alt="">` 
+            : getInitials(student.name);
 
-      document.getElementById('smName').textContent = student.name;
-      document.getElementById('smMeta').textContent = `${student.course} · ${student.subject}`;
-      const statusEl = document.getElementById('smStatus');
-      if (student.archived) { statusEl.textContent = 'В архиве'; statusEl.className = 'sm-status archived'; }
-      else { statusEl.textContent = 'Активный'; statusEl.className = 'sm-status active'; }
+        document.getElementById('smName').textContent = student.name;
+        document.getElementById('smMeta').textContent = `${student.course || ''} · ${student.subject || ''}`;
+        
+        const statusEl = document.getElementById('smStatus');
+        if (student.archived) { 
+            statusEl.textContent = 'В архиве'; 
+            statusEl.className = 'sm-status archived'; 
+        } else { 
+            statusEl.textContent = 'Активный'; 
+            statusEl.className = 'sm-status active'; 
+        }
 
-      const tp = getTeacherFromProfile();
-      if (tp) {
-        document.getElementById('smTeacherName').textContent = tp.name;
-        document.getElementById('smTeacherAvatar').textContent = tp.initials;
-        document.getElementById('smTeacherSubject').textContent = tp.subject;
-      } else {
-        document.getElementById('smTeacherName').textContent = student.teacher.name;
-        document.getElementById('smTeacherAvatar').textContent = getInitials(student.teacher.name);
-        document.getElementById('smTeacherSubject').textContent = student.teacher.subject;
-      }
+        // Контакты и цели (если бэкенд их отдает)
+        document.getElementById('smPhone').textContent = student.phone || '—';
+        document.getElementById('smMessenger').textContent = student.messenger || '—';
+        document.getElementById('smGoal').textContent = student.goal || '—';
 
-      document.getElementById('smPhone').textContent = student.phone || '—';
-      document.getElementById('smMessenger').textContent = student.messenger || '—';
-      document.getElementById('smGoal').textContent = student.goal || '—';
-
-      renderStudentPackages(student);
-      renderStudentHistory(student);
-      document.getElementById('smArchiveBtn').textContent = student.archived ? 'Вернуть из архива' : 'В архив';
-      document.getElementById('studentModal').classList.add('show');
-      document.body.style.overflow = 'hidden';
+        renderStudentPackages(student);
+        renderStudentHistory(student);
+        
+        document.getElementById('smArchiveBtn').textContent = student.archived ? 'Вернуть из архива' : 'В архив';
+        document.getElementById('studentModal').classList.add('show');
+        document.body.style.overflow = 'hidden';
     }
 
     function renderStudentPackages(student) {
-      const wrap = document.getElementById('smPackagesWrap');
-      const pkgs = student.packages || [];
-      document.getElementById('smPkgCount').textContent = pkgs.length;
-      if (pkgs.length === 0) {
-        wrap.innerHTML = `<div class="sm-pkg-empty">Ученик ещё не покупал пакеты.<br>Создайте пакет на странице <a href="packages.html" style="color:var(--purple);font-weight:600;">«Пакеты»</a>.</div>`;
-        return;
-      }
-      wrap.innerHTML = '<div class="sm-packages">' + pkgs.map(p => {
-        const remain = Math.max(0, (p.total || 0) - (p.used || 0));
-        const percent = p.total ? Math.round((p.used / p.total) * 100) : 0;
-        let fillClass = 'fill-green';
-        if (remain <= 3) fillClass = 'fill-red';
-        else if (remain <= 6) fillClass = 'fill-orange';
-        const perLesson = p.total ? Math.round((p.price || 0) / p.total) : 0;
-        return `
-          <div class="sm-pkg">
-            <div class="sm-pkg-top"><div class="sm-pkg-name">${p.title || p.name || 'Пакет занятий'}</div><div class="sm-pkg-subject">${p.subject || student.subject}</div></div>
-            <div class="sm-pkg-stats"><span>Проведено: ${p.used || 0} из ${p.total || 0}</span><span class="sm-pkg-remain">Осталось: ${remain}</span></div>
-            <div class="sm-progress-bg"><div class="sm-progress-fill ${fillClass}" style="width: ${percent}%;"></div></div>
-            <div class="sm-pkg-footer"><span class="sm-pkg-next">Следующее: ${p.next || '—'}</span><span class="sm-pkg-price">${(p.price || 0).toLocaleString('ru-RU')} ₽ · ${perLesson} ₽/урок</span></div>
-          </div>`;
-      }).join('') + '</div>';
+        const wrap = document.getElementById('smPackagesWrap');
+        const pkgs = student.packages || [];
+        document.getElementById('smPkgCount').textContent = pkgs.length;
+        
+        if (pkgs.length === 0) {
+            wrap.innerHTML = `<div class="sm-pkg-empty">Ученик ещё не покупал пакеты.</div>`;
+            return;
+        }
+        
+        wrap.innerHTML = '<div class="sm-packages">' + pkgs.map(p => {
+            const remain = Math.max(0, (p.total || 0) - (p.used || 0));
+            const percent = p.total ? Math.round((p.used / p.total) * 100) : 0;
+            let fillClass = 'fill-green';
+            if (remain <= 2) fillClass = 'fill-red';
+            else if (remain <= 5) fillClass = 'fill-orange';
+            
+            return `
+              <div class="sm-pkg">
+                <div class="sm-pkg-top">
+                    <div class="sm-pkg-name">${p.title || p.name || 'Пакет занятий'}</div>
+                    <div class="sm-pkg-subject">${p.subject || student.subject}</div>
+                </div>
+                <div class="sm-pkg-stats">
+                    <span>Проведено: ${p.used || 0} из ${p.total || 0}</span>
+                    <span class="sm-pkg-remain">Осталось: ${remain}</span>
+                </div>
+                <div class="sm-progress-bg">
+                    <div class="sm-progress-fill ${fillClass}" style="width: ${percent}%;"></div>
+                </div>
+              </div>`;
+        }).join('') + '</div>';
     }
 
     function renderStudentHistory(student) {
-      const list = document.getElementById('smHistory');
-      const hist = student.history || [];
-      if (hist.length === 0) { list.innerHTML = '<div class="sm-h-item"><div class="sm-h-topic">Занятий ещё не было</div></div>'; return; }
-      const statusMap = { done: ['st-done', 'Проведено'], cancelled: ['st-cancelled', 'Отменено'], planned: ['st-planned', 'Запланировано'] };
-      list.innerHTML = hist.map(h => {
-        const st = statusMap[h.status] || statusMap.planned;
-        return `<div class="sm-h-item"><div><div class="sm-h-date">${h.date}</div><div class="sm-h-topic">${h.topic}</div></div><div class="sm-h-status ${st[0]}">${st[1]}</div></div>`;
-      }).join('');
+        const list = document.getElementById('smHistory');
+        const hist = student.history || [];
+        if (hist.length === 0) { 
+            list.innerHTML = '<div class="sm-h-item"><div class="sm-h-topic">Занятий ещё не было</div></div>'; 
+            return; 
+        }
+        
+        const statusMap = { 
+            done: ['st-done', 'Проведено'], 
+            cancelled: ['st-cancelled', 'Отменено'], 
+            planned: ['st-planned', 'Запланировано'] 
+        };
+        
+        list.innerHTML = hist.map(h => {
+            const st = statusMap[h.status] || statusMap.planned;
+            return `<div class="sm-h-item">
+                <div>
+                    <div class="sm-h-date">${h.date}</div>
+                    <div class="sm-h-topic">${h.topic}</div>
+                </div>
+                <div class="sm-h-status ${st[0]}">${st[1]}</div>
+            </div>`;
+        }).join('');
     }
 
-    function closeStudentModal() { document.getElementById('studentModal').classList.remove('show'); currentStudentId = null; document.body.style.overflow = ''; }
-    document.getElementById('studentModal').addEventListener('click', function(e) { if (e.target === this) closeStudentModal(); });
-    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') { closeStudentModal(); closeAddModal(); closeLimitModal(); } });
+    function closeStudentModal() { 
+        document.getElementById('studentModal').classList.remove('show'); 
+        currentStudentId = null; 
+        document.body.style.overflow = ''; 
+    }
 
+    // Действия в модалке ученика
     function smAction(type) {
-      const student = getStudent(currentStudentId);
-      if (!student) return;
-      if (type === 'schedule') { window.location.href = 'schedule.html?student=' + student.id; }
-      else if (type === 'message') { alert(`Сообщение ученику: ${student.name}\n${student.messenger}`); }
+        const student = students.find(s => s.id === currentStudentId);
+        if (!student) return;
+        if (type === 'schedule') { 
+            window.location.href = `schedule.html?student=${student.id}`; 
+        }
     }
 
-    function smToggleArchive() {
-      const student = getStudent(currentStudentId);
-      if (!student) return;
-      student.archived = !student.archived;
-      persistStudents();
-      closeStudentModal();
-      render();
+    async function toggleArchiveStatus(id) {
+        // Отправляем PATCH запрос на бэкенд
+        try {
+            const res = await fetch(`${API_URL}/auth/my-students/${id}/`, {
+                method: 'PATCH',
+                headers: { ...HEADERS, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ is_archived: !students.find(s=>s.id===id).archived })
+            });
+            if(res.ok) {
+                await fetchStudents(); // Перезагружаем список
+                if(currentStudentId === id) closeStudentModal();
+            }
+        } catch(e) { console.error(e); }
     }
 
-    // ===== МОДАЛКА «ДОБАВИТЬ УЧЕНИКА» =====
-    function openAddModal() { document.getElementById('addModal').classList.add('show'); document.getElementById('foundList').innerHTML = ''; document.getElementById('findInput').value = ''; document.getElementById('findInput').focus(); }
-    function closeAddModal() { document.getElementById('addModal').classList.remove('show'); if (window.history.replaceState) window.history.replaceState({}, document.title, window.location.pathname); }
-
-    function searchPlatformUsers() {
-      const q = document.getElementById('findInput').value.trim().toLowerCase();
-      const list = document.getElementById('foundList');
-      list.innerHTML = '';
-      if (!q) { list.innerHTML = '<div class="found-empty">Введите имя и фамилию ученика</div>'; return; }
-      const found = platformUsers.filter(u => u.name.toLowerCase().includes(q));
-      if (found.length === 0) { list.innerHTML = '<div class="found-empty">Никого не нашлось. Попробуйте изменить запрос<br>или откройте профиль, чтобы ученики нашли вас сами.</div>'; return; }
-      found.forEach(u => {
-        const alreadyAdded = students.some(s => s.id === u.id);
-        const item = document.createElement('div');
-        item.className = 'found-item';
-        item.innerHTML = `<div><div class="fi-name">${u.name}</div><div class="fi-meta">${u.course} · ${u.subject}</div></div><button ${alreadyAdded ? 'disabled' : ''}>${alreadyAdded ? 'Добавлен' : '+ Добавить'}</button>`;
-        if (!alreadyAdded) item.querySelector('button').onclick = () => addStudent(u);
-        list.appendChild(item);
-      });
+    // ===== ДОБАВЛЕНИЕ УЧЕНИКА И ПОИСК =====
+    function openAddModal() { 
+        document.getElementById('addModal').classList.add('show'); 
+        document.getElementById('foundList').innerHTML = ''; 
+        document.getElementById('findInput').value = ''; 
+        document.getElementById('findInput').focus(); 
+    }
+    
+    function closeAddModal() { 
+        document.getElementById('addModal').classList.remove('show'); 
     }
 
-    // ============================================================
-    //  ГЛАВНОЕ ИСПРАВЛЕНИЕ: ПРОВЕРКА ЛИМИТА ПЕРЕД ДОБАВЛЕНИЕМ
-    // ============================================================
-    function addStudent(user) {
-      const limit = getStudentLimit();
-      const used = activeCount();
+    // Поиск пользователей платформы по API
+    async function searchPlatformUsers() {
+        const q = document.getElementById('findInput').value.trim();
+        const list = document.getElementById('foundList');
+        list.innerHTML = '<div style="text-align:center; padding:10px; color:#888;">Поиск...</div>';
+        
+        if (!q || q.length < 2) { 
+            list.innerHTML = '<div class="found-empty">Введите минимум 2 символа</div>'; 
+            return; 
+        }
 
-      if (used >= limit) {
-        closeAddModal();
-        openLimitModal();
-        return;
-      }
+        try {
+            // Ищем в общей базе пользователей (нужен соответствующий ViewSet на бэкенде)
+            // Например: /api/auth/users/?search=ivan&role=student
+            const res = await fetch(`${API_URL}/auth/users/?search=${encodeURIComponent(q)}&role=student`, { headers: HEADERS });
+            
+            let found = [];
+            if (res.ok) {
+                const data = await res.json();
+                found = Array.isArray(data) ? data : (data.results || []);
+            }
 
-      students.push({
-        id: user.id, name: user.name, course: user.course, subject: user.subject, avatar: user.avatar,
-        archived: false, goal: user.goal, phone: user.phone, messenger: user.messenger,
-        teacher: { ...user.teacher }, packages: user.packages.map(p => ({ ...p })), history: user.history.map(h => ({ ...h }))
-      });
-      persistStudents();
-      closeAddModal();
-      switchView('all');
+            list.innerHTML = '';
+            if (found.length === 0) { 
+                list.innerHTML = '<div class="found-empty">Никого не найдено. Попробуйте другое имя.</div>'; 
+                return; 
+            }
 
-      const left = limit - activeCount();
-      if (limit !== Infinity && left <= 1) {
-        showToast(`Ученик добавлен. Осталось мест: ${left} — подумайте об апгрейде тарифа.`);
-      } else {
-        showToast('Ученик добавлен. Запишите занятие в Календаре.');
-      }
+            found.forEach(u => {
+                const alreadyAdded = students.some(s => s.id === u.id);
+                const item = document.createElement('div');
+                item.className = 'found-item';
+                item.innerHTML = `
+                    <div>
+                        <div class="fi-name">${u.first_name} ${u.last_name}</div>
+                        <div class="fi-meta">${u.email}</div>
+                    </div>
+                    <button ${alreadyAdded ? 'disabled' : ''}>
+                        ${alreadyAdded ? 'Добавлен' : '+ Добавить'}
+                    </button>`;
+                
+                if (!alreadyAdded) {
+                    item.querySelector('button').onclick = () => addStudentToTutor(u.id);
+                }
+                list.appendChild(item);
+            });
+        } catch (e) {
+            list.innerHTML = '<div class="found-empty">Ошибка поиска. Проверьте соединение.</div>';
+        }
     }
 
-    // ===== МОДАЛКА ЛИМИТА =====
+    // Привязка ученика к преподавателю через API
+    async function addStudentToTutor(userId) {
+        const limit = tutorPlan.limit;
+        const used = activeCount();
+
+        if (used >= limit) {
+            closeAddModal();
+            openLimitModal();
+            return;
+        }
+
+        try {
+            // Эндпоинт для привязки. Может быть POST /api/auth/my-students/ {student_id: ...}
+            // Или специальный эндпоинт /api/auth/connect-student/
+            const res = await fetch(`${API_URL}/auth/my-students/`, {
+                method: 'POST',
+                headers: { ...HEADERS, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ student_id: userId })
+            });
+
+            if (res.ok) {
+                closeAddModal();
+                await fetchStudents(); // Обновляем список
+                showToast('✅ Ученик успешно добавлен!');
+            } else {
+                const err = await res.json().catch(()=>({}));
+                showToast('Ошибка: ' + (err.detail || 'Не удалось добавить'));
+            }
+        } catch (e) {
+            showToast('Ошибка сети');
+        }
+    }
+
+    // ===== МОДАЛКА ЛИМИТА ТАРИФА =====
     function openLimitModal() {
-      const plan = getPlan();
-      const limit = PLAN_LIMITS[plan];
-      const next = PLAN_NEXT[plan];
-
-      document.getElementById('limitPlanName').textContent = PLAN_NAMES[plan];
-      document.getElementById('limitPlanCount').textContent = limit === Infinity ? '∞' : limit;
-      document.getElementById('limitTitle').textContent = 'Лимит учеников исчерпан';
-      document.getElementById('limitText').innerHTML =
-        `На тарифе <b>${PLAN_NAMES[plan]}</b> доступно <b>${limit === Infinity ? 'неограниченно' : limit}</b> ученик(ов).<br>Добавить нового ученика невозможно — улучшите тариф.`;
-
-      const cmp = document.getElementById('limitCompare');
-      if (next) {
-        cmp.style.display = 'flex';
-        cmp.innerHTML = `
-          <div class="lc-item"><div class="lc-plan">${PLAN_NAMES[plan]}</div><div class="lc-val">${limit} учеников</div></div>
-          <div class="lc-item next"><div class="lc-plan">${PLAN_NAMES[next]} →</div><div class="lc-val">${PLAN_LIMITS[next] === Infinity ? 'безлимит' : PLAN_LIMITS[next]} учеников · ${PLAN_PRICES[next]}</div></div>`;
-        document.getElementById('limitUpgradeBtn').style.display = '';
-      } else {
-        cmp.style.display = 'none';
-        document.getElementById('limitUpgradeBtn').style.display = 'none';
-      }
-
-      document.getElementById('limitModal').classList.add('show');
+        document.getElementById('limitModal').classList.add('show');
+        // Тут можно подставить реальные данные тарифов с бэкенда
     }
     function closeLimitModal() { document.getElementById('limitModal').classList.remove('show'); }
     function goToPackages() { window.location.href = 'packages.html'; }
-    document.getElementById('limitModal').addEventListener('click', function(e) { if (e.target === this) closeLimitModal(); });
 
-    // ===== ВИДИМОСТЬ ПРОФИЛЯ =====
-    function toggleVisibility() {
-      profileVisible = !profileVisible;
-      const btn = document.getElementById('visibilityBtn');
-      btn.className = 'btn-visibility ' + (profileVisible ? 'on' : 'off');
-      btn.textContent = profileVisible ? 'Профиль открыт для поиска' : 'Открыть профиль для поиска';
+    // ===== ОБЩИЕ ФУНКЦИИ UI =====
+    function toggleMenu(event) { 
+        event.stopPropagation(); 
+        document.getElementById('profileMenu').classList.toggle('show'); 
     }
-    document.getElementById('addModal').addEventListener('click', function(e) { if (e.target === this) closeAddModal(); });
+    
+    window.onclick = function(event) { 
+        const menu = document.getElementById('profileMenu'); 
+        if (menu.classList.contains('show')) menu.classList.remove('show'); 
+        
+        const addModal = document.getElementById('addModal');
+        if (event.target === addModal) closeAddModal();
+        
+        const limitModal = document.getElementById('limitModal');
+        if (event.target === limitModal) closeLimitModal();
+    };
 
     let toastTimer;
     function showToast(msg) {
-      let t = document.getElementById('toast');
-      if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; document.body.appendChild(t); }
-      t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+        let t = document.getElementById('toast');
+        if (!t) { 
+            t = document.createElement('div'); 
+            t.id = 'toast'; 
+            t.className = 'toast'; 
+            document.body.appendChild(t); 
+        }
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
     }
 
-    // ===== ИНИЦИАЛИЗАЦИЯ =====
-    document.addEventListener('DOMContentLoaded', function() {
-      loadStudents();
-      updatePlanBadge();
-      switchView('all');
-      const params = new URLSearchParams(window.location.search);
-      if (params.get('add') === '1') openAddModal();
-
-      // Автообновление при изменениях в других вкладках
-      window.addEventListener('storage', function(e) {
-        if (e.key === DATA_KEY) { loadStudents(); render(); updatePlanBadge(); }
-        if (e.key === SUB_KEY) { updatePlanBadge(); }
-      });
+    // Синхронизация между вкладками
+    window.addEventListener('storage', function(e) {
+        if (e.key === 'tutorStudentsData') { 
+            fetchStudents(); 
+        }
     });
-
-    // ===== 14 УЧЕНИКОВ В БАЗЕ ДЛЯ ПОИСКА =====
-    const platformUsers = [
-      { id: 901, name: 'Смирнов Алексей', course: '11 класс', subject: 'Физика, Математика', avatar: null, goal: 'ЕГЭ на 85+ баллов', phone: '+7 (999) 123-45-67', messenger: 'Telegram: @alex_smirnov', teacher: { name: 'Иван Петров', initials: 'ИП', subject: 'Физика • Математика' }, packages: [{ name: 'Интенсив к ЕГЭ', subject: 'Физика', total: 20, used: 5, price: 24000, next: '25.11.2026 · 16:00' }, { name: 'Комбо: Физика + Мат', subject: 'Физика, Математика', total: 16, used: 14, price: 18000, next: '28.11.2026 · 18:00' }], history: [{ date: '21.11.2026', topic: 'Кинематика. Законы Ньютона', status: 'done' }, { date: '18.11.2026', topic: 'Производная. Дифференцирование', status: 'done' }, { date: '15.11.2026', topic: 'Механические колебания', status: 'cancelled' }, { date: '12.11.2026', topic: 'Тригонометрические уравнения', status: 'done' }] },
-      { id: 902, name: 'Козлова Мария', course: '9 класс', subject: 'Математика', avatar: null, goal: 'Подготовка к ОГЭ', phone: '+7 (916) 555-12-34', messenger: 'WhatsApp: +7 916 555-12-34', teacher: { name: 'Анна Смирнова', initials: 'АС', subject: 'Математика' }, packages: [{ name: 'Базовый курс ОГЭ', subject: 'Математика', total: 12, used: 3, price: 12000, next: '26.11.2026 · 15:00' }], history: [{ date: '20.11.2026', topic: 'Линейные уравнения', status: 'done' }, { date: '17.11.2026', topic: 'Степени и корни', status: 'done' }] },
-      { id: 903, name: 'Петров Иван', course: '2 курс', subject: 'Программирование: Python', avatar: null, goal: 'Первая работа junior-разработчиком', phone: '+7 (921) 777-88-99', messenger: 'Telegram: @ivan_code', teacher: { name: 'Дмитрий Волков', initials: 'ДВ', subject: 'Программирование: Python • Информатика' }, packages: [{ name: 'Python с нуля', subject: 'Программирование: Python', total: 12, used: 11, price: 20000, next: '24.11.2026 · 19:00' }, { name: 'Алгоритмы и структуры данных', subject: 'Информатика', total: 10, used: 2, price: 18000, next: '27.11.2026 · 12:00' }], history: [{ date: '22.11.2026', topic: 'ООП: классы и объекты', status: 'done' }, { date: '19.11.2026', topic: 'Работа с файлами', status: 'done' }, { date: '16.11.2026', topic: 'Списки и словари', status: 'done' }] },
-      { id: 904, name: 'Соколова Анна', course: '10 класс', subject: 'Английский язык: IELTS', avatar: null, goal: 'IELTS Band 7.0 для поступления', phone: '+7 (985) 222-33-44', messenger: 'Telegram: @anna_ielts', teacher: { name: 'Елена Козлова', initials: 'ЕК', subject: 'Английский язык: IELTS' }, packages: [{ name: 'IELTS Intensive', subject: 'Английский язык: IELTS', total: 20, used: 8, price: 35000, next: '25.11.2026 · 17:00' }], history: [{ date: '21.11.2026', topic: 'Writing Task 1: graphs', status: 'done' }, { date: '18.11.2026', topic: 'Speaking Part 2', status: 'done' }, { date: '14.11.2026', topic: 'Reading: True/False/NG', status: 'done' }] },
-      { id: 905, name: 'Новикова Дарья', course: '11 класс', subject: 'Русский язык', avatar: null, goal: 'Сочинение ЕГЭ на максимум', phone: '+7 (903) 111-22-33', messenger: 'Telegram: @darya_nov', teacher: { name: 'Ольга Новикова', initials: 'ОН', subject: 'Русский язык • Литература' }, packages: [{ name: 'ЕГЭ Русский: сочинение', subject: 'Русский язык', total: 10, used: 10, price: 15000, next: '—' }], history: [{ date: '20.11.2026', topic: 'Структура сочинения', status: 'done' }, { date: '17.11.2026', topic: 'Аргументация', status: 'done' }] },
-      { id: 906, name: 'Зайцев Михаил', course: '9 класс', subject: 'Физика', avatar: null, goal: 'ОГЭ на 5', phone: '+7 (915) 444-55-66', messenger: 'WhatsApp: +7 915 444-55-66', teacher: { name: 'Иван Петров', initials: 'ИП', subject: 'Физика • Математика' }, packages: [{ name: 'ОГЭ Физика: механика', subject: 'Физика', total: 8, used: 6, price: 9600, next: '26.11.2026 · 17:00' }], history: [{ date: '22.11.2026', topic: 'Законы сохранения', status: 'done' }, { date: '19.11.2026', topic: 'Импульс тела', status: 'done' }] },
-      { id: 907, name: 'Белова Екатерина', course: '11 класс', subject: 'Химия, Биология', avatar: null, goal: 'Поступление в медвуз', phone: '+7 (926) 777-88-99', messenger: 'Telegram: @katya_belova', teacher: { name: 'Алексей Соколов', initials: 'АС', subject: 'Химия • Биология' }, packages: [{ name: 'Органическая химия', subject: 'Химия', total: 16, used: 14, price: 22400, next: '25.11.2026 · 18:00' }, { name: 'Анатомия человека', subject: 'Биология', total: 20, used: 7, price: 28000, next: '27.11.2026 · 16:00' }, { name: 'Подготовка к ДВИ', subject: 'Биология', total: 6, used: 1, price: 12000, next: '29.11.2026 · 14:00' }], history: [{ date: '21.11.2026', topic: 'Углеводы и липиды', status: 'done' }, { date: '18.11.2026', topic: 'Аминокислоты', status: 'done' }] },
-      { id: 908, name: 'Громов Артём', course: '8 класс', subject: 'Математика', avatar: null, goal: 'Подтянуть оценки, олимпиады', phone: '+7 (905) 333-44-55', messenger: 'Telegram: @artem_gromov', teacher: { name: 'Анна Смирнова', initials: 'АС', subject: 'Математика' }, packages: [], history: [] },
-      { id: 909, name: 'Лебедева София', course: '5 класс', subject: 'Английский язык', avatar: null, goal: 'Разговорный английский с нуля', phone: '+7 (916) 222-33-44', messenger: 'WhatsApp: +7 916 222-33-44', teacher: { name: 'Елена Козлова', initials: 'ЕК', subject: 'Английский язык: IELTS' }, packages: [{ name: 'English Start', subject: 'Английский язык', total: 30, used: 4, price: 30000, next: '24.11.2026 · 16:00' }], history: [{ date: '20.11.2026', topic: 'Alphabet and sounds', status: 'done' }, { date: '17.11.2026', topic: 'Greetings', status: 'done' }] },
-      { id: 910, name: 'Волков Никита', course: '10 класс', subject: 'Информатика', avatar: null, goal: 'Олимпиада по информатике', phone: '+7 (921) 888-99-00', messenger: 'Telegram: @nikita_volkov', teacher: { name: 'Дмитрий Волков', initials: 'ДВ', subject: 'Программирование: Python • Информатика' }, packages: [{ name: 'Олимпиадная информатика', subject: 'Информатика', total: 12, used: 8, price: 18000, next: '26.11.2026 · 19:00' }], history: [{ date: '22.11.2026', topic: 'Графы: обход в глубину', status: 'done' }, { date: '19.11.2026', topic: 'Динамическое программирование', status: 'done' }] },
-      { id: 911, name: 'Морозова Алиса', course: '11 класс', subject: 'Обществознание, История', avatar: null, goal: 'ЕГЭ на 90+ по гуманитарным предметам', phone: '+7 (903) 555-66-77', messenger: 'Telegram: @alice_morozova', teacher: { name: 'Сергей Морозов', initials: 'СМ', subject: 'История • Обществознание' }, packages: [{ name: 'ЕГЭ Обществознание: полный курс', subject: 'Обществознание', total: 24, used: 18, price: 33600, next: '25.11.2026 · 15:00' }, { name: 'История России XX век', subject: 'История', total: 16, used: 14, price: 22400, next: '27.11.2026 · 17:00' }, { name: 'Право и Конституция РФ', subject: 'Обществознание', total: 8, used: 2, price: 9600, next: '29.11.2026 · 14:00' }], history: [{ date: '21.11.2026', topic: 'Гражданское право', status: 'done' }, { date: '18.11.2026', topic: 'Реформы 1990-х', status: 'done' }] },
-      { id: 912, name: 'Кузнецов Даниил', course: '7 класс', subject: 'Математика', avatar: null, goal: 'Подготовка к олимпиаде «Кенгуру»', phone: '+7 (915) 111-22-33', messenger: 'Telegram: @daniil_k', teacher: { name: 'Анна Смирнова', initials: 'АС', subject: 'Математика' }, packages: [{ name: 'Олимпиадная математика: старт', subject: 'Математика', total: 4, used: 1, price: 4800, next: '24.11.2026 · 16:00' }], history: [{ date: '20.11.2026', topic: 'Принцип Дирихле', status: 'done' }] },
-      { id: 913, name: 'Федорова Полина', course: '1 курс', subject: 'Программирование: Java', avatar: null, goal: 'Перейти с Python на Java для универа', phone: '+7 (926) 444-55-66', messenger: 'WhatsApp: +7 926 444-55-66', teacher: { name: 'Дмитрий Волков', initials: 'ДВ', subject: 'Программирование: Python • Информатика' }, packages: [{ name: 'Java для начинающих', subject: 'Программирование: Java', total: 10, used: 10, price: 18000, next: '—' }, { name: 'ООП на Java', subject: 'Программирование: Java', total: 8, used: 3, price: 12000, next: '26.11.2026 · 20:00' }], history: [{ date: '22.11.2026', topic: 'Наследование и полиморфизм', status: 'done' }, { date: '19.11.2026', topic: 'Классы и объекты', status: 'done' }] },
-      { id: 914, name: 'Орлов Максим', course: '11 класс', subject: 'Физика', avatar: null, goal: 'Физтех, олимпиада «Физтех»', phone: '+7 (903) 777-88-99', messenger: 'Telegram: @max_orlov', teacher: { name: 'Иван Петров', initials: 'ИП', subject: 'Физика • Математика' }, packages: [{ name: 'Олимпиадная физика: продвинутый', subject: 'Физика', total: 24, used: 9, price: 43200, next: '25.11.2026 · 19:00' }], history: [{ date: '22.11.2026', topic: 'Электромагнитная индукция', status: 'done' }, { date: '19.11.2026', topic: 'Законы Кирхгофа', status: 'cancelled' }, { date: '15.11.2026', topic: 'Постоянный ток', status: 'done' }] }
-    ];
-  </script>
+</script>
 </body>
 </html>

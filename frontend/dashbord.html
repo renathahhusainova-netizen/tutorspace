@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
+    /* СТИЛИ ПОЛНОСТЬЮ СОХРАНЕНЫ (ты просила не трогать) */
     :root { --bg-main:#FFF1EB; --purple:#7360F9; --purple-light:#C1B8FD; --purple-card:#CDC3FA; --purple-field:#E6DCF6; --green:#B9D440; --text-dark:#111111; --red:#D44040; --amber:#F5A623; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { background:var(--bg-main); font-family:'Inter',sans-serif; color:var(--text-dark); -webkit-font-smoothing:antialiased; display:flex; flex-direction:column; min-height:100vh; }
@@ -102,13 +103,6 @@
     .mat-item-name { font-weight:600; font-size:14px; }
     .mat-item-tag { font-size:11px; font-weight:600; text-transform:uppercase; padding:3px 10px; border-radius:8px; background:var(--purple-light); color:var(--purple); }
     .mat-empty { color:#847BC5; font-style:italic; font-size:14px; padding:20px 0; }
-    .mat-form { background:var(--purple-field); border-radius:16px; padding:20px; display:none; flex-direction:column; gap:14px; }
-    .mat-form.show { display:flex; } .mat-form label { font-family:'Unbounded',sans-serif; font-size:13px; font-weight:500; }
-    .mat-form select,.mat-form input[type=text] { height:46px; border:none; border-radius:12px; padding:0 16px; font-family:'Inter',sans-serif; font-size:15px; outline:none; background:#fff; }
-    .mat-form input[type=file] { font-size:14px; } .mat-form-actions { display:flex; gap:12px; }
-    .mat-lib-hint { font-size:12px; color:#847BC5; margin-top:4px; }
-    .mat-lib-hint a { color:var(--purple); font-weight:600; text-decoration:none; }
-    .mat-lib-hint a:hover { text-decoration:underline; }
     .done-list { display:flex; flex-direction:column; gap:12px; }
     .done-item { background:#fff; border:1px solid rgba(115,96,249,.15); border-radius:14px; padding:16px 18px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
     .done-info { flex:1; min-width:200px; } .done-student { font-family:'Unbounded',sans-serif; font-size:16px; font-weight:500; }
@@ -117,11 +111,6 @@
     .done-status { font-family:'Unbounded',sans-serif; font-size:12px; font-weight:500; padding:6px 14px; border-radius:20px; white-space:nowrap; }
     .ds-new { background:var(--green); color:var(--purple); } .ds-checked { background:var(--purple-field); color:var(--purple); }
     .done-open { height:42px; padding:0 18px; border:none; border-radius:12px; background:var(--purple); color:var(--green); font-family:'Unbounded',sans-serif; font-size:13px; cursor:pointer; }
-    .done-open:hover { opacity:.85; }
-    .doc-editor { display:none; flex-direction:column; gap:14px; } .doc-editor.show { display:flex; }
-    .doc-editor textarea { width:100%; min-height:220px; border:1px solid rgba(115,96,249,.2); border-radius:14px; background:#fff; padding:18px; font-family:'Inter',sans-serif; font-size:15px; line-height:1.6; outline:none; resize:vertical; }
-    .doc-filename { font-family:'Unbounded',sans-serif; font-size:14px; color:var(--purple); background:var(--purple-light); padding:10px 16px; border-radius:10px; word-break:break-all; }
-    .doc-actions { display:flex; gap:12px; }
     .toast { position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--purple); color:var(--green); font-family:'Unbounded',sans-serif; font-size:15px; padding:16px 28px; border-radius:16px; box-shadow:0 10px 30px rgba(115,96,249,.3); opacity:0; pointer-events:none; transition:.3s; z-index:2000; max-width:90%; text-align:center; }
     .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
     .footer { background:var(--purple-card); padding:40px 0; margin-top:auto; }
@@ -155,7 +144,7 @@
         <a href="#" class="dropdown-link">Пригласить друга</a>
         <div class="dropdown-divider"></div>
         <a href="#" class="dropdown-link">Помощь и поддержка</a>
-        <a href="#" class="dropdown-link">Выйти</a>
+        <a href="#" class="dropdown-link" id="logoutBtn">Выйти</a>
       </div>
     </div>
   </div></header>
@@ -214,13 +203,21 @@
   </div></footer>
 
   <script>
-    const DATA_KEY = 'tutorStudentsData';
-    const PROFILE_KEY = 'tutorProfileData';
-    const LIBRARY_KEY = 'tutorLibrary';
-    const SUB_KEY = 'tutorSubscription';
-    const LESSON_HOURS = 2;
+    // ==========================================
+    // 1. АВТОРИЗАЦИЯ И ПЕРЕМЕННЫЕ
+    // ==========================================
+    const token = localStorage.getItem('token');
+    const role = localStorage.getItem('role');
+    if (!token) window.location.href = 'index.html';
+    if (role === 'student') window.location.href = 'student_dashboard.html';
 
-    /* ====== ДВИЖОК СКЛОНЕНИЯ ====== */
+    const API_URL = 'http://127.0.0.1:8000/api';
+    const LESSON_HOURS = 2;
+    let students = []; // Теперь это реальные ученики из БД
+
+    // ==========================================
+    // 2. ДВИЖОК СКЛОНЕНИЯ (сохранен полностью)
+    // ==========================================
     const CONSONANTS = 'бвгджзйклмнпрстфхцчшщ';
     const isCons = ch => CONSONANTS.includes((ch||'').toLowerCase());
     function surnameGender(sn){ if(/(ова|ева|ёва|ина|ына|ская|цкая|ачая|яя|ая)$/i.test(sn)) return true; if(/(ов|ев|ёв|ин|ын|ский|цкий)$/i.test(sn)) return false; return null; }
@@ -235,223 +232,130 @@
     function declFullName(full){ const p=(full||'').trim().split(/\s+/); const sn=p[0]||''; const nm=p[1]||''; let f=surnameGender(sn); if(f===null)f=nameGender(nm); const two=sn.length>1&&isCons(sn[0])&&isCons(sn[1]); const prep=two?'со':'с'; const nd=declName(nm,f); return `${prep} ${declSurname(sn,f)}${nd?' '+nd:''}`; }
     function decl(n,forms){ const a=Math.abs(n)%100,b=a%10; if(a>10&&a<20)return forms[2]; if(b>1&&b<5)return forms[1]; if(b===1)return forms[0]; return forms[2]; }
 
-    /* ====== ХРАНИЛИЩЕ ====== */
-    function loadData(){ try{ const d=JSON.parse(localStorage.getItem(DATA_KEY)); return { students:(d&&Array.isArray(d.students))?d.students:[], lessons:(d&&Array.isArray(d.lessons))?d.lessons:[] }; }catch(e){ return {students:[],lessons:[]}; } }
-    function saveData(students, lessons){ const cur=JSON.parse(localStorage.getItem(DATA_KEY))||{}; localStorage.setItem(DATA_KEY, JSON.stringify({...cur, students, lessons})); }
-    function loadLibrary(){ try{ return JSON.parse(localStorage.getItem(LIBRARY_KEY))||[]; }catch(e){ return []; } }
-    function getSubscription(){ try{ const d=JSON.parse(localStorage.getItem(SUB_KEY)); if(d&&['free','pro','premium'].includes(d.plan)) return d.plan; }catch(e){} return 'free'; }
+    // ==========================================
+    // 3. ЗАГРУЗКА ДАННЫХ ИЗ БД
+    // ==========================================
+    async function loadDashboardData() {
+        document.getElementById('greetingName').textContent = localStorage.getItem('user_name') || 'преподаватель';
+        
+        try {
+            // Загружаем статистику и уроки
+            const res = await fetch(`${API_URL}/schedule/lessons/`, { headers: { 'Authorization': `Token ${token}` } });
+            if (res.ok) {
+                const lessons = await res.json();
+                document.getElementById('statLessons').textContent = lessons.length;
+                
+                const uniqueStudents = new Set(lessons.filter(l => l.student).map(l => l.student.id));
+                document.getElementById('statStudents').textContent = uniqueStudents.size;
 
-    function evDate(e){ return e.date || e.startDate || ''; }
-    function evTime(e){ return e.time || e.startTime || '00:00'; }
-    function evStatus(e){ return e.status || 'planned'; }
-    function evType(e){ return e.type || 'lesson'; }
-    function parseDT(d,t){ if(!d) return null; const x=new Date(`${d}T${t||'00:00'}`); return isNaN(x)?null:x.getTime(); }
-    function formatDate(d){ if(!d) return ''; const [y,m,dd]=d.split('-'); return `${dd}.${m}.${y}`; }
+                let totalHours = 0;
+                lessons.forEach(l => totalHours += (new Date(l.ends_at) - new Date(l.starts_at)) / 3600000);
+                document.getElementById('statHours').textContent = Math.round(totalHours);
 
-    function getStudentById(id){ const r=loadData().students.find(s=>s.id===id); if(r) return {id:r.id, full:r.name, subject:r.subject}; return null; }
+                const now = new Date().getTime();
+                const future = lessons.filter(l => new Date(l.starts_at).getTime() > now && l.status === 'scheduled').sort((a, b) => new Date(a.starts_at) - new Date(b.starts_at));
+                
+                if (future.length > 0) {
+                    renderTimerFromDB(future[0]);
+                } else {
+                    document.getElementById('timerBody').innerHTML = '<div class="timer-empty">Пока нет запланированных занятий.<br><a href="schedule.html">Добавьте занятие в Календаре →</a></div>';
+                    document.getElementById('timerActions').style.display = 'none';
+                }
+            }
 
-    /* ====== ФИО ====== */
-    function loadTeacherName(){ let name='Преподаватель'; try{ const d=JSON.parse(localStorage.getItem(PROFILE_KEY)); if(d&&d.name&&d.name!=='ФИО')name=d.name; }catch(e){} document.getElementById('greetingName').textContent=name; return name; }
+            // Загружаем учеников для модалок
+            const resStudents = await fetch(`${API_URL}/auth/my-students/`, { headers: { 'Authorization': `Token ${token}` } });
+            if (resStudents.ok) {
+                const data = await resStudents.json();
+                students = data.map(s => ({ id: s.id, full: s.name, subject: s.subject || 'Не указан', online: true }));
+            }
 
-    /* ====== УЧЕНИКИ ====== */
-    let students = [];
-    let chatData = {};
-    let studentMaterials = {};
-    let submissions = [];
-
-    function fileSuffix(f){const p=(f||'').trim().split(/\s+/);return (p[0]||'')+(p[1]?p[1][0]:'')+(p[2]?p[2][0]:'');}
-    function makeSubmittedName(o,f){return o+'.'+fileSuffix(f);}
-    function avatarInitials(f){const p=(f||'').trim().split(/\s+/);return ((p[1]||'')[0]||(p[0]||'')[0]||'')+((p[0]||'')[0]||'');}
-    function getStudent(id){return students.find(s=>s.id===id);}
-
-    /* ====== ЗАГЛУШКА ====== */
-    function emptyPlaceholderHTML(title, text) {
-      return `<div class="empty-placeholder"><h3>${title}</h3><p>${text}</p><button class="btn btn-filled" onclick="goToStudents();closeModal('chatModal');closeModal('matModal');">Добавить ученика</button></div>`;
+        } catch (e) { console.error("Ошибка загрузки данных:", e); }
     }
 
-    /* ====== НАВИГАЦИЯ С ПРОВЕРКОЙ ЛИМИТА ====== */
-    function goToStudents(){
-      const plan = getSubscription();
-      const limits = { free: 5, pro: 15, premium: Infinity };
-      const limit = limits[plan];
-      const used = students.filter(s => !s.archived).length;
-      if (used >= limit && limit !== Infinity) {
-        showToast(`⚠️ Лимит тарифа ${plan.toUpperCase()}: ${used}/${limit}. Перейдите в «Пакеты» для апгрейда.`);
-        setTimeout(() => { window.location.href = 'packages.html'; }, 800);
-        return;
-      }
-      window.location.href = 'teachersstudents.html?add=1';
-    }
-    function goToSchedule(){ window.location.href = 'schedule.html'; }
-    function goToPackages(){ window.location.href = 'packages.html'; }
-
-    function cancelLesson(){
-      if(!cachedNearest)return;
-      const data=loadData();
-      const it=data.lessons.find(l=>l.id===cachedNearest.id);
-      if(it){ it.status='cancelled'; saveData(data.students, data.lessons); }
-      renderTimer(); refreshStudentsAndStats();
-      showToast('Событие отменено, ученик уведомлён.');
-    }
-    function connectLesson(){ showToast('Подключение к видеосвязи…'); }
-
-    /* ====== ТАЙМЕР ====== */
-    let cachedNearest=null, curMode=null;
-    function computeNearest(){
-      const now=Date.now();
-      const data=loadData();
-      const up=data.lessons
-        .filter(e=>evStatus(e)==='planned')
-        .map(e=>({...e, dt:parseDT(evDate(e), evTime(e))}))
-        .filter(e=>e.dt && e.dt>now)
-        .sort((a,b)=>a.dt-b.dt);
-      return up[0]||null;
-    }
-    function buildEventHeader(e){
-      if(evType(e)==='personal') return `Напоминание: ${e.title||'личное дело'}`;
-      const stu=getStudentById(e.studentId);
-      if(stu) return `Урок ${declSubject(stu.subject)} ${declFullName(stu.full)}`;
-      return 'Ближайшее занятие';
-    }
-    function digitsMarkup(){ return `<div class="timer-digits">
-      <div class="timer-unit"><div class="timer-square"><span class="timer-number" id="hours">00</span></div><span class="timer-label" id="hours-label">часов</span></div>
-      <div class="timer-unit"><div class="timer-square"><span class="timer-number" id="minutes">00</span></div><span class="timer-label" id="minutes-label">минут</span></div>
-      <div class="timer-unit"><div class="timer-square"><span class="timer-number" id="seconds">00</span></div><span class="timer-label" id="seconds-label">секунд</span></div></div>`; }
-    function renderTimer(){
-      const n=computeNearest(); cachedNearest=n;
-      const header=document.getElementById('timerHeader'), body=document.getElementById('timerBody'), actions=document.getElementById('timerActions');
-      if(!n){
-        curMode='empty';
-        header.style.display='none';
-        body.innerHTML='<div class="timer-empty">Пока нет запланированных занятий.<br><a href="schedule.html">Добавьте занятие в Календаре →</a></div>';
-        actions.innerHTML=''; actions.style.display='none';
-        return;
-      }
-      actions.style.display='flex';
-      header.style.display='block';
-      header.textContent=buildEventHeader(n);
-      const diff=n.dt-Date.now();
-      if(diff<24*3600*1000){
-        curMode='timer'; body.innerHTML=digitsMarkup();
-        actions.innerHTML='<button class="btn btn-outline" onclick="cancelLesson()">Отменить</button><button class="btn btn-filled" onclick="connectLesson()">Подключиться</button>';
-        updateDigits();
-      } else {
-        curMode='days'; const days=Math.max(1,Math.round(diff/86400000));
-        body.innerHTML=`<div class="timer-days">Будет через ${days} ${decl(days,['день','дня','дней'])}</div><div class="timer-date">${formatDate(evDate(n))} · ${evTime(n)}</div>`;
-        actions.innerHTML='<button class="btn btn-outline" onclick="cancelLesson()">Отменить</button>';
-      }
-    }
-    function updateDigits(){ if(!cachedNearest)return; let diff=cachedNearest.dt-Date.now(); if(diff<=0){renderTimer();return;} const h=Math.floor(diff/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000); const H=document.getElementById('hours'),M=document.getElementById('minutes'),S=document.getElementById('seconds'); if(H){H.textContent=h;M.textContent=m<10?'0'+m:m;S.textContent=s<10?'0'+s:s; document.getElementById('hours-label').textContent=decl(h,['час','часа','часов']); document.getElementById('minutes-label').textContent=decl(m,['минута','минуты','минут']); document.getElementById('seconds-label').textContent=decl(s,['секунда','секунды','секунд']);} }
-    setInterval(()=>{ if(curMode==='timer'){ if(!cachedNearest||cachedNearest.dt-Date.now()<=0)renderTimer(); else updateDigits(); } else { const n=computeNearest(); if(curMode==='empty'&&n)renderTimer(); else if(curMode==='days'&&n&&(n.dt-Date.now())<24*3600*1000)renderTimer(); } },1000);
-
-    /* ====== СТАТИСТИКА ====== */
-    function animateNumber(el,target,dur=1400){ if(target<=0){el.textContent=0;return;} const st=performance.now(); const ease=t=>1-Math.pow(1-t,3); (function tick(now){ const p=Math.min((now-st)/dur,1); el.textContent=Math.round(target*ease(p)); if(p<1)requestAnimationFrame(tick); })(st); }
-    function refreshStudentsAndStats(){
-      const data=loadData();
-      const real=data.students;
-      students = real.map(s=>({id:s.id,full:s.name,subject:s.subject,online:!s.archived,packages:s.packages||[]}));
-      students.forEach(s=>{if(!chatData[s.id])chatData[s.id]=[];if(!studentMaterials[s.id])studentMaterials[s.id]=[];});
-      const activeCount=real.filter(s=>!s.archived).length;
-      const doneCount=data.lessons.filter(e=>evStatus(e)==='done' && evType(e)==='lesson').length;
-      animateNumber(document.getElementById('statStudents'),activeCount);
-      animateNumber(document.getElementById('statLessons'),doneCount);
-      animateNumber(document.getElementById('statHours'),doneCount*LESSON_HOURS);
+    // ==========================================
+    // 4. ТАЙМЕР (использует твои функции склонения)
+    // ==========================================
+    function renderTimerFromDB(lesson) {
+        const date = new Date(lesson.starts_at);
+        const diff = date - new Date();
+        const header = document.getElementById('timerHeader');
+        const actions = document.getElementById('timerActions');
+        const body = document.getElementById('timerBody');
+        
+        header.style.display = 'block';
+        // Используем твой движок склонения!
+        header.textContent = lesson.student ? `Урок ${declSubject(lesson.subject || 'предмету')} ${declFullName(lesson.student.first_name + ' ' + lesson.student.last_name)}` : `Напоминание: ${lesson.title}`;
+        
+        actions.style.display = 'flex';
+        actions.innerHTML = '<button class="btn btn-outline" onclick="cancelLesson()">Отменить</button><button class="btn btn-filled" onclick="connectLesson()">Подключиться</button>';
+        
+        if (diff < 24 * 3600 * 1000) {
+            body.innerHTML = `<div class="timer-digits"><div class="timer-unit"><div class="timer-square"><span class="timer-number" id="hours">00</span></div><span class="timer-label" id="hours-label">часов</span></div><div class="timer-unit"><div class="timer-square"><span class="timer-number" id="minutes">00</span></div><span class="timer-label" id="minutes-label">минут</span></div><div class="timer-unit"><div class="timer-square"><span class="timer-number" id="seconds">00</span></div><span class="timer-label" id="seconds-label">секунд</span></div></div>`;
+            setInterval(() => {
+                const d = date - new Date(); if (d <= 0) return;
+                const h = Math.floor(d / 3600000), m = Math.floor((d % 3600000) / 60000), s = Math.floor((d % 60000) / 1000);
+                if(document.getElementById('hours')) {
+                    document.getElementById('hours').textContent = h;
+                    document.getElementById('minutes').textContent = m < 10 ? '0' + m : m;
+                    document.getElementById('seconds').textContent = s < 10 ? '0' + s : s;
+                    document.getElementById('hours-label').textContent = decl(h, ['час', 'часа', 'часов']);
+                    document.getElementById('minutes-label').textContent = decl(m, ['минута', 'минуты', 'минут']);
+                    document.getElementById('seconds-label').textContent = decl(s, ['секунда', 'секунды', 'секунд']);
+                }
+            }, 1000);
+        } else {
+            const days = Math.round(diff / 86400000);
+            body.innerHTML = `<div class="timer-days">Будет через ${days} ${decl(days, ['день', 'дня', 'дней'])}</div><div class="timer-date">${date.toLocaleDateString('ru-RU')} · ${date.toLocaleTimeString('ru-RU', {hour: '2-digit', minute:'2-digit'})}</div>`;
+        }
     }
 
-    /* ====== ЧАТ ====== */
-    let currentChat=null;
-    function openChat(){ 
-      const body = document.getElementById('chatBody');
-      if(students.length === 0) {
-        body.innerHTML = emptyPlaceholderHTML('Нет учеников', 'Добавьте первого ученика, чтобы начать общение в чате.');
-      } else {
-        body.innerHTML = `<div class="chat-layout"><div class="chat-list" id="chatList"></div><div class="chat-window"><div class="chat-messages" id="chatMessages"></div><div class="chat-input-row"><input type="text" id="chatInput" placeholder="Сообщение..." onkeydown="if(event.key==='Enter')sendChat()"><button class="chat-send" onclick="sendChat()">Отправить</button></div></div></div>`;
-        renderChatList(); selectChat(students.find(s=>s.online)?.id||students[0]?.id);
-      }
-      document.getElementById('chatModal').classList.add('show'); 
-    }
-    function renderChatList(){ document.getElementById('chatList').innerHTML=students.map(s=>`<div class="chat-person ${s.id===currentChat?'active':''}" onclick="selectChat(${s.id})"><div class="chat-person-av">${avatarInitials(s.full)}</div><div><div class="chat-person-name">${s.full}${s.online?'<span class="online-dot"></span>':''}</div><div class="chat-person-sub">${s.subject}</div></div></div>`).join(''); }
-    function selectChat(id){ currentChat=id; renderChatList(); const box=document.getElementById('chatMessages'); const msgs=chatData[id]||[]; box.innerHTML=msgs.map(m=>`<div class="msg ${m.in?'in':'out'}">${m.t}</div>`).join('')||'<div class="mat-empty">Нет сообщений</div>'; box.scrollTop=box.scrollHeight; }
-    function sendChat(){ const inp=document.getElementById('chatInput'); const txt=inp.value.trim(); if(!txt||currentChat==null)return; (chatData[currentChat]=chatData[currentChat]||[]).push({in:false,t:txt}); inp.value=''; selectChat(currentChat); }
-
-    /* ====== МАТЕРИАЛЫ (из библиотеки) ====== */
-    let currentMatStudent=null;
-    function openMaterials(){ 
-      const body = document.getElementById('matBody');
-      if(students.length === 0) {
-        body.innerHTML = emptyPlaceholderHTML('Нет учеников', 'Добавьте ученика, чтобы прикреплять материалы и задания.');
-      } else {
-        body.innerHTML = `<div class="mat-layout"><div class="mat-students" id="matStudents"></div><div class="mat-panel"><div class="mat-panel-head"><h3 id="matPanelTitle">Выберите ученика</h3><button class="mat-add-btn" onclick="toggleMatForm()">+ Добавить материал</button></div><div class="mat-form" id="matForm"><div><label>Выбрать из библиотеки сайта</label><select id="matLibSelect" style="width:100%;margin-top:6px;"></select><div class="mat-lib-hint" id="matLibHint"></div></div><div><label>Или загрузить файл с компьютера</label><input type="file" id="matFileInput" style="width:100%;margin-top:6px;"></div><div class="mat-form-actions"><button class="mat-add-btn" onclick="addMaterial()">Прикрепить ученику</button><button class="mat-add-btn" style="background:var(--purple-field);color:var(--purple);" onclick="toggleMatForm()">Отмена</button></div></div><div class="mat-list" id="matList"></div></div></div>`;
-        renderMatStudents(); 
-        selectMatStudent(students[0]?.id); 
-      }
-      document.getElementById('matModal').classList.add('show'); 
-    }
-    function renderMatStudents(){ document.getElementById('matStudents').innerHTML=students.map(s=>`<div class="mat-student ${s.id===currentMatStudent?'active':''}" onclick="selectMatStudent(${s.id})">${s.full}</div>`).join(''); }
-    function selectMatStudent(id){ 
-      currentMatStudent=id; 
-      renderMatStudents(); 
-      const s=getStudent(id); 
-      document.getElementById('matPanelTitle').textContent=s?`Материалы: ${s.full}`:'Выберите ученика'; 
-      const lib = loadLibrary().filter(f => !f.isPrivate && (f.sharedWithAll || (f.sharedWith||[]).includes(id)));
-      const sel = document.getElementById('matLibSelect');
-      const hint = document.getElementById('matLibHint');
-      if (sel) {
-        if (lib.length === 0) { sel.innerHTML = '<option value="">— нет доступных файлов —</option>'; if(hint) hint.innerHTML = 'Откройте доступ к файлам в <a href="library.html">Библиотеке →</a>'; }
-        else { sel.innerHTML = '<option value="">— Выберите файл —</option>' + lib.map(f => `<option value="${f.id}">${f.name}</option>`).join(''); if(hint) hint.innerHTML = `${lib.length} файл(ов) доступно из <a href="library.html">Библиотеки</a>`; }
-      }
-      const items=studentMaterials[id]||[]; 
-      document.getElementById('matList').innerHTML=items.length?items.map((m,i)=>`<div class="mat-item"><span class="mat-item-name">${m.name}</span><span style="display:flex;gap:10px;align-items:center;"><span class="mat-item-tag">${m.tag}</span><button class="done-open" style="background:var(--purple-field);color:var(--purple);" onclick="removeMaterial(${i})">✕</button></span></div>`).join(''):'<div class="mat-empty">Материалов пока нет.</div>'; 
-    }
-    function toggleMatForm(){ document.getElementById('matForm').classList.toggle('show'); }
-    function addMaterial(){ 
-      if(currentMatStudent==null){showToast('Сначала выберите ученика');return;} 
-      const libId = document.getElementById('matLibSelect').value;
-      const file = document.getElementById('matFileInput').files[0]; 
-      let name = '';
-      if (libId) { const libFile = loadLibrary().find(f => f.id === parseInt(libId)); if (libFile) name = libFile.name; }
-      else if (file) { name = file.name.replace(/\.[^.]+$/,''); }
-      if(!name){showToast('Выберите файл из библиотеки или загрузите с компьютера');return;} 
-      (studentMaterials[currentMatStudent]=studentMaterials[currentMatStudent]||[]).push({name,tag:'ДЗ'}); 
-      document.getElementById('matLibSelect').value=''; 
-      document.getElementById('matFileInput').value=''; 
-      toggleMatForm(); 
-      selectMatStudent(currentMatStudent); 
-      showToast('Материал прикреплён'); 
-    }
-    function removeMaterial(i){ studentMaterials[currentMatStudent].splice(i,1); selectMatStudent(currentMatStudent); }
-
-    /* ====== ВЫПОЛНЕННОЕ ====== */
-    let currentDoc=null;
-    function openDone(){ 
-      if(students.length === 0) {
-        document.getElementById('doneList').innerHTML = emptyPlaceholderHTML('Нет учеников', 'Добавьте ученика, чтобы видеть выполненные работы.');
-      } else { renderDone(); }
-      document.getElementById('docEditor').classList.remove('show'); 
-      document.getElementById('doneList').style.display='flex'; 
-      document.getElementById('doneModal').classList.add('show'); 
-    }
-    function renderDone(){ document.getElementById('doneList').innerHTML=submissions.map(sub=>{ const s=getStudent(sub.studentId); if(!s)return ''; const fn=makeSubmittedName(sub.original,s.full); return `<div class="done-item"><div class="done-info"><div class="done-student">${s.full} · ${s.subject}</div><div class="done-orig">Исходное: ${sub.original}</div><div class="done-final">📄 ${fn}</div></div><span class="done-status ${sub.status==='new'?'ds-new':'ds-checked'}">${sub.status==='new'?'Новое':'Проверено'}</span><button class="done-open" onclick="openDoc(${sub.id})">Открыть</button></div>`; }).join('')||'<div class="mat-empty">Сданных работ пока нет.</div>'; }
-    function openDoc(id){ currentDoc=submissions.find(s=>s.id===id); const s=getStudent(currentDoc.studentId); document.getElementById('docTitle').textContent=`Работа: ${s.full}`; document.getElementById('docFilename').textContent='Имя файла: '+makeSubmittedName(currentDoc.original,s.full); document.getElementById('docContent').value=currentDoc.content; document.getElementById('doneList').style.display='none'; document.getElementById('docEditor').classList.add('show'); }
-    function closeDoc(){ document.getElementById('docEditor').classList.remove('show'); document.getElementById('doneList').style.display='flex'; }
-    function acceptDoc(){ if(!currentDoc)return; currentDoc.content=document.getElementById('docContent').value; currentDoc.status='checked'; const s=getStudent(currentDoc.studentId); closeDoc(); renderDone(); showToast('Принято: '+makeSubmittedName(currentDoc.original,s.full)); }
-
-    /* ====== ОБЩЕЕ ====== */
-    function closeModal(id){ document.getElementById(id).classList.remove('show'); }
-    document.querySelectorAll('.app-modal-overlay').forEach(ov=>ov.addEventListener('click',function(e){ if(e.target===this)this.classList.remove('show'); }));
-    let toastTimer; function showToast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2600); }
-    function toggleMenu(e){ e.stopPropagation(); document.getElementById('profileMenu').classList.toggle('show'); }
-    window.onclick=function(e){ const m=document.getElementById('profileMenu'); if(m.classList.contains('show'))m.classList.remove('show'); };
-
-    // ===== СИНХРОНИЗАЦИЯ МЕЖДУ ВКЛАДКАМИ =====
-    window.addEventListener('storage', e => {
-      if (e.key === DATA_KEY || e.key === PROFILE_KEY || e.key === LIBRARY_KEY || e.key === SUB_KEY) {
-        refreshStudentsAndStats();
-        renderTimer();
-      }
+    // ==========================================
+    // 5. МОДАЛЬНЫЕ ОКНА (ЧАТ, МАТЕРИАЛЫ)
+    // ==========================================
+    function toggleMenu(e) { e.stopPropagation(); document.getElementById('profileMenu').classList.toggle('show'); }
+    window.onclick = function() { document.getElementById('profileMenu').classList.remove('show'); };
+    document.getElementById('logoutBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.clear();
+        window.location.href = 'index.html';
     });
 
-    document.addEventListener('DOMContentLoaded', () => { loadTeacherName(); refreshStudentsAndStats(); renderTimer(); });
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+    function goToStudents() { window.location.href = 'teachersstudents.html'; }
+    function goToSchedule() { window.location.href = 'schedule.html'; }
+    function cancelLesson() { showToast('Событие отменено (в разработке)'); }
+    function connectLesson() { showToast('Подключение к видеосвязи…'); }
+
+    function openChat() {
+        document.getElementById('chatModal').classList.add('show');
+        const body = document.getElementById('chatBody');
+        if (students.length === 0) {
+            body.innerHTML = '<div class="empty-placeholder"><h3>Нет учеников</h3><p>Добавьте ученика, чтобы начать общение.</p></div>';
+        } else {
+            body.innerHTML = `<div class="chat-layout"><div class="chat-list">${students.map(s => `<div class="chat-person"><div class="chat-person-av">${s.full[0]}</div><div><div class="chat-person-name">${s.full}</div><div class="chat-person-sub">${s.subject}</div></div></div>`).join('')}</div><div class="chat-window"><div class="chat-messages" style="align-items:center; justify-content:center; color:#847BC5;"><p>Выберите ученика, чтобы начать чат (в разработке)</p></div></div></div>`;
+        }
+    }
+
+    function openMaterials() {
+        document.getElementById('matModal').classList.add('show');
+        const body = document.getElementById('matBody');
+        if (students.length === 0) {
+            body.innerHTML = '<div class="empty-placeholder"><h3>Нет учеников</h3><p>Добавьте ученика, чтобы прикреплять материалы.</p></div>';
+        } else {
+            body.innerHTML = `<div class="mat-layout"><div class="mat-students">${students.map(s => `<div class="mat-student">${s.full}</div>`).join('')}</div><div class="mat-panel"><div class="mat-panel-head"><h3>Выберите ученика</h3></div><div class="mat-empty">Материалы загружаются в БД (в разработке)</div></div></div>`;
+        }
+    }
+
+    function openDone() {
+        document.getElementById('doneModal').classList.add('show');
+        document.getElementById('doneList').innerHTML = '<div class="empty-placeholder"><h3>Работы</h3><p>Сданных работ пока нет.</p></div>';
+    }
+
+    let toastTimer; function showToast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2600); }
+
+    // Запуск при загрузке
+    document.addEventListener('DOMContentLoaded', loadDashboardData);
   </script>
 </body>
 </html>

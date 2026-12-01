@@ -276,383 +276,364 @@
     <p class="footer-copy">© 2026 TutorSpace. Все права защищены.</p>
   </div></footer>
 
-  <script>
-    const DATA_KEY = 'tutorStudentsData';
-    const LIBRARY_KEY = 'tutorLibrary';
-    const SUB_KEY = 'tutorSubscription';
+ <script>
+    // ===== КОНФИГУРАЦИЯ API =====
+    // Убедись, что этот путь совпадает с тем, как ты подключил materials.urls в config/urls.py
+    const API_BASE = 'http://127.0.0.1:8000/api/materials'; 
+    const AUTH_API = 'http://127.0.0.1:8000/api/auth'; 
+    
+    const TOKEN = localStorage.getItem('token');
+    if (!TOKEN) window.location.href = 'index.html';
 
-    let library = [];
+    const HEADERS = { 'Authorization': `Token ${TOKEN}` };
+    // Для FormData заголовок Content-Type НЕ указываем явно, браузер сам добавит boundary
+
+    let dbMaterials = [];
+    let dbStudents = [];
     let currentFilter = 'all';
+    let pendingFile = null;
     let currentShareId = null;
     let currentShareMode = 'private';
-    let pendingFile = null;
 
-    function loadLibrary() {
-      try {
-        const d = JSON.parse(localStorage.getItem(LIBRARY_KEY));
-        library = Array.isArray(d) ? d : [];
-      } catch(e) { library = []; }
-    }
-    function saveLibrary() {
-      localStorage.setItem(LIBRARY_KEY, JSON.stringify(library));
-    }
-    function loadStudents() {
-      try {
-        const d = JSON.parse(localStorage.getItem(DATA_KEY));
-        return (d && Array.isArray(d.students)) ? d.students.filter(s => !s.archived) : [];
-      } catch(e) { return []; }
-    }
-
-    function getFileAccess(f) {
-      if (f.isPrivate) return 'private';
-      if (f.sharedWithAll) return 'public';
-      if (f.sharedWith && f.sharedWith.length > 0) return 'students';
-      return 'private';
-    }
-
+    // ===== УТИЛИТЫ =====
     function getFileType(name) {
-      const ext = name.split('.').pop().toLowerCase();
-      if (['pdf'].includes(ext)) return { type: 'pdf', icon: '📕', cls: 'pdf' };
-      if (['doc','docx','txt','rtf','odt'].includes(ext)) return { type: 'doc', icon: '📄', cls: 'doc' };
-      if (['xls','xlsx','csv'].includes(ext)) return { type: 'doc', icon: '📊', cls: 'doc' };
-      if (['ppt','pptx','key'].includes(ext)) return { type: 'doc', icon: '📽️', cls: 'doc' };
-      if (['jpg','jpeg','png','gif','svg','webp'].includes(ext)) return { type: 'img', icon: '🖼️', cls: 'img' };
-      if (['mp4','mov','avi','mkv','webm'].includes(ext)) return { type: 'video', icon: '🎬', cls: 'video' };
-      if (['mp3','wav','ogg','m4a'].includes(ext)) return { type: 'video', icon: '🎵', cls: 'video' };
-      if (['zip','rar','7z','tar','gz'].includes(ext)) return { type: 'archive', icon: '📦', cls: 'archive' };
-      return { type: 'other', icon: '📎', cls: 'other' };
+        const ext = name.split('.').pop().toLowerCase();
+        if (['pdf'].includes(ext)) return { icon: '📕', cls: 'pdf' };
+        if (['doc','docx','txt','rtf','odt','xls','xlsx','csv','ppt','pptx'].includes(ext)) return { icon: '📄', cls: 'doc' };
+        if (['jpg','jpeg','png','gif','svg','webp'].includes(ext)) return { icon: '🖼️', cls: 'img' };
+        if (['mp4','mov','avi','mkv','mp3','wav'].includes(ext)) return { icon: '🎬', cls: 'video' };
+        if (['zip','rar','7z','tar','gz'].includes(ext)) return { icon: '📦', cls: 'archive' };
+        return { icon: '📎', cls: 'other' };
     }
 
     function formatSize(bytes) {
-      if (bytes < 1024) return bytes + ' Б';
-      if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' КБ';
-      return (bytes/1024/1024).toFixed(2) + ' МБ';
+        if (!bytes) return '0 Б';
+        if (bytes < 1024) return bytes + ' Б';
+        if (bytes < 1024*1024) return (bytes/1024).toFixed(1) + ' КБ';
+        return (bytes/1024/1024).toFixed(2) + ' МБ';
     }
 
     function formatDate(dateStr) {
-      if (!dateStr) return '';
-      const d = new Date(dateStr);
-      return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
+        if (!dateStr) return '';
+        const d = new Date(dateStr);
+        return `${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`;
     }
 
     function getInitials(name) {
-      const p = name.trim().split(/\s+/);
-      return ((p[1]||'')[0] || (p[0]||'')[0] || '') + ((p[0]||'')[0] || '');
+        const p = (name || '').trim().split(/\s+/);
+        return ((p[1]||'')[0] || (p[0]||'')[0] || '') + ((p[0]||'')[0] || '');
     }
 
+    function getFileAccess(f) {
+        if (f.is_private) return 'private';
+        if (f.shared_with_all) return 'public';
+        if (f.shared_with && f.shared_with.length > 0) return 'students';
+        return 'private';
+    }
+
+    // ===== ЗАГРУЗКА ДАННЫХ =====
+    async function fetchLibraryData() {
+        try {
+            // Загружаем материалы
+            const resM = await fetch(`${API_BASE}/materials/`, { headers: HEADERS });
+            if (resM.ok) {
+                const j = await resM.json();
+                dbMaterials = Array.isArray(j) ? j : (j.results || []);
+            }
+
+            // Загружаем учеников (для модалки шеринга)
+            const resS = await fetch(`${AUTH_API}/my-students/`, { headers: HEADERS });
+            if (resS.ok) {
+                const j = await resS.json();
+                dbStudents = Array.isArray(j) ? j : (j.results || []);
+            }
+        } catch (e) { console.error("Ошибка загрузки:", e); }
+        
+        renderLibrary();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        fetchLibraryData();
+        setupDragAndDrop();
+    });
+
+    // ===== ОТРИСОВКА =====
     function renderLibrary() {
-      const grid = document.getElementById('libGrid');
-      const empty = document.getElementById('emptyState');
-      const search = document.getElementById('searchInput').value.trim().toLowerCase();
+        const grid = document.getElementById('libGrid');
+        const empty = document.getElementById('emptyState');
+        const search = document.getElementById('searchInput').value.trim().toLowerCase();
 
-      document.getElementById('countAll').textContent = library.length;
-      document.getElementById('countPrivate').textContent = library.filter(f => getFileAccess(f) === 'private').length;
-      document.getElementById('countPublic').textContent = library.filter(f => getFileAccess(f) === 'public').length;
-      document.getElementById('countStudents').textContent = library.filter(f => getFileAccess(f) === 'students').length;
+        // Счетчики
+        document.getElementById('countAll').textContent = dbMaterials.length;
+        document.getElementById('countPrivate').textContent = dbMaterials.filter(f => getFileAccess(f) === 'private').length;
+        document.getElementById('countPublic').textContent = dbMaterials.filter(f => getFileAccess(f) === 'public').length;
+        document.getElementById('countStudents').textContent = dbMaterials.filter(f => getFileAccess(f) === 'students').length;
 
-      let filtered = library.filter(f => {
-        const acc = getFileAccess(f);
-        if (currentFilter === 'all') return true;
-        if (currentFilter === 'private' && acc === 'private') return true;
-        if (currentFilter === 'public' && acc === 'public') return true;
-        if (currentFilter === 'students' && acc === 'students') return true;
-        return false;
-      });
+        // Фильтрация
+        let filtered = dbMaterials.filter(f => {
+            const acc = getFileAccess(f);
+            if (currentFilter !== 'all' && acc !== currentFilter) return false;
+            // Поиск по названию файла или title
+            const fileName = (f.title || f.file || '').toLowerCase();
+            if (search && !fileName.includes(search)) return false;
+            return true;
+        });
 
-      if (search) {
-        filtered = filtered.filter(f => f.name.toLowerCase().includes(search));
-      }
-
-      if (filtered.length === 0 && library.length === 0) {
-        grid.style.display = 'none';
-        empty.style.display = 'block';
-        return;
-      }
-
-      empty.style.display = 'none';
-      grid.style.display = 'grid';
-
-      if (filtered.length === 0) {
-        grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:#847BC5;">Ничего не найдено</div>';
-        return;
-      }
-
-      grid.innerHTML = filtered.map(f => {
-        const ft = getFileType(f.name);
-        const acc = getFileAccess(f);
-        const sharedCount = (f.sharedWith || []).length;
-
-        let statusCls, statusText;
-        if (acc === 'private') {
-          statusCls = 'private';
-          statusText = '🔒 Приватный';
-        } else if (acc === 'public') {
-          statusCls = 'public';
-          statusText = '🌐 Общедоступный';
-        } else {
-          statusCls = 'for-students';
-          statusText = `👥 Для учеников (${sharedCount})`;
+        if (filtered.length === 0 && dbMaterials.length === 0) {
+            grid.style.display = 'none';
+            empty.style.display = 'block';
+            return;
         }
 
-        const date = formatDate(f.uploadedAt);
+        empty.style.display = 'none';
+        grid.style.display = 'grid';
 
-        return `
-          <div class="file-card">
-            <div class="file-icon ${ft.cls}">${ft.icon}</div>
-            <div class="file-name" title="${f.name}">${f.name}</div>
-            <div class="file-meta">
-              <span>${formatSize(f.size)}</span>
-              <span>${date}</span>
-            </div>
-            <div class="file-status ${statusCls}">
-              <span class="dot"></span>
-              ${statusText}
-            </div>
-            <div class="file-actions">
-              <button class="file-btn share" onclick="openShareModal(${f.id})">
-                ${acc === 'private' ? '🔓 Поделиться' : '✏️ Доступ'}
-              </button>
-              <button class="file-btn download" onclick="downloadFile(${f.id})">⬇</button>
-              <button class="file-btn delete" onclick="deleteFile(${f.id})">✕</button>
-            </div>
-          </div>
-        `;
-      }).join('');
+        if (filtered.length === 0) {
+            grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:40px; color:#847BC5;">Ничего не найдено</div>';
+            return;
+        }
+
+        grid.innerHTML = filtered.map(f => {
+            const ft = getFileType(f.title || f.file);
+            const acc = getFileAccess(f);
+            const sharedCount = (f.shared_with || []).length;
+
+            let statusCls, statusText;
+            if (acc === 'private') { statusCls = 'private'; statusText = '🔒 Приватный'; }
+            else if (acc === 'public') { statusCls = 'public'; statusText = '🌐 Общедоступный'; }
+            else { statusCls = 'for-students'; statusText = `👥 Для учеников (${sharedCount})`; }
+
+            // Формируем ссылку на скачивание. Django отдает относительный путь /media/...
+            // Добавляем базовый URL сервера
+            const fileUrl = f.file ? (f.file.startsWith('http') ? f.file : `http://127.0.0.1:8000${f.file}`) : '#';
+
+            return `
+              <div class="file-card">
+                <div class="file-icon ${ft.cls}">${ft.icon}</div>
+                <div class="file-name" title="${f.title || f.file}">${f.title || f.file.split('/').pop()}</div>
+                <div class="file-meta">
+                  <span>${formatSize(f.size)}</span>
+                  <span>${formatDate(f.uploaded_at)}</span>
+                </div>
+                <div class="file-status ${statusCls}">
+                  <span class="dot"></span>
+                  ${statusText}
+                </div>
+                <div class="file-actions">
+                  <button class="file-btn share" onclick="openShareModal(${f.id})">
+                    ${acc === 'private' ? '🔓 Поделиться' : '✏️ Доступ'}
+                  </button>
+                  <a href="${fileUrl}" download class="file-btn download" style="text-decoration:none; display:flex; align-items:center; justify-content:center;">⬇</a>
+                  <button class="file-btn delete" onclick="deleteMaterial(${f.id})">✕</button>
+                </div>
+              </div>
+            `;
+        }).join('');
     }
 
     function setFilter(filter, btn) {
-      currentFilter = filter;
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderLibrary();
+        currentFilter = filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderLibrary();
+    }
+
+    // ===== ЗАГРУЗКА ФАЙЛОВ =====
+    function setupDragAndDrop() {
+        const zone = document.getElementById('uploadZone');
+        if (!zone) return;
+        
+        zone.addEventListener('dragover', e => { e.preventDefault(); zone.classList.add('dragover'); });
+        zone.addEventListener('dragleave', e => { e.preventDefault(); zone.classList.remove('dragover'); });
+        zone.addEventListener('drop', e => {
+            e.preventDefault();
+            zone.classList.remove('dragover');
+            const file = e.dataTransfer.files[0];
+            if (file) processFile(file);
+        });
     }
 
     function openUploadModal() {
-      clearUpload();
-      document.getElementById('uploadModal').classList.add('show');
+        clearUpload();
+        document.getElementById('uploadModal').classList.add('show');
     }
 
     function clearUpload() {
-      pendingFile = null;
-      document.getElementById('fileInput').value = '';
-      document.getElementById('uploadPreview').classList.remove('show');
-      document.getElementById('uploadBtn').disabled = true;
+        pendingFile = null;
+        document.getElementById('fileInput').value = '';
+        document.getElementById('uploadPreview').classList.remove('show');
+        document.getElementById('uploadBtn').disabled = true;
     }
 
     function handleFileSelect(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      processFile(file);
+        const file = e.target.files[0];
+        if (file) processFile(file);
     }
 
     function processFile(file) {
-      if (file.size > 50 * 1024 * 1024) {
-        showToast('Файл слишком большой. Максимум 50 МБ.');
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        pendingFile = {
-          name: file.name,
-          size: file.size,
-          type: file.type,
-          data: ev.target.result
-        };
+        if (file.size > 50 * 1024 * 1024) {
+            showToast('Файл слишком большой. Максимум 50 МБ.');
+            return;
+        }
+        pendingFile = file;
         const ft = getFileType(file.name);
         document.getElementById('previewIcon').textContent = ft.icon;
         document.getElementById('previewName').textContent = file.name;
         document.getElementById('previewSize').textContent = formatSize(file.size);
         document.getElementById('uploadPreview').classList.add('show');
         document.getElementById('uploadBtn').disabled = false;
-      };
-      reader.readAsDataURL(file);
     }
 
-    function uploadFile() {
-      if (!pendingFile) return;
+    async function uploadFile() {
+        if (!pendingFile) return;
 
-      const newFile = {
-        id: Date.now(),
-        name: pendingFile.name,
-        size: pendingFile.size,
-        type: pendingFile.type,
-        data: pendingFile.data,
-        uploadedAt: new Date().toISOString(),
-        isPrivate: true,
-        sharedWithAll: false,
-        sharedWith: []
-      };
+        const formData = new FormData();
+        formData.append('file', pendingFile);
+        formData.append('title', pendingFile.name); // Можно заменить на input value, если добавишь поле названия
+        formData.append('is_private', 'true');
 
-      library.push(newFile);
-      saveLibrary();
-      closeModal('uploadModal');
-      renderLibrary();
-      showToast('✅ Файл загружен. По умолчанию он приватный.');
+        try {
+            const res = await fetch(`${API_BASE}/materials/`, {
+                method: 'POST',
+                headers: { 'Authorization': `Token ${TOKEN}` }, // Content-Type НЕ указываем!
+                body: formData
+            });
+
+            if (res.ok) {
+                closeModal('uploadModal');
+                await fetchLibraryData();
+                showToast('✅ Файл успешно загружен');
+            } else {
+                const err = await res.json().catch(() => ({}));
+                showToast('Ошибка: ' + JSON.stringify(err));
+            }
+        } catch (e) {
+            showToast('Ошибка сети');
+        }
     }
 
-    const uploadZone = document.getElementById('uploadZone');
-    if (uploadZone) {
-      uploadZone.addEventListener('dragover', e => { e.preventDefault(); uploadZone.classList.add('dragover'); });
-      uploadZone.addEventListener('dragleave', e => { e.preventDefault(); uploadZone.classList.remove('dragover'); });
-      uploadZone.addEventListener('drop', e => {
-        e.preventDefault();
-        uploadZone.classList.remove('dragover');
-        const file = e.dataTransfer.files[0];
-        if (file) processFile(file);
-      });
+    // ===== УПРАВЛЕНИЕ ДОСТУПОМ =====
+    function openShareModal(materialId) {
+        const mat = dbMaterials.find(m => m.id === materialId);
+        if (!mat) return;
+        currentShareId = materialId;
+
+        document.getElementById('shareFileName').textContent = mat.title || mat.file.split('/').pop();
+        const acc = getFileAccess(mat);
+        setShareMode(acc);
+
+        const list = document.getElementById('shareStudentList');
+        if (dbStudents.length === 0) {
+            list.innerHTML = '<div class="share-empty">Нет учеников.<br><a href="teachersstudents.html?add=1">Добавить →</a></div>';
+        } else {
+            list.innerHTML = dbStudents.map(s => {
+                const isSelected = (mat.shared_with || []).includes(s.id);
+                return `
+                  <label class="share-student ${isSelected ? 'selected' : ''}">
+                    <input type="checkbox" ${isSelected ? 'checked' : ''} value="${s.id}" onchange="onStudentToggle(this)">
+                    <div class="av">${getInitials(s.first_name || s.name)}</div>
+                    <div class="info">
+                      <div class="name">${s.first_name || s.name}</div>
+                      <div class="subj">${s.subject || ''}</div>
+                    </div>
+                  </label>
+                `;
+            }).join('');
+        }
+        updateSelectedCount();
+        document.getElementById('shareModal').classList.add('show');
     }
 
     function setShareMode(mode) {
-      currentShareMode = mode;
-      document.getElementById('modePrivateBtn').classList.toggle('active', mode === 'private');
-      document.getElementById('modePublicBtn').classList.toggle('active', mode === 'public');
-      document.getElementById('modeStudentsBtn').classList.toggle('active', mode === 'students');
-      document.getElementById('shareModePrivate').style.display = mode === 'private' ? 'block' : 'none';
-      document.getElementById('shareModePublic').style.display = mode === 'public' ? 'block' : 'none';
-      document.getElementById('shareModeStudents').style.display = mode === 'students' ? 'block' : 'none';
-
-      if (mode === 'students') updateSelectedCount();
-    }
-
-    function updateSelectedCount() {
-      const checked = document.querySelectorAll('#shareStudentList input[type=checkbox]:checked').length;
-      document.getElementById('selectedCount').textContent = `Выбрано: ${checked}`;
-    }
-
-    function openShareModal(fileId) {
-      const file = library.find(f => f.id === fileId);
-      if (!file) return;
-      currentShareId = fileId;
-
-      document.getElementById('shareFileName').textContent = file.name;
-
-      const acc = getFileAccess(file);
-      setShareMode(acc);
-
-      const students = loadStudents();
-      const list = document.getElementById('shareStudentList');
-
-      if (students.length === 0) {
-        list.innerHTML = '<div class="share-empty">У вас пока нет учеников.<br><a href="teachersstudents.html?add=1">Добавить ученика →</a></div>';
-      } else {
-        list.innerHTML = students.map(s => {
-          const isSelected = (file.sharedWith || []).includes(s.id);
-          const initials = getInitials(s.name);
-          return `
-            <label class="share-student ${isSelected ? 'selected' : ''}">
-              <input type="checkbox" ${isSelected ? 'checked' : ''} value="${s.id}" onchange="onStudentToggle(this)">
-              <div class="av">${initials}</div>
-              <div class="info">
-                <div class="name">${s.name}</div>
-                <div class="subj">${s.subject || 'Предмет не указан'}</div>
-              </div>
-            </label>
-          `;
-        }).join('');
-      }
-
-      updateSelectedCount();
-      document.getElementById('shareModal').classList.add('show');
+        currentShareMode = mode;
+        document.getElementById('modePrivateBtn').classList.toggle('active', mode === 'private');
+        document.getElementById('modePublicBtn').classList.toggle('active', mode === 'public');
+        document.getElementById('modeStudentsBtn').classList.toggle('active', mode === 'students');
+        
+        document.getElementById('shareModePrivate').style.display = mode === 'private' ? 'block' : 'none';
+        document.getElementById('shareModePublic').style.display = mode === 'public' ? 'block' : 'none';
+        document.getElementById('shareModeStudents').style.display = mode === 'students' ? 'block' : 'none';
+        
+        if (mode === 'students') updateSelectedCount();
     }
 
     function onStudentToggle(cb) {
-      const label = cb.closest('.share-student');
-      label.classList.toggle('selected', cb.checked);
-      updateSelectedCount();
+        cb.closest('.share-student').classList.toggle('selected', cb.checked);
+        updateSelectedCount();
     }
 
-    function saveSharing() {
-      const file = library.find(f => f.id === currentShareId);
-      if (!file) return;
+    function updateSelectedCount() {
+        const count = document.querySelectorAll('#shareStudentList input:checked').length;
+        document.getElementById('selectedCount').textContent = `Выбрано: ${count}`;
+    }
 
-      if (currentShareMode === 'private') {
-        file.isPrivate = true;
-        file.sharedWithAll = false;
-        file.sharedWith = [];
-      } else if (currentShareMode === 'public') {
-        const students = loadStudents();
-        if (students.length === 0) {
-          showToast('⚠️ Сначала добавьте хотя бы одного ученика');
-          return;
+    async function saveSharing() {
+        const payload = {};
+        
+        if (currentShareMode === 'private') {
+            payload.is_private = true;
+            payload.shared_with_all = false;
+            payload.shared_with_ids = [];
+        } else if (currentShareMode === 'public') {
+            payload.is_private = false;
+            payload.shared_with_all = true;
+            payload.shared_with_ids = [];
+        } else {
+            const checked = Array.from(document.querySelectorAll('#shareStudentList input:checked')).map(cb => parseInt(cb.value));
+            if (checked.length === 0) { showToast('Выберите учеников'); return; }
+            payload.is_private = false;
+            payload.shared_with_all = false;
+            payload.shared_with_ids = checked;
         }
-        file.isPrivate = false;
-        file.sharedWithAll = true;
-        file.sharedWith = [];
-      } else {
-        const checkboxes = document.querySelectorAll('#shareStudentList input[type=checkbox]:checked');
-        const selectedIds = Array.from(checkboxes).map(cb => parseInt(cb.value));
 
-        if (selectedIds.length === 0) {
-          showToast('⚠️ Выберите хотя бы одного ученика или смените режим');
-          return;
-        }
-        file.isPrivate = false;
-        file.sharedWithAll = false;
-        file.sharedWith = selectedIds;
-      }
+        try {
+            const res = await fetch(`${API_BASE}/materials/${currentShareId}/`, {
+                method: 'PATCH',
+                headers: { ...HEADERS, 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
 
-      saveLibrary();
-      closeModal('shareModal');
-      renderLibrary();
-
-      if (currentShareMode === 'private') {
-        showToast('🔒 Файл снова приватный');
-      } else if (currentShareMode === 'public') {
-        showToast('🌐 Файл стал общедоступным для всех учеников');
-      } else {
-        showToast(`👥 Доступ открыт для ${file.sharedWith.length} ученик(ов)`);
-      }
+            if (res.ok) {
+                closeModal('shareModal');
+                await fetchLibraryData();
+                showToast('Настройки доступа сохранены');
+            } else {
+                showToast('Ошибка сохранения');
+            }
+        } catch (e) { showToast('Ошибка сети'); }
     }
 
-    function downloadFile(fileId) {
-      const file = library.find(f => f.id === fileId);
-      if (!file) return;
-      const a = document.createElement('a');
-      a.href = file.data;
-      a.download = file.name;
-      a.click();
-    }
-
-    function deleteFile(fileId) {
-      const file = library.find(f => f.id === fileId);
-      if (!file) return;
-      if (!confirm(`Удалить файл "${file.name}"?`)) return;
-      library = library.filter(f => f.id !== fileId);
-      saveLibrary();
-      renderLibrary();
-      showToast('Файл удалён');
+    // ===== УДАЛЕНИЕ И ПРОЧЕЕ =====
+    async function deleteMaterial(id) {
+        if (!confirm('Удалить файл?')) return;
+        try {
+            const res = await fetch(`${API_BASE}/materials/${id}/`, { method: 'DELETE', headers: HEADERS });
+            if (res.ok) {
+                await fetchLibraryData();
+                showToast('Файл удален');
+            }
+        } catch (e) { showToast('Ошибка сети'); }
     }
 
     function closeModal(id) { document.getElementById(id).classList.remove('show'); }
     document.querySelectorAll('.modal-overlay').forEach(ov => {
-      ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('show'); });
+        ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('show'); });
     });
 
     let toastTimer;
     function showToast(m) {
-      const t = document.getElementById('toast');
-      t.textContent = m;
-      t.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+        const t = document.getElementById('toast');
+        t.textContent = m;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
     }
 
     function toggleMenu(e) { e.stopPropagation(); document.getElementById('profileMenu').classList.toggle('show'); }
-    window.onclick = function(e) { const m = document.getElementById('profileMenu'); if (m.classList.contains('show')) m.classList.remove('show'); };
-
-    // Синхронизация со всеми страницами
-    window.addEventListener('storage', e => {
-      if (e.key === DATA_KEY || e.key === LIBRARY_KEY || e.key === SUB_KEY) {
-        loadLibrary();
-        renderLibrary();
-      }
-    });
-
-    document.addEventListener('DOMContentLoaded', () => {
-      loadLibrary();
-      renderLibrary();
-    });
-  </script>
+    window.onclick = function(e) { 
+        const m = document.getElementById('profileMenu'); 
+        if (m.classList.contains('show')) m.classList.remove('show'); 
+    };
+</script>
 </body>
 </html>
