@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TUTOR SPACE — Мои занятия</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #FFF1EB; --purple: #7360F9; --purple-light: #EAE5FF;
+      --purple-card: #CDC3FA; --purple-field: #E6DCF6; --green: #B9D440;
+      --text-dark: #111111; --orange: #F5A623; --red: #D44040;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-main); font-family: 'Inter', sans-serif; color: var(--text-dark);
+      -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; min-height: 100vh;
+    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; width: 100%; }
+
+    .header { padding: 24px 0; }
+    .header-container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+    .logo-text { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 600; color: var(--purple); line-height: 1.1; text-transform: uppercase; text-align: center; }
+    .header-nav { display: flex; gap: 40px; }
+    .nav-link { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 400; color: var(--text-dark); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+    .nav-link:hover, .nav-link.active { color: var(--purple); }
+    .header-profile { position: relative; }
+    .avatar { width: 56px; height: 56px; background: var(--purple-field); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: opacity 0.2s; }
+    .avatar:hover { opacity: 0.8; }
+    .dropdown-menu { position: absolute; top: 70px; right: 0; width: 340px; background: var(--bg-main); border: 1px solid var(--purple); border-radius: 22px; padding: 32px 0; display: none; flex-direction: column; z-index: 100; box-shadow: 0 10px 30px rgba(115,96,249,.15); }
+    .dropdown-menu.show { display: flex; }
+    .dropdown-link { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 400; color: var(--purple); text-decoration: none; padding: 12px 40px; transition: background 0.2s; white-space: nowrap; }
+    .dropdown-link:hover { background: rgba(115,96,249,.05); }
+    .dropdown-divider { height: 1px; background: var(--purple); opacity: 0.2; margin: 20px 40px; }
+
+    .main-content { padding: 40px 0 80px; flex: 1; }
+    .page-title { font-family: 'Unbounded', sans-serif; font-size: 42px; font-weight: 500; margin-bottom: 8px; }
+    .page-subtitle { font-size: 20px; font-weight: 500; margin-bottom: 40px; color: var(--text-dark); opacity: 0.8; }
+
+    .section-title { font-family: 'Unbounded', sans-serif; font-size: 24px; font-weight: 500; margin-bottom: 24px; color: var(--purple); display: flex; align-items: center; gap: 12px; }
+    .section-title::before { content: ''; width: 6px; height: 24px; background: var(--green); border-radius: 4px; }
+
+    .upcoming-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 60px; }
+    .upcoming-item {
+      background: #fff; border-radius: 20px; padding: 24px; display: flex; align-items: center; gap: 24px;
+      border-left: 6px solid var(--purple); box-shadow: 0 4px 15px rgba(115,96,249,0.05); transition: transform 0.2s;
+    }
+    .upcoming-item:hover { transform: translateX(4px); }
+    .upcoming-date {
+      background: var(--purple-light); color: var(--purple); border-radius: 14px; padding: 12px 16px;
+      text-align: center; min-width: 80px;
+    }
+    .upcoming-date .day { font-family: 'Unbounded', sans-serif; font-size: 24px; font-weight: 600; line-height: 1; }
+    .upcoming-date .month { font-size: 13px; font-weight: 600; text-transform: uppercase; margin-top: 4px; }
+    .upcoming-info { flex: 1; }
+    .upcoming-subject { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 500; margin-bottom: 6px; }
+    .upcoming-teacher { font-size: 15px; color: #666; display: flex; align-items: center; gap: 6px; }
+    .upcoming-status { 
+      padding: 6px 14px; border-radius: 20px; font-family: 'Unbounded', sans-serif; font-size: 12px; font-weight: 500; 
+    }
+    .upcoming-status.pending { background: var(--purple-light); color: var(--purple); }
+    .upcoming-status.confirmed { background: var(--green); color: var(--purple); }
+
+    .teachers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 24px; margin-bottom: 40px; }
+    .pkg-card {
+      background: #fff; border-radius: 24px; padding: 28px; border: 1px solid rgba(115,96,249,0.1);
+      transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column;
+    }
+    .pkg-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(115,96,249,0.1); }
+    .pkg-card-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+    .pkg-avatar {
+      width: 56px; height: 56px; border-radius: 50%; background: var(--purple-field);
+      display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif;
+      font-size: 20px; font-weight: 600; color: var(--purple); flex-shrink: 0;
+    }
+    .pkg-name { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 500; }
+    .pkg-subjects { font-size: 13px; color: #666; margin-top: 4px; }
+
+    .pkg-item { background: var(--bg-main); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+    .pkg-item:last-child { margin-bottom: 0; }
+    .pkg-item-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .pkg-item-name { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 500; }
+    .pkg-item-remain { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 600; }
+    .pkg-item-remain.low { color: var(--orange); }
+    .pkg-item-remain.critical { color: var(--red); animation: pulse 2s infinite; }
+    
+    @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+
+    .pkg-progress-bg { width: 100%; height: 8px; background: rgba(115,96,249,0.15); border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+    .pkg-progress-fill { height: 100%; border-radius: 10px; transition: width 0.5s ease; background: var(--purple); }
+    .pkg-progress-fill.low { background: var(--orange); }
+    .pkg-progress-fill.critical { background: var(--red); }
+
+    .pkg-warning {
+      background: rgba(245, 166, 35, 0.15); color: #b47b00; border-radius: 10px; padding: 10px 14px;
+      font-size: 13px; font-weight: 600; margin-top: 12px; display: flex; align-items: center; gap: 8px;
+    }
+    .pkg-warning.critical { background: rgba(212, 64, 64, 0.15); color: var(--red); }
+
+    .pkg-actions { margin-top: auto; padding-top: 20px; display: flex; gap: 12px; }
+    .pkg-btn {
+      flex: 1; height: 46px; border: none; border-radius: 12px; font-family: 'Unbounded', sans-serif;
+      font-size: 14px; font-weight: 500; cursor: pointer; transition: opacity 0.2s; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .pkg-btn:hover { opacity: 0.85; }
+    .pkg-btn-primary { background: var(--purple); color: var(--green); }
+    .pkg-btn-secondary { background: var(--purple-field); color: var(--purple); }
+
+    .empty-state { text-align: center; padding: 60px 20px; color: var(--purple); font-family: 'Unbounded', sans-serif; font-size: 18px; line-height: 1.6; background: var(--purple-card); border-radius: 24px; }
+
+    .modal-overlay { position: fixed; inset: 0; background: rgba(17,17,17,.45); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
+    .modal-overlay.show { display: flex; }
+    .modal-content { width: 560px; max-width: 100%; background: var(--bg-main); border-radius: 24px; border: 1px solid var(--purple); position: relative; padding: 36px; box-shadow: 0 20px 60px rgba(115,96,249,0.25); max-height: 90vh; overflow-y: auto; }
+    .modal-title { color: var(--purple); font-size: 24px; font-family: 'Unbounded', sans-serif; font-weight: 500; margin-bottom: 24px; text-align: center; }
+    .close-modal { position: absolute; top: 20px; right: 20px; width: 36px; height: 36px; border-radius: 10px; background: var(--purple-field); border: none; color: var(--purple); font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+    .close-modal:hover { background: var(--purple); color: var(--green); transform: rotate(90deg); }
+    
+    .buy-pkg-option { background: #fff; border: 2px solid transparent; border-radius: 16px; padding: 20px; margin-bottom: 12px; cursor: pointer; transition: 0.2s; }
+    .buy-pkg-option:hover { border-color: var(--purple-light); }
+    .buy-pkg-option.selected { border-color: var(--green); background: var(--purple-light); }
+    .buy-pkg-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .buy-pkg-name { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 500; }
+    .buy-pkg-price { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 600; color: var(--purple); }
+    .buy-pkg-desc { font-size: 14px; color: #666; margin-bottom: 12px; }
+    .buy-pkg-benefit { font-size: 13px; font-weight: 600; color: var(--green); background: var(--purple); padding: 4px 10px; border-radius: 6px; display: inline-block; }
+
+    .modal-actions { display: flex; gap: 12px; margin-top: 24px; }
+    .modal-actions .pkg-btn { flex: 1; }
+    .modal-actions .pkg-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .footer { background: var(--purple-card); padding: 60px 0 40px; margin-top: auto; }
+    .footer-container { display: flex; flex-direction: column; align-items: flex-start; }
+    .footer-logo { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-bottom: 40px; }
+    .footer-nav { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+    .footer-link { font-family: 'Inter', sans-serif; font-size: 30px; font-weight: 500; color: var(--purple); text-decoration: none; transition: opacity 0.2s; }
+    .footer-link:hover { opacity: 0.7; }
+    .footer-copy { font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500; color: var(--purple); align-self: flex-end; }
+
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 15px; padding: 16px 28px; border-radius: 16px; box-shadow: 0 10px 30px rgba(115,96,249,.3); opacity: 0; pointer-events: none; transition: .3s; z-index: 2000; max-width: 90%; text-align: center; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1024px) {
+      .page-title { font-size: 36px; }
+      .teachers-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .header-nav { display: none; }
+      .page-title { font-size: 28px; }
+      .upcoming-item { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .footer-link { font-size: 22px; }
+      .footer-copy { align-self: center; text-align: center; margin-top: 16px; }
+      .dropdown-menu { width: 280px; }
+      .dropdown-link { font-size: 14px; padding: 10px 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-container">
+      <a href="student_dashboard.html" class="logo"><span class="logo-text">TUTOR<br>SPACE</span></a>
+      <nav class="header-nav">
+        <a href="student_dashboard.html" class="nav-link">Главная</a>
+        <a href="student_lessons.html" class="nav-link active">Занятия</a>
+        <a href="studentschedule.html" class="nav-link">Календарь</a>
+        <a href="#" class="nav-link">Задания</a>
+        <a href="#" class="nav-link">Библиотека</a>
+      </nav>
+      <div class="header-profile">
+        <div class="avatar" onclick="toggleMenu(event)">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="#7360F9"/>
+            <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="#7360F9"/>
+          </svg>
+        </div>
+        <div class="dropdown-menu" id="profileMenu">
+          <a href="studentprofil.html" class="dropdown-link">Мой профиль</a>
+          <a href="studentprofil.html#teachers" class="dropdown-link">Преподаватели</a>
+          <a href="#" class="dropdown-link">Тариф и оплата</a>
+          <a href="#" class="dropdown-link">Материалы</a>
+          <a href="#" class="dropdown-link">Пригласить друга</a>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-link">Помощь и поддержка</a>
+          <a href="#" class="dropdown-link">Выйти</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <h1 class="page-title">Мои занятия</h1>
+    
+      <div class="section-title">Ближайшие занятия</div>
+      <div class="upcoming-list" id="upcomingList"></div>
+
+      <div class="section-title" style="margin-top: 40px;">Преподаватели и пакеты</div>
+      <div class="teachers-grid" id="teachersGrid"></div>
+      
+      <div class="empty-state" id="emptyState" style="display: none;">
+        <div style="font-size: 48px; margin-bottom: 16px;">🎓</div>
+        У вас пока нет закрепленных преподавателей.<br>
+        Перейдите в профиль, чтобы выбрать репетитора и приобрести первый пакет занятий.
+        <br><br>
+        <a href="studentprofil.html#teachers" style="display: inline-flex; align-items: center; justify-content: center; height: 46px; padding: 0 32px; border-radius: 12px; background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 500; text-decoration: none; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.85'" onmouseout="this.style.opacity='1'">
+          Найти преподавателя
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="buyModal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeBuyModal()">✕</button>
+      <div class="modal-title" id="buyModalTitle">Выберите пакет</div>
+      <div id="buyPackagesList"></div>
+      <div class="modal-actions">
+        <button class="pkg-btn pkg-btn-secondary" onclick="closeBuyModal()">Отмена</button>
+        <button class="pkg-btn pkg-btn-primary" id="confirmBuyBtn" onclick="confirmBuy()" disabled>Купить выбранный пакет</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <a href="student_dashboard.html" class="footer-logo"><span class="logo-text">TUTOR<br>SPACE</span></a>
+      <nav class="footer-nav">
+        <a href="#" class="footer-link">Помощь</a>
+        <a href="#" class="footer-link">Поддержка</a>
+        <a href="studentprofil.html" class="footer-link">Настройки аккаунта</a>
+      </nav>
+      <p class="footer-copy">© 2026 TutorSpace. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script>
+    // === ЕДИНЫЕ КЛЮЧИ ХРАНИЛИЩА ===
+    const MY_TEACHERS_KEY = 'myTeachersList';
+    const MY_SCHEDULE_KEY = 'studentMySchedule';
+    
+    // === ЕДИНАЯ БАЗА ПРЕПОДАВАТЕЛЕЙ (10 человек) ===
+    const teacherDatabase = [
+      { id: 1, name: "Иванов Иван Иванович", nick: "@ivan_math", city: "Москва", timezone: "МСК (UTC+3)", experience: "7 лет", basePrice: 1500, subjects: [{ name: "Математика", sub: "Алгебра и Геометрия" }, { name: "Физика" }], packages: [{ name: "Старт", count: 4, price: 5600, conditions: "Индивидуально", subjects: [{ name: "Математика" }] }, { name: "Стандарт", count: 8, price: 10400, conditions: "Индивидуально + проверка ДЗ", subjects: [{ name: "Математика" }, { name: "Физика" }] }] },
+      { id: 2, name: "Петрова Анна Сергеевна", nick: "@anna_rus", city: "Санкт-Петербург", timezone: "МСК (UTC+3)", experience: "5 лет", basePrice: 1200, subjects: [{ name: "Русский язык" }, { name: "Литература" }], packages: [{ name: "Базовый", count: 4, price: 4400, conditions: "Индивидуально", subjects: [{ name: "Русский язык" }] }, { name: "Подготовка к ОГЭ", count: 8, price: 8000, conditions: "Индивидуально + пробники", subjects: [{ name: "Русский язык" }, { name: "Литература" }] }] },
+      { id: 3, name: "Сидоров Дмитрий Олегович", nick: "@dmitry_code", city: "Казань", timezone: "МСК (UTC+3)", experience: "4 года", basePrice: 1800, subjects: [{ name: "Информатика", sub: "Python и C++" }], packages: [{ name: "Введение в IT", count: 4, price: 6800, conditions: "Индивидуально", subjects: [{ name: "Информатика" }] }, { name: "Продвинутый", count: 8, price: 12800, conditions: "Индивидуально + проекты", subjects: [{ name: "Информатика" }] }] },
+      { id: 4, name: "Смирнова Елена Викторовна", nick: "@elena_en", city: "Новосибирск", timezone: "Красноярск (UTC+7)", experience: "10 лет", basePrice: 1300, subjects: [{ name: "Английский язык", sub: "Разговорный и грамматика" }], packages: [{ name: "Разговорный клуб", count: 4, price: 4800, conditions: "Мини-группа", subjects: [{ name: "Английский язык" }] }, { name: "Интенсив", count: 8, price: 8800, conditions: "Индивидуально", subjects: [{ name: "Английский язык" }] }] },
+      { id: 5, name: "Кузнецов Максим Андреевич", nick: "@max_science", city: "Екатеринбург", timezone: "Екб (UTC+5)", experience: "6 лет", basePrice: 1600, subjects: [{ name: "Химия" }, { name: "Биология" }], packages: [{ name: "Основа", count: 4, price: 6000, conditions: "Индивидуально", subjects: [{ name: "Химия" }] }, { name: "ЕГЭ Профиль", count: 8, price: 11200, conditions: "Индивидуально + материалы", subjects: [{ name: "Химия" }, { name: "Биология" }] }] },
+      { id: 6, name: "Васильева Ольга Дмитриевна", nick: "@olga_primary", city: "Москва", timezone: "МСК (UTC+3)", experience: "12 лет", basePrice: 1000, subjects: [{ name: "Начальная школа", sub: "Все предметы 1-4 класс" }], packages: [{ name: "Помощь с уроками", count: 4, price: 4000, conditions: "Индивидуально", subjects: [{ name: "Начальная школа" }] }, { name: "Комплекс", count: 8, price: 7200, conditions: "Индивидуально + отчеты", subjects: [{ name: "Начальная школа" }] }] },
+      { id: 7, name: "Попов Артем Игоревич", nick: "@artem_history", city: "Нижний Новгород", timezone: "МСК (UTC+3)", experience: "8 лет", basePrice: 1400, subjects: [{ name: "История" }, { name: "Обществознание" }], packages: [{ name: "Базовый курс", count: 4, price: 5600, conditions: "Индивидуально", subjects: [{ name: "История" }] }, { name: "Подготовка к ЕГЭ", count: 8, price: 10400, conditions: "Индивидуально + материалы", subjects: [{ name: "История" }, { name: "Обществознание" }] }] },
+      { id: 8, name: "Новикова Мария Павловна", nick: "@maria_es", city: "Сочи", timezone: "МСК (UTC+3)", experience: "5 лет", basePrice: 1500, subjects: [{ name: "Испанский язык" }], packages: [{ name: "Старт", count: 4, price: 6000, conditions: "Индивидуально", subjects: [{ name: "Испанский язык" }] }, { name: "Разговорный", count: 8, price: 11200, conditions: "Индивидуально + практика", subjects: [{ name: "Испанский язык" }] }] },
+      { id: 9, name: "Федоров Сергей Владимирович", nick: "@sergey_phys", city: "Самара", timezone: "МСК (UTC+3)", experience: "9 лет", basePrice: 2000, subjects: [{ name: "Физика", sub: "Углубленная и олимпиадная" }], packages: [{ name: "Олимпиадный старт", count: 4, price: 8000, conditions: "Индивидуально", subjects: [{ name: "Физика" }] }, { name: "Полный курс", count: 8, price: 15200, conditions: "Индивидуально + задачи", subjects: [{ name: "Физика" }] }] },
+      { id: 10, name: "Морозова Татьяна Александровна", nick: "@tanya_ege", city: "Ростов-на-Дону", timezone: "МСК (UTC+3)", experience: "11 лет", basePrice: 1700, subjects: [{ name: "Математика", sub: "Профильный ЕГЭ" }], packages: [{ name: "ЕГЭ Старт", count: 4, price: 6800, conditions: "Индивидуально", subjects: [{ name: "Математика" }] }, { name: "ЕГЭ Профиль", count: 8, price: 12800, conditions: "Индивидуально + пробники", subjects: [{ name: "Математика" }] }] }
+    ];
+
+    function getMyTeachers() { try { return JSON.parse(localStorage.getItem(MY_TEACHERS_KEY)) || []; } catch (e) { return []; } }
+    function saveMyTeachers(list) { localStorage.setItem(MY_TEACHERS_KEY, JSON.stringify(list)); }
+    function getTeacherById(id) { return teacherDatabase.find(t => t.id === id) || null; }
+    function getMyTasks() { try { return JSON.parse(localStorage.getItem(MY_SCHEDULE_KEY)) || []; } catch (e) { return []; } }
+
+    function getInitials(name) { return name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase(); }
+
+    function renderUpcoming() {
+      const list = document.getElementById('upcomingList');
+      // Показываем и подтвержденные, и ожидающие занятия
+      const tasks = getMyTasks().filter(t => t.type === 'lesson' && t.status !== 'cancelled');
+      
+      tasks.sort((a, b) => {
+        const dateA = new Date(`${a.startDate}T${a.startTime}`).getTime();
+        const dateB = new Date(`${b.startDate}T${b.startTime}`).getTime();
+        return dateA - dateB;
+      });
+
+      const now = new Date();
+      const upcoming = tasks.filter(t => new Date(`${t.startDate}T${t.startTime}`).getTime() >= now.getTime()).slice(0, 3);
+
+      if (upcoming.length === 0) {
+        list.innerHTML = `
+          <div class="empty-state" style="padding: 40px;">
+            <div style="font-size: 48px; margin-bottom: 16px;">📅</div>
+            Пока нет запланированных занятий.<br>
+            Перейдите в <a href="studentschedule.html" style="color:var(--purple); font-weight:600; text-decoration: underline;">Календарь</a>, чтобы записаться к преподавателю.
+          </div>`;
+        return;
+      }
+
+      const months = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+      list.innerHTML = upcoming.map(t => {
+        const d = new Date(t.startDate);
+        const day = String(d.getDate()).padStart(2, '0');
+        const month = months[d.getMonth()];
+        const teacher = getTeacherById(t.teacherId);
+        const teacherName = teacher ? teacher.name : (t.teacherName || 'Преподаватель');
+        const statusClass = t.status === 'pending' ? 'pending' : 'confirmed';
+        const statusText = t.status === 'pending' ? 'Ожидает' : 'Подтверждено';
+        
+        return `
+          <div class="upcoming-item">
+            <div class="upcoming-date">
+              <div class="day">${day}</div>
+              <div class="month">${month}</div>
+            </div>
+            <div class="upcoming-info">
+              <div class="upcoming-subject">${t.subject || 'Занятие'}</div>
+              <div class="upcoming-teacher">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                ${teacherName} · ${t.startTime} – ${t.endTime}
+              </div>
+            </div>
+            <div class="upcoming-status ${statusClass}">${statusText}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTeachersPackages() {
+      const grid = document.getElementById('teachersGrid');
+      const empty = document.getElementById('emptyState');
+      const myTeachers = getMyTeachers();
+
+      grid.innerHTML = '';
+      if (myTeachers.length === 0) {
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+
+      myTeachers.forEach(entry => {
+        const teacher = getTeacherById(entry.teacherId);
+        if (!teacher) return;
+
+        let packagesHTML = '';
+        let hasLowBalance = false;
+        let hasPackages = false;
+
+        if (entry.purchasedPackages && entry.purchasedPackages.length > 0) {
+          hasPackages = true;
+          packagesHTML = entry.purchasedPackages.map(pkg => {
+            const remain = pkg.remaining;
+            const percentUsed = Math.round(((pkg.count - remain) / pkg.count) * 100);
+            
+            let fillClass = '';
+            let remainClass = '';
+            let warningHTML = '';
+
+            if (remain < 2) {
+              fillClass = 'critical';
+              remainClass = 'critical';
+              hasLowBalance = true;
+              warningHTML = `<div class="pkg-warning critical">⚠️ Осталось менее 2 занятий! Рекомендуется пополнить пакет.</div>`;
+            } else if (remain <= 4) {
+              fillClass = 'low';
+              remainClass = 'low';
+              warningHTML = `<div class="pkg-warning">💡 Осталось мало занятий. Подумайте о пополнении.</div>`;
+            }
+
+            const subjectsText = pkg.subjects ? pkg.subjects.map(s => s.name).join(', ') : '';
+
+            return `
+              <div class="pkg-item">
+                <div class="pkg-item-top">
+                  <div class="pkg-item-name">${pkg.name} <span style="font-weight:400; opacity:0.7; font-size:12px;">(${subjectsText})</span></div>
+                  <div class="pkg-item-remain ${remainClass}">Ост: ${remain} из ${pkg.count}</div>
+                </div>
+                <div class="pkg-progress-bg">
+                  <div class="pkg-progress-fill ${fillClass}" style="width: ${percentUsed}%"></div>
+                </div>
+                ${warningHTML}
+              </div>
+            `;
+          }).join('');
+        } else {
+          packagesHTML = `<div style="text-align:center; padding:20px; color:#888; font-size:14px;">Пакеты не приобретены</div>`;
+        }
+
+        const subjectsText = teacher.subjects.map(s => s.name).join(', ');
+        const btnText = hasPackages ? 'Купить дополнительно' : 'Купить пакет';
+
+        const card = document.createElement('div');
+        card.className = 'pkg-card';
+        card.innerHTML = `
+          <div class="pkg-card-header">
+            <div class="pkg-avatar">${getInitials(teacher.name)}</div>
+            <div>
+              <div class="pkg-name">${teacher.name}</div>
+              <div class="pkg-subjects">${subjectsText}</div>
+            </div>
+          </div>
+          ${packagesHTML}
+          <div class="pkg-actions">
+            <button class="pkg-btn pkg-btn-secondary" onclick="showToast('Открытие чата с ${teacher.name.split(' ')[0]}...')">Написать</button>
+            <button class="pkg-btn pkg-btn-primary" onclick="openBuyModal(${teacher.id})">${btnText}</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    let currentBuyTeacherId = null;
+    let selectedPkgIndex = null;
+
+    function openBuyModal(teacherId) {
+      currentBuyTeacherId = teacherId;
+      selectedPkgIndex = null;
+      const teacher = getTeacherById(teacherId);
+      document.getElementById('buyModalTitle').textContent = `Пакеты: ${teacher.name}`;
+      document.getElementById('confirmBuyBtn').disabled = true;
+
+      const list = document.getElementById('buyPackagesList');
+      if (!teacher.packages || teacher.packages.length === 0) {
+        list.innerHTML = '<div class="empty-state" style="padding: 20px;">У преподавателя пока нет доступных пакетов.</div>';
+      } else {
+        list.innerHTML = teacher.packages.map((pkg, i) => {
+          const subjectsText = pkg.subjects.map(s => s.name).join(', ');
+          const perLesson = Math.round(pkg.price / pkg.count);
+          return `
+            <div class="buy-pkg-option" data-index="${i}" onclick="selectPkg(${i}, this)">
+              <div class="buy-pkg-header">
+                <div class="buy-pkg-name">${pkg.name}</div>
+                <div class="buy-pkg-price">${pkg.price.toLocaleString('ru-RU')} ₽</div>
+              </div>
+              <div class="buy-pkg-desc">${pkg.count} занятий · ${subjectsText} · ${pkg.conditions}</div>
+              <div class="buy-pkg-benefit">~${perLesson} ₽ за занятие</div>
+            </div>
+          `;
+        }).join('');
+      }
+      document.getElementById('buyModal').classList.add('show');
+    }
+
+    function selectPkg(index, element) {
+      selectedPkgIndex = index;
+      document.querySelectorAll('.buy-pkg-option').forEach(el => el.classList.remove('selected'));
+      element.classList.add('selected');
+      document.getElementById('confirmBuyBtn').disabled = false;
+    }
+
+    function closeBuyModal() {
+      document.getElementById('buyModal').classList.remove('show');
+      currentBuyTeacherId = null;
+      selectedPkgIndex = null;
+    }
+
+    function confirmBuy() {
+      if (selectedPkgIndex === null || currentBuyTeacherId === null) return;
+      
+      const teacher = getTeacherById(currentBuyTeacherId);
+      if (!teacher) return;
+      
+      const pkg = teacher.packages[selectedPkgIndex];
+      const myTeachers = getMyTeachers();
+      
+      let entry = myTeachers.find(t => t.teacherId === currentBuyTeacherId);
+      if (!entry) {
+        entry = { teacherId: currentBuyTeacherId, purchasedPackages: [] };
+        myTeachers.push(entry);
+      }
+
+      if (!entry.purchasedPackages) entry.purchasedPackages = [];
+      
+      const existingPkg = entry.purchasedPackages.find(p => p.name === pkg.name && JSON.stringify(p.subjects) === JSON.stringify(pkg.subjects));
+      if (existingPkg) {
+        existingPkg.count += pkg.count;
+        existingPkg.remaining += pkg.count;
+      } else {
+        entry.purchasedPackages.push({
+          name: pkg.name,
+          subjects: pkg.subjects,
+          count: pkg.count,
+          remaining: pkg.count,
+          price: pkg.price,
+          conditions: pkg.conditions
+        });
+      }
+      
+      saveMyTeachers(myTeachers);
+      closeBuyModal();
+      renderTeachersPackages();
+      showToast(`✅ Пакет "${pkg.name}" успешно приобретен!`);
+    }
+
+    function toggleMenu(event) {
+      event.stopPropagation();
+      document.getElementById('profileMenu').classList.toggle('show');
+    }
+    
+    window.onclick = function(event) {
+      const menu = document.getElementById('profileMenu');
+      if (menu.classList.contains('show')) menu.classList.remove('show');
+      if (event.target.classList.contains('modal-overlay')) event.target.classList.remove('show');
+    };
+
+    let toastTimer;
+    function showToast(m) {
+      const t = document.getElementById('toast');
+      t.textContent = m; t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderUpcoming();
+      renderTeachersPackages();
+    });
+    
+    // Кросс-вкладочная синхронизация (обновляет страницу, если расписание изменилось в другой вкладке)
+    window.addEventListener('storage', (e) => {
+      if (e.key === MY_TEACHERS_KEY || e.key === MY_SCHEDULE_KEY) {
+        renderUpcoming();
+        renderTeachersPackages();
+      }
+    });
+  </script>
+</body>
+</html>

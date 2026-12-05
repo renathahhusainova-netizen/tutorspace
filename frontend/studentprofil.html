@@ -1,38 +1,18 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" style="scroll-behavior: smooth;">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TUTOR SPACE — Профиль ученика</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
-
   <style>
-    :root {
-      --bg-main: #FFF1EB;        
-      --purple: #7360F9;        
-      --purple-card: #CDC3FA;  
-      --purple-field: #E6DCF6;
-      --green: #B9D440;         
-      --text-dark: #111111;     
-    }
-
+    :root { --bg-main: #FFF1EB; --purple: #7360F9; --purple-card: #CDC3FA; --purple-field: #E6DCF6; --green: #B9D440; --text-dark: #111111; --orange: #F5A623; --red: #D44040; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background-color: var(--bg-main);
-      font-family: 'Inter', sans-serif;
-      color: var(--text-dark);
-      -webkit-font-smoothing: antialiased;
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
+    body { background-color: var(--bg-main); font-family: 'Inter', sans-serif; color: var(--text-dark); -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; min-height: 100vh; }
     .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; width: 100%; }
-
+    
     /* --- ШАПКА --- */
     .header { padding: 24px 0; }
     .header-container { display: flex; justify-content: space-between; align-items: center; }
@@ -41,46 +21,14 @@
     .header-nav { display: flex; gap: 40px; }
     .nav-link { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 400; color: var(--text-dark); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
     .nav-link:hover, .nav-link.active { color: var(--purple); }
-
-    /* --- ВЫПАДАЮЩЕЕ МЕНЮ (ОБНОВЛЁННОЕ) --- */
     .header-profile { position: relative; }
     .avatar { width: 56px; height: 56px; background: var(--purple-field); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: opacity 0.2s; }
     .avatar:hover { opacity: 0.8; }
-
-    .dropdown-menu {
-      position: absolute;
-      top: 70px;
-      right: 0;
-      width: 340px;
-      background: var(--bg-main);
-      border: 1px solid var(--purple);
-      border-radius: 22px;
-      padding: 32px 0;
-      display: none;
-      flex-direction: column;
-      z-index: 100;
-      box-shadow: 0 10px 30px rgba(115, 96, 249, 0.15);
-    }
+    .dropdown-menu { position: absolute; top: 70px; right: 0; width: 340px; background: var(--bg-main); border: 1px solid var(--purple); border-radius: 22px; padding: 32px 0; display: none; flex-direction: column; z-index: 100; box-shadow: 0 10px 30px rgba(115,96,249,.15); }
     .dropdown-menu.show { display: flex; }
-
-    .dropdown-link {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--purple);
-      text-decoration: none;
-      padding: 12px 40px;
-      transition: background 0.2s;
-      white-space: nowrap;
-    }
-    .dropdown-link:hover { background: rgba(115, 96, 249, 0.05); }
-
-    .dropdown-divider {
-      height: 1px;
-      background: var(--purple);
-      opacity: 0.2;
-      margin: 20px 40px;
-    }
+    .dropdown-link { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 400; color: var(--purple); text-decoration: none; padding: 12px 40px; transition: background 0.2s; white-space: nowrap; cursor: pointer; }
+    .dropdown-link:hover { background: rgba(115,96,249,.05); }
+    .dropdown-divider { height: 1px; background: var(--purple); opacity: 0.2; margin: 20px 40px; }
 
     /* --- ОСНОВНОЙ КОНТЕНТ --- */
     .main-content { padding: 40px 0 80px; flex: 1; display: flex; flex-direction: column; }
@@ -95,375 +43,158 @@
     .data-row .label { color: var(--text-dark); }
     .data-row .value, .profile-data h2[contenteditable="true"] { color: var(--purple); font-weight: 400; outline: none; border-bottom: 2px dashed transparent; transition: border-color 0.2s; cursor: text; }
     .data-row .value:hover, .data-row .value:focus, .profile-data h2[contenteditable="true"]:hover, .profile-data h2[contenteditable="true"]:focus { border-bottom-color: var(--purple); }
-    .data-row.col { flex-direction: column; gap: 4px; }
-
-    /* --- КНОПКИ --- */
+    
     .btn { font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 500; border: none; border-radius: 15px; padding: 0 20px; height: 53px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: opacity 0.2s; width: 329px; text-decoration: none; }
     .btn:hover { opacity: 0.85; }
     .btn-green { background: var(--green); color: var(--purple); }
     .btn-purple { background: var(--purple); color: var(--green); }
     .btn-small { width: auto; padding: 0 24px; font-size: 16px; height: 46px; }
-    .profile-actions-wrapper { display: flex; justify-content: center; gap: 20px; margin-bottom: 60px; }
-
-    /* --- СЕКЦИИ --- */
+    .profile-actions-wrapper { display: flex; justify-content: center; gap: 20px; margin-bottom: 60px; flex-wrap: wrap; }
+    
     .section { margin-bottom: 64px; }
-    .section-password { margin-bottom: 20px; }
     .section-title { font-family: 'Unbounded', sans-serif; font-size: 36px; font-weight: 500; margin-bottom: 32px; }
-
-    .password-fields { display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; align-items: center; margin-bottom: 20px; }
-    .password-input { width: 359px; height: 53px; background: var(--purple-field); border-radius: 15px; border: none; padding: 0 24px; font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500; color: #333; outline: none; }
-    .password-input::placeholder { color: #333; opacity: 0.8; }
-    .forgot-wrapper { text-align: center; margin-bottom: 40px; }
-    .forgot-link { font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 400; color: var(--text-dark); text-decoration: none; }
-    .forgot-link:hover { color: var(--purple); }
-
-    .save-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 10px; }
-    .link-btn { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 400; text-decoration: none; background: none; border: none; cursor: pointer; transition: opacity 0.2s; opacity: 0.5; }
-    .link-btn:hover { opacity: 1; }
-    .link-cancel { color: #847BC5; }
-    .link-save { color: var(--purple); }
-
-    /* ====== СЕКЦИЯ ПРЕПОДАВАТЕЛЕЙ ====== */
-    .teachers-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 32px;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
+    .teachers-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 20px; }
     .teachers-header .section-title { margin-bottom: 0; }
-
-    .teachers-empty {
-      background: var(--purple-card);
-      border-radius: 20px;
-      padding: 60px 40px;
-      text-align: center;
-      margin-bottom: 40px;
-    }
-    .teachers-empty p {
-      font-family: 'Inter', sans-serif;
-      font-size: 20px;
-      font-weight: 500;
-      color: #251B50;
-      opacity: 0.7;
-      line-height: 1.5;
-    }
-
-    .teachers-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 24px;
-      margin-bottom: 40px;
-    }
-
-    .teacher-card {
-      border-radius: 20px;
-      padding: 28px;
-      min-height: 380px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      transition: transform 0.2s;
-    }
+    
+    .teachers-empty { background: var(--purple-card); border-radius: 20px; padding: 60px 40px; text-align: center; margin-bottom: 40px; }
+    .teachers-empty p { font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 500; color: #251B50; opacity: 0.7; line-height: 1.5; }
+    
+    .pending-section { margin-bottom: 40px; }
+    .pending-list { display: flex; flex-direction: column; gap: 16px; }
+    .pending-item { background: rgba(245, 166, 35, 0.1); border: 1px solid var(--orange); border-radius: 16px; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; }
+    .pending-info { display: flex; align-items: center; gap: 16px; }
+    .pending-avatar { width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.5); display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-weight: 600; color: var(--purple); }
+    .pending-name { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 500; }
+    .pending-status { font-size: 14px; color: #b47b00; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    
+    .teachers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; margin-bottom: 40px; }
+    .teacher-card { border-radius: 20px; padding: 28px; min-height: 380px; display: flex; flex-direction: column; position: relative; transition: transform 0.2s; }
     .teacher-card:hover { transform: translateY(-5px); }
-
     .teacher-card:nth-child(odd) { background: var(--purple-card); color: var(--text-dark); }
     .teacher-card:nth-child(even) { background: var(--green); color: var(--purple); }
-
-    .teacher-top {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-
-    .teacher-avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.5);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'Unbounded', sans-serif;
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--purple);
-      flex-shrink: 0;
-    }
-
-    .teacher-name {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 20px;
-      font-weight: 500;
-      line-height: 1.2;
-    }
+    .teacher-top { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+    .teacher-avatar { width: 64px; height: 64px; border-radius: 50%; background: rgba(255, 255, 255, 0.5); display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-size: 22px; font-weight: 600; color: var(--purple); flex-shrink: 0; }
+    .teacher-name { font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 500; line-height: 1.2; }
     .teacher-card:nth-child(even) .teacher-name { color: var(--purple); }
-
-    .teacher-city {
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      opacity: 0.7;
-      margin-top: 4px;
-    }
-
-    .teacher-subjects {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .t-subject-tag {
-      font-family: 'Inter', sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 8px;
-      background: rgba(115, 96, 249, 0.15);
-      color: var(--purple);
-    }
+    .teacher-city { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; opacity: 0.7; margin-top: 4px; }
+    .teacher-subjects { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .t-subject-tag { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; padding: 4px 10px; border-radius: 8px; background: rgba(115, 96, 249, 0.15); color: var(--purple); }
     .teacher-card:nth-child(even) .t-subject-tag { background: rgba(115, 96, 249, 0.25); }
-
-    .teacher-packages {
-      font-family: 'Inter', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 8px;
-    }
-
-    .teacher-pkg-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .teacher-pkg-item {
-      background: rgba(255, 255, 255, 0.5);
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
+    
+    .teacher-packages { margin-top: 16px; border-top: 1px solid rgba(0,0,0,0.1); padding-top: 16px; }
+    .teacher-packages-title { font-family: 'Unbounded', sans-serif; font-size: 14px; margin-bottom: 12px; opacity: 0.8; }
+    .teacher-pkg-list { display: flex; flex-direction: column; gap: 8px; }
+    .teacher-pkg-item { background: rgba(255, 255, 255, 0.5); border-radius: 10px; padding: 10px 14px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
     .teacher-card:nth-child(even) .teacher-pkg-item { background: rgba(255, 255, 255, 0.4); }
-
     .pkg-left { flex: 1; min-width: 0; }
     .pkg-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pkg-remain { font-size: 11px; opacity: 0.7; margin-top: 2px; }
-
-    .pkg-benefit-mini {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 12px;
-      color: var(--purple);
-      background: var(--green);
-      padding: 3px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-
-    .teacher-card:nth-child(even) .pkg-benefit-mini {
-      background: var(--purple);
-      color: var(--green);
-    }
-
-    .teacher-no-pkg {
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
-      opacity: 0.6;
-      margin-bottom: 16px;
-    }
-
-    .teacher-actions {
-      margin-top: auto;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .t-btn {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 16px;
-      cursor: pointer;
-      transition: opacity 0.2s;
-      flex: 1;
-      white-space: nowrap;
-    }
+    .pkg-benefit-mini { font-family: 'Unbounded', sans-serif; font-size: 12px; color: var(--purple); background: var(--green); padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+    .teacher-card:nth-child(even) .pkg-benefit-mini { background: var(--purple); color: var(--green); }
+    .no-packages-placeholder { margin-top: 16px; padding: 16px; background: rgba(255,255,255,0.3); border-radius: 12px; text-align: center; }
+    .no-packages-placeholder div { font-family: 'Inter', sans-serif; font-size: 14px; opacity: 0.7; }
+    
+    .teacher-actions { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; padding-top: 16px; }
+    .t-btn { font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 500; border: none; border-radius: 12px; padding: 10px 16px; cursor: pointer; transition: opacity 0.2s; flex: 1; white-space: nowrap; }
     .t-btn:hover { opacity: 0.85; }
-
     .teacher-card:nth-child(odd) .t-btn-primary { background: var(--green); color: var(--purple); }
     .teacher-card:nth-child(odd) .t-btn-secondary { background: var(--purple); color: var(--green); }
-    .teacher-card:nth-child(odd) .t-btn-danger { background: rgba(17,17,17,0.1); color: var(--text-dark); }
-
     .teacher-card:nth-child(even) .t-btn-primary { background: var(--purple); color: var(--green); }
     .teacher-card:nth-child(even) .t-btn-secondary { background: rgba(255,255,255,0.6); color: var(--purple); }
-    .teacher-card:nth-child(even) .t-btn-danger { background: rgba(115,96,249,0.15); color: var(--purple); }
-
-    .teacher-delete {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      background: rgba(255, 255, 255, 0.4);
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 16px;
-      color: var(--purple);
-      opacity: 0.6;
-      transition: all 0.2s;
-    }
+    .teacher-delete { position: absolute; top: 16px; right: 16px; background: rgba(255, 255, 255, 0.4); border: none; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-size: 16px; color: var(--purple); opacity: 0.6; transition: all 0.2s; }
     .teacher-delete:hover { opacity: 1; transform: scale(1.1); }
 
-    /* ====== МОДАЛЬНЫЕ ОКНА ====== */
-    .modal-overlay {
-      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-      background: rgba(17, 17, 17, 0.4); display: none; justify-content: center; align-items: center; z-index: 200; padding: 20px;
-    }
+    /* --- МОДАЛЬНЫЕ ОКНА --- */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(17, 17, 17, 0.45); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
     .modal-overlay.show { display: flex; }
-    .modal-window {
-      background: var(--bg-main); border: 1px solid var(--purple); border-radius: 22px;
-      padding: 40px; width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
-      box-shadow: 0 10px 30px rgba(115, 96, 249, 0.15);
-    }
-    .modal-title { font-family: 'Unbounded', sans-serif; font-size: 28px; font-weight: 500; margin-bottom: 24px; text-align: center; }
+    
+    .modal-window { background: var(--bg-main); border: 1px solid var(--purple); border-radius: 22px; padding: 40px; width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 30px rgba(115, 96, 249, 0.15); animation: mIn .25s ease-out; }
+    @keyframes mIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+    .modal-title { font-family: 'Unbounded', sans-serif; font-size: 28px; font-weight: 500; margin-bottom: 24px; text-align: center; color: var(--purple); }
     .modal-field { margin-bottom: 22px; }
     .modal-label { display: block; font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 500; margin-bottom: 8px; color: var(--text-dark); }
-    .modal-input, .modal-select {
-      width: 100%; height: 53px; background: var(--purple-field); border-radius: 15px; border: none;
-      padding: 0 24px; font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500; color: #333; outline: none;
-    }
-    .modal-select {
-      appearance: none;
-      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237360F9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
-      background-repeat: no-repeat;
-      background-position: right 16px center;
-      background-size: 20px;
-      cursor: pointer;
-    }
+    .modal-input, .modal-select { width: 100%; height: 53px; background: var(--purple-field); border-radius: 15px; border: none; padding: 0 24px; font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500; color: #333; outline: none; margin-bottom: 12px; }
+    .modal-select { appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237360F9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 16px center; background-size: 20px; cursor: pointer; }
     .modal-actions { display: flex; justify-content: center; gap: 20px; margin-top: 24px; }
     .modal-actions .btn { width: auto; padding: 0 40px; }
-
-    /* Результаты поиска преподавателя */
-    .search-results {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      max-height: 400px;
-      overflow-y: auto;
-      margin-bottom: 20px;
+    
+    /* Специфичные стили для компактного окна настроек */
+    .settings-modal-window {
+      max-width: 480px;
+      padding: 32px;
     }
-
-    .search-result-card {
-      background: var(--purple-card);
-      border-radius: 16px;
-      padding: 18px 20px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-      border: 2px solid transparent;
+    .settings-block-mini {
+      margin-bottom: 24px;
     }
-    .search-result-card:hover { transform: translateX(4px); box-shadow: 0 4px 15px rgba(115, 96, 249, 0.15); }
-    .search-result-card.selected { border-color: var(--green); }
-
-    .sr-avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .settings-block-mini:last-child {
+      margin-bottom: 0;
+    }
+    .settings-block-mini h4 {
       font-family: 'Unbounded', sans-serif;
-      font-size: 18px;
-      font-weight: 600;
+      font-size: 16px;
+      font-weight: 500;
       color: var(--purple);
-      flex-shrink: 0;
+      margin-bottom: 12px;
     }
-
+    .settings-divider {
+      height: 1px;
+      background: rgba(115, 96, 249, 0.2);
+      margin: 24px 0;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+    .checkbox-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--purple);
+      cursor: pointer;
+    }
+    .close-modal { position:absolute; top:20px; right:20px; width:36px; height:36px; border-radius:10px; background:var(--purple-field); border:none; color:var(--purple); font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:0.2s; }
+    .close-modal:hover { background:var(--purple); color:var(--green); transform:rotate(90deg); }
+    
+    .search-results { display: flex; flex-direction: column; gap: 14px; max-height: 400px; overflow-y: auto; margin-bottom: 20px; }
+    .search-result-card { background: var(--purple-card); border-radius: 16px; padding: 18px 20px; display: flex; align-items: center; gap: 16px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; border: 2px solid transparent; }
+    .search-result-card:hover { transform: translateX(4px); box-shadow: 0 4px 15px rgba(115, 96, 249, 0.15); }
+    .sr-avatar { width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, 0.6); display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 600; color: var(--purple); flex-shrink: 0; }
     .sr-info { flex: 1; min-width: 0; }
     .sr-name { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 500; color: var(--text-dark); }
     .sr-subjects { font-family: 'Inter', sans-serif; font-size: 13px; color: var(--purple); margin-top: 4px; font-weight: 600; }
     .sr-city { font-family: 'Inter', sans-serif; font-size: 12px; opacity: 0.7; margin-top: 2px; }
     .sr-price { font-family: 'Unbounded', sans-serif; font-size: 16px; color: var(--purple); white-space: nowrap; }
+    .no-results { text-align: center; padding: 30px; font-family: 'Inter', sans-serif; font-size: 16px; color: #847BC5; font-style: italic; }
 
-    .no-results {
-      text-align: center;
-      padding: 30px;
-      font-family: 'Inter', sans-serif;
-      font-size: 16px;
-      color: #847BC5;
-      font-style: italic;
-    }
+    /* Профиль преподавателя (внутри модалки) */
+    .t-profile-header { display: flex; gap: 24px; margin-bottom: 24px; align-items: center; }
+    .t-profile-avatar { width: 80px; height: 80px; border-radius: 50%; background: var(--purple-field); display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-size: 28px; font-weight: 600; color: var(--purple); flex-shrink: 0; }
+    .t-profile-name { font-family: 'Unbounded', sans-serif; font-size: 24px; font-weight: 500; color: var(--purple); margin-bottom: 4px; }
+    .t-profile-meta { font-family: 'Inter', sans-serif; font-size: 15px; color: #666; display: flex; flex-wrap: wrap; gap: 12px; }
+    .t-profile-meta span { display: flex; align-items: center; gap: 4px; }
+    .t-profile-bio { background: var(--purple-field); border-radius: 16px; padding: 20px; margin-bottom: 24px; font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; color: var(--text-dark); }
+    .t-profile-bio h4 { font-family: 'Unbounded', sans-serif; font-size: 14px; margin-bottom: 8px; color: var(--purple); }
+    .t-profile-subjects { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .t-profile-subj-tag { background: var(--purple); color: var(--green); padding: 6px 12px; border-radius: 8px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; }
 
-    /* Пакеты в модалке покупки */
-    .buy-packages-list {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      margin-bottom: 20px;
-      max-height: 400px;
-      overflow-y: auto;
-    }
-
-    .buy-pkg-card {
-      background: var(--purple-card);
-      border-radius: 16px;
-      padding: 20px;
-      border: 2px solid transparent;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
+    .buy-packages-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; max-height: 400px; overflow-y: auto; }
+    .buy-pkg-card { background: var(--purple-card); border-radius: 16px; padding: 20px; border: 2px solid transparent; cursor: pointer; transition: all 0.2s; }
     .buy-pkg-card:hover { transform: translateY(-3px); }
     .buy-pkg-card.selected { border-color: var(--green); background: var(--green); color: var(--purple); }
-
     .buy-pkg-title { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 500; margin-bottom: 8px; }
     .buy-pkg-subjects { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; color: var(--purple); margin-bottom: 8px; }
-    .buy-pkg-card.selected .buy-pkg-subjects { color: var(--purple); }
     .buy-pkg-details { font-family: 'Inter', sans-serif; font-size: 13px; opacity: 0.8; margin-bottom: 12px; }
-
-    .buy-pkg-bottom {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
+    .buy-pkg-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .buy-pkg-price { font-family: 'Unbounded', sans-serif; font-size: 22px; font-weight: 500; white-space: nowrap; }
     .buy-pkg-price .currency { font-size: 16px; }
-
-    .buy-pkg-benefit {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 13px;
-      background: var(--green);
-      color: var(--purple);
-      padding: 6px 12px;
-      border-radius: 8px;
-      white-space: nowrap;
-    }
+    .buy-pkg-benefit { font-family: 'Unbounded', sans-serif; font-size: 13px; background: var(--green); color: var(--purple); padding: 6px 12px; border-radius: 8px; white-space: nowrap; }
     .buy-pkg-card.selected .buy-pkg-benefit { background: var(--purple); color: var(--green); }
-
-    .buy-pkg-no-benefit {
-      font-family: 'Inter', sans-serif;
-      font-size: 12px;
-      opacity: 0.6;
-    }
+    .buy-pkg-no-benefit { font-family: 'Inter', sans-serif; font-size: 12px; opacity: 0.6; }
 
     /* --- ПОДВАЛ --- */
     .footer { background: var(--purple-card); padding: 60px 0 40px; margin-top: auto; }
@@ -474,61 +205,26 @@
     .footer-link:hover { opacity: 0.7; }
     .footer-copy { font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500; color: var(--purple); align-self: flex-end; }
 
-    /* --- АДАПТИВ --- */
-    @media (max-width: 1200px) {
-      .profile-top { grid-template-columns: 340px 1fr; gap: 40px; }
-      .photo-upload { width: 340px; height: 340px; }
-    }
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 15px; padding: 16px 28px; border-radius: 16px; box-shadow: 0 10px 30px rgba(115,96,249,.3); opacity: 0; pointer-events: none; transition: .3s; z-index: 2000; max-width: 90%; text-align: center; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 1024px) {
-      .profile-top { grid-template-columns: 1fr; }
-      .photo-upload { width: 100%; max-width: 400px; height: auto; aspect-ratio: 1 / 1; margin: 0 auto; }
-      .btn { width: 100%; max-width: 329px; }
-      .password-input { width: 100%; max-width: 359px; }
-      .footer-link { font-size: 24px; }
-      .save-row { margin-bottom: 0; }
-      .profile-actions-wrapper { flex-direction: column; align-items: center; }
-    }
-
-    @media (max-width: 768px) {
-      .header-nav { display: none; }
-      .page-title { font-size: 28px; }
-      .section-title { font-size: 26px; }
-      .profile-data h2 { font-size: 24px; }
-      .data-row { font-size: 16px; }
-      .btn { font-size: 16px; height: 48px; }
-      .save-row { flex-direction: column; align-items: stretch; }
-      .save-row .link-btn { text-align: center; }
-      .footer-copy { align-self: center; text-align: center; margin-top: 20px; }
-      .forgot-link { font-size: 16px; }
-      .dropdown-menu { width: 280px; }
-      .dropdown-link { font-size: 14px; padding: 10px 30px; }
-      .teachers-grid { grid-template-columns: 1fr; }
-      .teacher-card { min-height: auto; }
-      .modal-window { padding: 28px 20px; }
-      .modal-actions .btn { width: 100%; }
-      .teachers-header { flex-direction: column; align-items: stretch; }
-      .teachers-header .btn { width: 100%; }
-    }
+    @media (max-width: 1200px) { .profile-top { grid-template-columns: 340px 1fr; gap: 40px; } .photo-upload { width: 340px; height: 340px; } }
+    @media (max-width: 1024px) { .profile-top { grid-template-columns: 1fr; } .photo-upload { width: 100%; max-width: 400px; height: auto; aspect-ratio: 1 / 1; margin: 0 auto; } .btn { width: 100%; max-width: 329px; } .footer-link { font-size: 24px; } .profile-actions-wrapper { flex-direction: column; align-items: center; } }
+    @media (max-width: 768px) { .header-nav { display: none; } .page-title { font-size: 28px; } .section-title { font-size: 26px; } .profile-data h2 { font-size: 24px; } .data-row { font-size: 16px; } .btn { font-size: 16px; height: 48px; } .footer-copy { align-self: center; text-align: center; margin-top: 20px; } .dropdown-menu { width: 280px; } .dropdown-link { font-size: 14px; padding: 10px 30px; } .teachers-grid { grid-template-columns: 1fr; } .teacher-card { min-height: auto; } .modal-window { padding: 28px 20px; } .settings-modal-window { padding: 24px 20px; } .modal-actions .btn { width: 100%; } .teachers-header { flex-direction: column; align-items: stretch; } .teachers-header .btn { width: 100%; } .t-profile-header { flex-direction: column; text-align: center; } .t-profile-meta { justify-content: center; } }
   </style>
 </head>
 <body>
 
   <header class="header">
     <div class="container header-container">
-
-      <a href="student_dashboard.html" class="logo">
-        <span class="logo-text">TUTOR<br>SPACE</span>
-      </a>
-
+      <a href="student_dashboard.html" class="logo"><span class="logo-text">TUTOR<br>SPACE</span></a>
       <nav class="header-nav">
         <a href="student_dashboard.html" class="nav-link">Главная</a>
-        <a href="#" class="nav-link">Занятия</a>
-        <a href="#" class="nav-link">Календарь</a>
+        <a href="student_lessons.html" class="nav-link">Занятия</a>
+        <a href="studentschedule.html" class="nav-link">Календарь</a>
         <a href="#" class="nav-link">Задания</a>
         <a href="#" class="nav-link">Библиотека</a>
       </nav>
-
       <div class="header-profile">
         <div class="avatar" onclick="toggleMenu(event)">
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -536,14 +232,14 @@
             <path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="#7360F9"/>
           </svg>
         </div>
-
         <div class="dropdown-menu" id="profileMenu">
-          <a href="studentprofil.html" class="dropdown-link" onclick="window.location.href='studentprofil.html'; return false;">Мой профиль</a>
+          <a href="studentprofil.html" class="dropdown-link">Мой профиль</a>
           <a href="#teachers" class="dropdown-link">Преподаватели</a>
           <a href="#" class="dropdown-link">Тариф и оплата</a>
           <a href="#" class="dropdown-link">Материалы</a>
           <a href="#" class="dropdown-link">Пригласить друга</a>
           <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-link" onclick="event.preventDefault(); openSettingsModal();">Настройки</a>
           <a href="#" class="dropdown-link">Помощь и поддержка</a>
           <a href="#" class="dropdown-link">Выйти</a>
         </div>
@@ -553,124 +249,162 @@
 
   <main class="main-content">
     <div class="container">
-
       <h1 class="page-title">Личные данные</h1>
-
       <div class="profile-top">
         <div class="photo-upload"><span>загрузить фото</span></div>
-
         <div class="profile-data">
-          <h2 contenteditable="true" spellcheck="false">ФИО</h2>
+          <h2 id="profileName" contenteditable="true" spellcheck="false">ФИО</h2>
           <div class="data-list">
-            <div class="data-row"><span class="label">Дата рождения:</span><span class="value" contenteditable="true" spellcheck="false">(укажите дату)</span></div>
-            <div class="data-row"><span class="label">Город:</span><span class="value" contenteditable="true" spellcheck="false">(укажите город)</span></div>
-            <div class="data-row"><span class="label">Часовой пояс:</span><span class="value" contenteditable="true" spellcheck="false">(укажите часовой пояс)</span></div>
-            <div class="data-row"><span class="label">Класс/курс:</span><span class="value" contenteditable="true" spellcheck="false">(укажите класс)</span></div>
-            <div class="data-row"><span class="label">Предмет:</span><span class="value" contenteditable="true" spellcheck="false">(укажите предмет)</span></div>
-            <div class="data-row"><span class="label">Цель обучения:</span><span class="value" contenteditable="true" spellcheck="false">(укажите цель)</span></div>
+            <div class="data-row"><span class="label">Дата рождения:</span><span id="profileDob" class="value" contenteditable="true" spellcheck="false">(укажите дату)</span></div>
+            <div class="data-row"><span class="label">Город:</span><span id="profileCity" class="value" contenteditable="true" spellcheck="false">(укажите город)</span></div>
+            <div class="data-row"><span class="label">Часовой пояс:</span><span id="profileTimezone" class="value" contenteditable="true" spellcheck="false">(укажите часовой пояс)</span></div>
+            <div class="data-row"><span class="label">Класс/курс:</span><span id="profileClass" class="value" contenteditable="true" spellcheck="false">(укажите класс)</span></div>
+            <div class="data-row"><span class="label">Предмет:</span><span id="profileSubject" class="value" contenteditable="true" spellcheck="false">(укажите предмет)</span></div>
+            <div class="data-row"><span class="label">Цель обучения:</span><span id="profileGoal" class="value" contenteditable="true" spellcheck="false">(укажите цель)</span></div>
             <div class="data-row" style="margin-top: 10px;"><span class="label" style="font-size: 28px;">Контакт :</span></div>
-            <div class="data-row"><span class="label">E-mail:</span><span class="value" contenteditable="true" spellcheck="false">(укажите email)</span></div>
-            <div class="data-row"><span class="label">Номер телефона:</span><span class="value" contenteditable="true" spellcheck="false">(укажите номер)</span></div>
-            <div class="data-row"><span class="label">Мессенджеры:</span><span class="value" contenteditable="true" spellcheck="false">(укажите мессенджер)</span></div>
+            <div class="data-row"><span class="label">E-mail:</span><span id="profileEmail" class="value" contenteditable="true" spellcheck="false">(укажите email)</span></div>
+            <div class="data-row"><span class="label">Номер телефона:</span><span id="profilePhone" class="value" contenteditable="true" spellcheck="false">(укажите номер)</span></div>
+            <div class="data-row"><span class="label">Мессенджеры:</span><span id="profileMessenger" class="value" contenteditable="true" spellcheck="false">(укажите мессенджер)</span></div>
           </div>
         </div>
       </div>
 
       <div class="profile-actions-wrapper">
-        <button class="btn btn-green" id="toggleProfileBtn" onclick="toggleProfileStatus()">Скрыть / открыть профиль</button>
-        <button class="btn btn-purple">Поделиться</button>
+        <button class="btn btn-green" onclick="saveProfile()">Сохранить данные профиля</button>
+        <button class="btn btn-purple" id="toggleProfileBtn" onclick="toggleProfileStatus()">Скрыть / открыть профиль</button>
+        <button class="btn btn-green" style="background: var(--purple-card); color: var(--purple);" onclick="showToast('Ссылка на профиль скопирована!')">Поделиться</button>
       </div>
 
-      <!-- ============ СЕКЦИЯ ПРЕПОДАВАТЕЛЕЙ ============ -->
       <section class="section" id="teachers">
         <div class="teachers-header">
           <h2 class="section-title">Мои преподаватели</h2>
-          <button class="btn btn-green btn-small" onclick="openSearchModal()">+ Добавить преподавателя</button>
+          <button class="btn btn-green btn-small" onclick="openSearchModal()">+ Найти преподавателя</button>
+        </div>
+        
+        <div class="pending-section" id="pendingSection" style="display: none;">
+          <h3 style="font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 500; margin-bottom: 16px; color: var(--orange);">⏳ Ожидают подтверждения</h3>
+          <div class="pending-list" id="pendingList"></div>
         </div>
 
-        <div class="teachers-empty" id="teachersEmpty">
-          <p>Вы ещё не добавили ни одного преподавателя.<br>Нажмите «Добавить преподавателя», чтобы найти и пригласить репетитора 👇</p>
+        <div class="teachers-empty" id="teachersEmpty" style="display: none;">
+          <p>У вас пока нет преподавателей.<br>Нажмите «Найти преподавателя», чтобы отправить запрос репетитору 👇</p>
         </div>
-
-        <div class="teachers-grid" id="teachersGrid" style="display: none;"></div>
+        <div class="teachers-grid" id="teachersGrid"></div>
       </section>
-
-      <!-- Смена пароля -->
-      <section class="section section-password">
-        <h2 class="section-title" style="text-align: center;">Смена пароля :</h2>
-        <div class="password-fields">
-          <input type="password" class="password-input" placeholder="Старый пароль">
-          <input type="password" class="password-input" placeholder="Новый пароль">
-        </div>
-        <div class="forgot-wrapper">
-          <a href="#" class="forgot-link">Забыли пароль ?</a>
-        </div>
-        <div class="save-row">
-          <button class="link-btn link-cancel">Отменить</button>
-          <button class="link-btn link-save">Сохранить изменения</button>
-        </div>
-      </section>
-
     </div>
   </main>
 
-  <!-- ============ МОДАЛКА: ПОИСК ПРЕПОДАВАТЕЛЯ ============ -->
-  <div class="modal-overlay" id="searchModal">
-    <div class="modal-window">
-      <h3 class="modal-title">Найти преподавателя</h3>
-
-      <div class="modal-field">
-        <label class="modal-label">Имя, ник или ссылка</label>
-        <input type="text" id="searchQuery" class="modal-input" placeholder="Например: Иван, @ivan_phys или ссылка на профиль" oninput="performSearch()">
+  <!-- МОДАЛЬНОЕ ОКНО НАСТРОЕК (Компактное и отцентрованное) -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal-window settings-modal-window">
+      <button class="close-modal" onclick="closeSettingsModal()">✕</button>
+      <h3 class="modal-title">Настройки</h3>
+      
+      <div class="settings-block-mini">
+        <h4>Смена пароля</h4>
+        <input type="password" class="modal-input" placeholder="Текущий пароль">
+        <input type="password" class="modal-input" placeholder="Новый пароль">
+        <button class="btn btn-purple btn-small" style="width: 100%; margin-top: 8px;" onclick="showToast('✅ Пароль успешно изменён!')">Сохранить пароль</button>
       </div>
 
-      <div class="modal-field">
-        <label class="modal-label">Фильтр по предмету</label>
-        <select id="searchSubject" class="modal-select" onchange="performSearch()">
-          <option value="">— Все предметы —</option>
-          <option value="Физика">Физика</option>
-          <option value="Математика">Математика</option>
-          <option value="Русский язык">Русский язык</option>
-          <option value="Литература">Литература</option>
-          <option value="История">История</option>
-          <option value="Обществознание">Обществознание</option>
-          <option value="Информатика">Информатика</option>
-          <option value="Программирование">Программирование</option>
-          <option value="Английский язык">Английский язык</option>
-          <option value="Немецкий язык">Немецкий язык</option>
-          <option value="Французский язык">Французский язык</option>
-          <option value="Испанский язык">Испанский язык</option>
-          <option value="Китайский язык">Китайский язык</option>
-          <option value="Биология">Биология</option>
-          <option value="Химия">Химия</option>
-          <option value="География">География</option>
-          <option value="Экономика">Экономика</option>
-          <option value="Право">Право</option>
-        </select>
+      <div class="settings-divider"></div>
+
+      <div class="settings-block-mini">
+        <h4>Привязка новой почты</h4>
+        <div style="font-size: 13px; opacity: 0.7; margin-bottom: 8px;">Текущая: <span id="currentEmailDisplayMini" style="font-weight: 600; color: var(--purple);">(укажите в профиле)</span></div>
+        <input type="email" id="newEmailInputMini" class="modal-input" placeholder="Новый адрес электронной почты">
+        <button class="btn btn-green btn-small" style="width: 100%; margin-top: 8px;" onclick="showToast('✅ Код подтверждения отправлен на новую почту!')">Отправить код</button>
       </div>
 
-      <div class="search-results" id="searchResults">
-        <div class="no-results">Введите запрос или выберите предмет для поиска</div>
-      </div>
+      <div class="settings-divider"></div>
 
-      <div class="modal-actions">
-        <button class="btn btn-purple" onclick="closeSearchModal()">Отмена</button>
-        <button class="btn btn-green" id="addTeacherBtn" onclick="confirmAddTeacher()" disabled>Добавить преподавателя</button>
+      <div class="settings-block-mini">
+        <h4>Уведомления</h4>
+        <label class="checkbox-label">
+          <input type="checkbox" checked>
+          <span>Уведомлять о новых сообщениях в чате</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" checked>
+          <span>Уведомлять об изменениях в расписании</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox">
+          <span>Получать рекламные рассылки и предложения</span>
+        </label>
       </div>
     </div>
   </div>
 
-  <!-- ============ МОДАЛКА: ПОКУПКА ПАКЕТА ============ -->
+  <!-- Модальное окно поиска -->
+  <div class="modal-overlay" id="searchModal">
+    <div class="modal-window">
+      <h3 class="modal-title">Найти преподавателя</h3>
+      <div class="modal-field">
+        <label class="modal-label">Имя или фамилия (например: Иван или И)</label>
+        <input type="text" id="searchQuery" class="modal-input" placeholder="Введите первую букву или полное имя..." oninput="performSearch()">
+      </div>
+      <div class="modal-field">
+        <label class="modal-label">Фильтры</label>
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <select id="filterSubject" class="modal-select" onchange="performSearch()">
+            <option value="">Все предметы</option>
+            <option value="Математика">Математика</option>
+            <option value="Русский язык">Русский язык</option>
+            <option value="Информатика">Информатика</option>
+            <option value="Английский язык">Английский язык</option>
+            <option value="Физика">Физика</option>
+            <option value="Химия">Химия</option>
+            <option value="История">История</option>
+          </select>
+          <select id="filterExperience" class="modal-select" onchange="performSearch()">
+            <option value="">Любой стаж</option>
+            <option value="low">До 3 лет</option>
+            <option value="mid">3–7 лет</option>
+            <option value="high">Более 7 лет</option>
+          </select>
+          <select id="filterAge" class="modal-select" onchange="performSearch()">
+            <option value="">Любой возраст</option>
+            <option value="young">До 30 лет</option>
+            <option value="mid">30–45 лет</option>
+            <option value="senior">Старше 45 лет</option>
+          </select>
+          <select id="filterTimezone" class="modal-select" onchange="performSearch()">
+            <option value="">Любой часовой пояс</option>
+            <option value="МСК">МСК (UTC+3)</option>
+            <option value="Екб">Екб (UTC+5)</option>
+            <option value="Красноярск">Красноярск (UTC+7)</option>
+          </select>
+        </div>
+      </div>
+      <div class="search-results" id="searchResults">
+        <div class="no-results">Введите запрос или выберите фильтры для поиска</div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-purple" onclick="closeSearchModal()">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно профиля преподавателя -->
+  <div class="modal-overlay" id="teacherProfileModal">
+    <div class="modal-window">
+      <button class="close-modal" onclick="closeTeacherProfileModal()">✕</button>
+      <div id="teacherProfileContent"></div>
+      <div class="modal-actions" style="margin-top: 30px;">
+        <button class="btn btn-purple" onclick="closeTeacherProfileModal()">Назад к поиску</button>
+        <button class="btn btn-green" id="sendRequestBtn" onclick="sendTeacherRequest()">Отправить запрос на добавление</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно покупки пакета -->
   <div class="modal-overlay" id="buyModal">
     <div class="modal-window">
-      <h3 class="modal-title" id="buyModalTitle">Купить пакет у преподавателя</h3>
-
-      <div style="font-family: 'Inter', sans-serif; font-size: 15px; opacity: 0.8; margin-bottom: 20px; text-align: center;">
-        Выберите пакет для покупки. Выгода рассчитывается автоматически от базовой цены занятия.
-      </div>
-
+      <button class="close-modal" onclick="closeBuyModal()">✕</button>
+      <h3 class="modal-title" id="buyModalTitle">Купить пакет</h3>
+      <div style="font-family: 'Inter', sans-serif; font-size: 15px; opacity: 0.8; margin-bottom: 20px; text-align: center;">Выберите пакет для покупки. Выгода рассчитывается автоматически.</div>
       <div class="buy-packages-list" id="buyPackagesList"></div>
-
       <div class="modal-actions">
         <button class="btn btn-purple" onclick="closeBuyModal()">Отмена</button>
         <button class="btn btn-green" id="confirmBuyBtn" onclick="confirmBuy()" disabled>Купить пакет</button>
@@ -678,108 +412,118 @@
     </div>
   </div>
 
+  <div class="toast" id="toast"></div>
+
   <footer class="footer">
     <div class="container footer-container">
-
-      <a href="student_dashboard.html" class="footer-logo">
-        <span class="logo-text">TUTOR<br>SPACE</span>
-      </a>
-
+      <a href="student_dashboard.html" class="footer-logo"><span class="logo-text">TUTOR<br>SPACE</span></a>
       <nav class="footer-nav">
         <a href="#" class="footer-link">Помощь</a>
         <a href="#" class="footer-link">Поддержка</a>
-        <a href="#" class="footer-link">Настройки аккаунта</a>
+        <a href="studentprofil.html" class="footer-link">Настройки аккаунта</a>
       </nav>
-
       <p class="footer-copy">© 2026 TutorSpace. Все права защищены.</p>
     </div>
   </footer>
 
   <script>
-    /* ========== БАЗА ПРЕПОДАВАТЕЛЕЙ (демо) ========== */
+    const MY_TEACHERS_KEY = 'myTeachersList';
+    const PROFILE_KEY = 'studentProfileData';
+
     const teacherDatabase = [
-      {
-        id: 1, name: 'Иван Петров', nick: 'ivan_phys',
-        subjects: [{ name: 'Физика' }, { name: 'Математика' }],
-        city: 'Москва', timezone: 'UTC+3', basePrice: 1500, experience: '8 лет',
-        packages: [
-          { name: 'Интенсив к ЕГЭ', subjects: [{ name: 'Физика' }], count: 10, price: 12000, conditions: '2 раза в неделю' },
-          { name: 'Комбо Физика+Мат', subjects: [{ name: 'Физика' }, { name: 'Математика' }], count: 16, price: 18000, conditions: 'Деление пакета на 2 предмета' }
-        ]
-      },
-      {
-        id: 2, name: 'Анна Смирнова', nick: 'anna_math',
-        subjects: [{ name: 'Математика' }],
-        city: 'Санкт-Петербург', timezone: 'UTC+3', basePrice: 1800, experience: '12 лет',
-        packages: [
-          { name: 'Базовый курс', subjects: [{ name: 'Математика' }], count: 8, price: 12000, conditions: 'Раз в неделю' },
-          { name: 'Профиль ЕГЭ', subjects: [{ name: 'Математика' }], count: 20, price: 28000, conditions: '2 раза в неделю + ДЗ' }
-        ]
-      },
-      {
-        id: 3, name: 'Дмитрий Волков', nick: 'dmitry_code',
-        subjects: [{ name: 'Программирование', sub: 'Python' }, { name: 'Информатика' }],
-        city: 'Новосибирск', timezone: 'UTC+7', basePrice: 2000, experience: '6 лет',
-        packages: [
-          { name: 'Python с нуля', subjects: [{ name: 'Программирование', sub: 'Python' }], count: 12, price: 20000, conditions: 'Практика + проекты' },
-          { name: 'ЕГЭ Информатика', subjects: [{ name: 'Информатика' }], count: 15, price: 25000, conditions: 'Теория + тесты' }
-        ]
-      },
-      {
-        id: 4, name: 'Елена Козлова', nick: 'elena_eng',
-        subjects: [{ name: 'Английский язык', sub: 'IELTS' }, { name: 'Английский язык', sub: 'General English' }],
-        city: 'Казань', timezone: 'UTC+3', basePrice: 2200, experience: '10 лет',
-        packages: [
-          { name: 'IELTS Band 7+', subjects: [{ name: 'Английский язык', sub: 'IELTS' }], count: 20, price: 35000, conditions: 'Все секции: Listening, Reading, Writing, Speaking' },
-          { name: 'Разговорный клуб', subjects: [{ name: 'Английский язык', sub: 'General English' }], count: 8, price: 14000, conditions: 'Speaking-практика' }
-        ]
-      },
-      {
-        id: 5, name: 'Сергей Морозов', nick: 'sergey_hist',
-        subjects: [{ name: 'История' }, { name: 'Обществознание' }],
-        city: 'Екатеринбург', timezone: 'UTC+5', basePrice: 1300, experience: '15 лет',
-        packages: [
-          { name: 'История + Общество', subjects: [{ name: 'История' }, { name: 'Обществознание' }], count: 16, price: 16000, conditions: 'Комбо-пакет для ЕГЭ' }
-        ]
-      },
-      {
-        id: 6, name: 'Ольга Новикова', nick: 'olga_rus',
-        subjects: [{ name: 'Русский язык' }, { name: 'Литература' }],
-        city: 'Краснодар', timezone: 'UTC+3', basePrice: 1200, experience: '9 лет',
-        packages: [
-          { name: 'ЕГЭ Русский', subjects: [{ name: 'Русский язык' }], count: 10, price: 9500, conditions: 'Сочинение + тесты' },
-          { name: 'Литература для души', subjects: [{ name: 'Литература' }], count: 8, price: 8000, conditions: 'Разбор произведений' }
-        ]
-      },
-      {
-        id: 7, name: 'Алексей Соколов', nick: 'alex_chem',
-        subjects: [{ name: 'Химия' }, { name: 'Биология' }],
-        city: 'Нижний Новгород', timezone: 'UTC+3', basePrice: 1600, experience: '7 лет',
-        packages: [
-          { name: 'Химия для медвуза', subjects: [{ name: 'Химия' }], count: 20, price: 28000, conditions: 'Органика + неорганика' }
-        ]
-      },
-      {
-        id: 8, name: 'Мария Лебедева', nick: 'maria_econ',
-        subjects: [{ name: 'Экономика' }, { name: 'Право' }],
-        city: 'Москва', timezone: 'UTC+3', basePrice: 2500, experience: '11 лет',
-        packages: [
-          { name: 'Экономика + Право', subjects: [{ name: 'Экономика' }, { name: 'Право' }], count: 12, price: 24000, conditions: 'Подготовка к олимпиадам' }
-        ]
-      }
+      { id: 1, name: "Иванов Иван Иванович", age: 35, nick: "@ivan_math", city: "Москва", timezone: "МСК (UTC+3)", experience: "7 лет", expYears: 7, basePrice: 1500, about: "Люблю математику и помогаю ученикам полюбить её тоже. Готовлю к ОГЭ и ЕГЭ, нахожу подход к каждому. Верю, что сложных тем не бывает, бывает сложное объяснение.", subjects: [{ name: "Математика", sub: "Алгебра и Геометрия" }, { name: "Физика" }], packages: [{ name: "Старт", count: 4, price: 5600, conditions: "Индивидуально", subjects: [{ name: "Математика" }] }, { name: "Стандарт", count: 8, price: 10400, conditions: "Индивидуально + проверка ДЗ", subjects: [{ name: "Математика" }, { name: "Физика" }] }] },
+      { id: 2, name: "Петрова Анна Сергеевна", age: 28, nick: "@anna_rus", city: "Санкт-Петербург", timezone: "МСК (UTC+3)", experience: "5 лет", expYears: 5, basePrice: 1200, about: "Филолог по образованию. Помогаю полюбить чтение и писать грамотные сочинения. Специализируюсь на подготовке к ОГЭ по русскому языку.", subjects: [{ name: "Русский язык" }, { name: "Литература" }], packages: [{ name: "Базовый", count: 4, price: 4400, conditions: "Индивидуально", subjects: [{ name: "Русский язык" }] }, { name: "Подготовка к ОГЭ", count: 8, price: 8000, conditions: "Индивидуально + пробники", subjects: [{ name: "Русский язык" }, { name: "Литература" }] }] },
+      { id: 3, name: "Сидоров Дмитрий Олегович", age: 26, nick: "@dmitry_code", city: "Казань", timezone: "МСК (UTC+3)", experience: "4 года", expYears: 4, basePrice: 1800, about: "Практикующий разработчик. Обучаю программированию с нуля до создания первых собственных проектов на Python и C++.", subjects: [{ name: "Информатика", sub: "Python и C++" }], packages: [{ name: "Введение в IT", count: 4, price: 6800, conditions: "Индивидуально", subjects: [{ name: "Информатика" }] }, { name: "Продвинутый", count: 8, price: 12800, conditions: "Индивидуально + проекты", subjects: [{ name: "Информатика" }] }] },
+      { id: 4, name: "Смирнова Елена Викторовна", age: 42, nick: "@elena_en", city: "Новосибирск", timezone: "Красноярск (UTC+7)", experience: "10 лет", expYears: 10, basePrice: 1300, about: "Сертифицированный преподаватель английского языка (CELTA). Делаю упор на разговорную практику и преодоление языкового барьера.", subjects: [{ name: "Английский язык", sub: "Разговорный и грамматика" }], packages: [{ name: "Разговорный клуб", count: 4, price: 4800, conditions: "Мини-группа", subjects: [{ name: "Английский язык" }] }, { name: "Интенсив", count: 8, price: 8800, conditions: "Индивидуально", subjects: [{ name: "Английский язык" }] }] },
+      { id: 5, name: "Кузнецов Максим Андреевич", age: 31, nick: "@max_science", city: "Екатеринбург", timezone: "Екб (UTC+5)", experience: "6 лет", expYears: 6, basePrice: 1600, about: "Кандидат химических наук. Объясняю сложные химические и биологические процессы простым языком с помощью наглядных примеров.", subjects: [{ name: "Химия" }, { name: "Биология" }], packages: [{ name: "Основа", count: 4, price: 6000, conditions: "Индивидуально", subjects: [{ name: "Химия" }] }, { name: "ЕГЭ Профиль", count: 8, price: 11200, conditions: "Индивидуально + материалы", subjects: [{ name: "Химия" }, { name: "Биология" }] }] },
+      { id: 6, name: "Васильева Ольга Дмитриевна", age: 55, nick: "@olga_primary", city: "Москва", timezone: "МСК (UTC+3)", experience: "12 лет", expYears: 12, basePrice: 1000, about: "Учитель высшей категории. Помогаю младшим школьникам полюбить учебу, выполняем домашние задания и устраняем пробелы в знаниях.", subjects: [{ name: "Начальная школа", sub: "Все предметы 1-4 класс" }], packages: [{ name: "Помощь с уроками", count: 4, price: 4000, conditions: "Индивидуально", subjects: [{ name: "Начальная школа" }] }, { name: "Комплекс", count: 8, price: 7200, conditions: "Индивидуально + отчеты", subjects: [{ name: "Начальная школа" }] }] },
+      { id: 7, name: "Попов Артем Игоревич", age: 29, nick: "@artem_history", city: "Нижний Новгород", timezone: "МСК (UTC+3)", experience: "8 лет", expYears: 8, basePrice: 1400, about: "Историк с опытом работы в музее. Делаю историю живой и интересной, учу анализировать события, а не просто заучивать даты.", subjects: [{ name: "История" }, { name: "Обществознание" }], packages: [{ name: "Базовый курс", count: 4, price: 5600, conditions: "Индивидуально", subjects: [{ name: "История" }] }, { name: "Подготовка к ЕГЭ", count: 8, price: 10400, conditions: "Индивидуально + материалы", subjects: [{ name: "История" }, { name: "Обществознание" }] }] },
+      { id: 8, name: "Новикова Мария Павловна", age: 27, nick: "@maria_es", city: "Сочи", timezone: "МСК (UTC+3)", experience: "5 лет", expYears: 5, basePrice: 1500, about: "Жила и училась в Испании. Преподаю современный разговорный испанский с погружением в культуру страны.", subjects: [{ name: "Испанский язык" }], packages: [{ name: "Старт", count: 4, price: 6000, conditions: "Индивидуально", subjects: [{ name: "Испанский язык" }] }, { name: "Разговорный", count: 8, price: 11200, conditions: "Индивидуально + практика", subjects: [{ name: "Испанский язык" }] }] },
+      { id: 9, name: "Федоров Сергей Владимирович", age: 48, nick: "@sergey_phys", city: "Самара", timezone: "МСК (UTC+3)", experience: "9 лет", expYears: 9, basePrice: 2000, about: "Готовлю призеров олимпиад по физике. Требовательный, но справедливый подход. Работаю только с мотивированными учениками.", subjects: [{ name: "Физика", sub: "Углубленная и олимпиадная" }], packages: [{ name: "Олимпиадный старт", count: 4, price: 8000, conditions: "Индивидуально", subjects: [{ name: "Физика" }] }, { name: "Полный курс", count: 8, price: 15200, conditions: "Индивидуально + задачи", subjects: [{ name: "Физика" }] }] },
+      { id: 10, name: "Морозова Татьяна Александровна", age: 38, nick: "@tanya_ege", city: "Ростов-на-Дону", timezone: "МСК (UTC+3)", experience: "11 лет", expYears: 11, basePrice: 1700, about: "Эксперт ЕГЭ. Знаю все тонкости проверки работ и типичные ошибки учеников. Помогаю набрать максимальный балл.", subjects: [{ name: "Математика", sub: "Профильный ЕГЭ" }], packages: [{ name: "ЕГЭ Старт", count: 4, price: 6800, conditions: "Индивидуально", subjects: [{ name: "Математика" }] }, { name: "ЕГЭ Профиль", count: 8, price: 12800, conditions: "Индивидуально + пробники", subjects: [{ name: "Математика" }] }] }
     ];
 
-    /* ========== МЕНЮ ПРОФИЛЯ ========== */
-    function toggleMenu(event) {
-      event.stopPropagation();
-      const menu = document.getElementById('profileMenu');
-      menu.classList.toggle('show');
+    function getMyTeachers() { try { return JSON.parse(localStorage.getItem(MY_TEACHERS_KEY)) || []; } catch (e) { return []; } }
+    function saveMyTeachers(list) { localStorage.setItem(MY_TEACHERS_KEY, JSON.stringify(list)); }
+    function getTeacherById(id) { return teacherDatabase.find(t => t.id === id) || null; }
+
+    function loadChat(key) { try { return JSON.parse(localStorage.getItem(key)) || []; } catch(e) { return []; } }
+    function saveChat(key, arr) { localStorage.setItem(key, JSON.stringify(arr)); }
+
+    function loadProfile() {
+      try {
+        const data = JSON.parse(localStorage.getItem(PROFILE_KEY));
+        if (data) {
+          if (data.name && data.name !== 'ФИО') document.getElementById('profileName').textContent = data.name;
+          if (data.dob) document.getElementById('profileDob').textContent = data.dob;
+          if (data.city) document.getElementById('profileCity').textContent = data.city;
+          if (data.timezone) document.getElementById('profileTimezone').textContent = data.timezone;
+          if (data.classInfo) document.getElementById('profileClass').textContent = data.classInfo;
+          if (data.subject) document.getElementById('profileSubject').textContent = data.subject;
+          if (data.goal) document.getElementById('profileGoal').textContent = data.goal;
+          if (data.email) {
+            document.getElementById('profileEmail').textContent = data.email;
+            document.getElementById('currentEmailDisplayMini').textContent = data.email;
+          }
+          if (data.phone) document.getElementById('profilePhone').textContent = data.phone;
+          if (data.messenger) document.getElementById('profileMessenger').textContent = data.messenger;
+        }
+      } catch (e) {}
     }
+
+    function saveProfile() {
+      let existing = {};
+      try { existing = JSON.parse(localStorage.getItem(PROFILE_KEY)) || {}; } catch(e) {}
+      const data = {
+        id: existing.id || ('student_' + Date.now()),
+        name: document.getElementById('profileName').textContent.trim(),
+        dob: document.getElementById('profileDob').textContent.trim(),
+        city: document.getElementById('profileCity').textContent.trim(),
+        timezone: document.getElementById('profileTimezone').textContent.trim(),
+        classInfo: document.getElementById('profileClass').textContent.trim(),
+        subject: document.getElementById('profileSubject').textContent.trim(),
+        goal: document.getElementById('profileGoal').textContent.trim(),
+        email: document.getElementById('profileEmail').textContent.trim(),
+        phone: document.getElementById('profilePhone').textContent.trim(),
+        messenger: document.getElementById('profileMessenger').textContent.trim()
+      };
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(data));
+      
+      if(data.email) document.getElementById('currentEmailDisplayMini').textContent = data.email;
+      
+      showToast('✅ Данные профиля успешно сохранены!');
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const t = document.getElementById('toast');
+      t.textContent = message; t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    function toggleMenu(event) { event.stopPropagation(); document.getElementById('profileMenu').classList.toggle('show'); }
+    
+    // Закрытие модалок при клике вне их области
     window.onclick = function(event) {
       const menu = document.getElementById('profileMenu');
-      if (menu.classList.contains('show')) {
-        menu.classList.remove('show');
+      if (menu.classList.contains('show')) menu.classList.remove('show');
+      
+      if (event.target.classList.contains('modal-overlay')) {
+        event.target.classList.remove('show');
       }
+    }
+
+    // Управление окном настроек
+    function openSettingsModal() {
+      const profileEmail = document.getElementById('profileEmail').textContent.trim();
+      if(profileEmail && profileEmail !== '(укажите email)') {
+        document.getElementById('currentEmailDisplayMini').textContent = profileEmail;
+      }
+      document.getElementById('settingsModal').classList.add('show');
+    }
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.remove('show');
     }
 
     let isProfilePublic = false;
@@ -789,12 +533,8 @@
       btn.textContent = isProfilePublic ? 'Скрыть профиль' : 'Открыть профиль';
     }
 
-    /* ========== МОИ ПРЕПОДАВАТЕЛИ ========== */
-    let myTeachers = []; // [{ teacherId, purchasedPackages: [{name, subjects, count, price, conditions, remaining}] }]
-
-    function getTeacherById(id) {
-      return teacherDatabase.find(t => t.id === id);
-    }
+    let myTeachers = [];
+    function loadMyTeachers() { myTeachers = getMyTeachers(); }
 
     function calcBenefit(pkg, basePrice) {
       if (!basePrice || !pkg.count) return null;
@@ -807,305 +547,343 @@
     function renderTeachers() {
       const grid = document.getElementById('teachersGrid');
       const empty = document.getElementById('teachersEmpty');
+      const pendingSection = document.getElementById('pendingSection');
+      const pendingList = document.getElementById('pendingList');
+      
       grid.innerHTML = '';
+      pendingList.innerHTML = '';
+      
+      const pending = myTeachers.filter(t => t.status === 'pending');
+      const approved = myTeachers.filter(t => t.status === 'approved');
 
-      if (myTeachers.length === 0) {
-        grid.style.display = 'none';
+      if (pending.length > 0) {
+        pendingSection.style.display = 'block';
+        pending.forEach(entry => {
+          const teacher = getTeacherById(entry.teacherId);
+          if (!teacher) return;
+          const initials = teacher.name.split(' ').map(w => w[0]).slice(0, 2).join('');
+          pendingList.innerHTML += `
+            <div class="pending-item">
+              <div class="pending-info">
+                <div class="pending-avatar">${initials}</div>
+                <div>
+                  <div class="pending-name" style="cursor: pointer; text-decoration: underline;" onclick="openTeacherProfile(${teacher.id})">${teacher.name}</div>
+                  <div class="pending-status">⏳ Запрос отправлен. Ожидает подтверждения...</div>
+                </div>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button class="t-btn t-btn-secondary" style="width:auto; padding: 8px 16px; font-size:12px;" onclick="openTeacherProfile(${teacher.id})">Профиль</button>
+                <button class="t-btn" style="width:auto; padding: 8px 16px; font-size:12px; background: var(--red); color: #fff;" onclick="cancelTeacherRequest(${teacher.id})">Отменить</button>
+              </div>
+            </div>
+          `;
+        });
+      } else {
+        pendingSection.style.display = 'none';
+      }
+
+      if (approved.length === 0 && pending.length === 0) {
+        grid.style.display = 'none'; 
         empty.style.display = 'block';
         return;
       }
-
-      empty.style.display = 'none';
+      
+      empty.style.display = 'none'; 
       grid.style.display = 'grid';
-
-      myTeachers.forEach((entry, i) => {
+      
+      approved.forEach((entry, i) => {
         const teacher = getTeacherById(entry.teacherId);
         if (!teacher) return;
-
         const initials = teacher.name.split(' ').map(w => w[0]).slice(0, 2).join('');
-
-        const subjectsHTML = teacher.subjects.map(s => {
-          const label = s.sub ? `${s.name}: ${s.sub}` : s.name;
-          return `<span class="t-subject-tag">${label}</span>`;
-        }).join('');
-
+        const subjectsHTML = teacher.subjects.map(s => `<span class="t-subject-tag">${s.sub ? `${s.name}: ${s.sub}` : s.name}</span>`).join('');
         let packagesHTML = '';
-        if (entry.purchasedPackages.length > 0) {
-          packagesHTML = `
-            <div class="teacher-packages">Мои пакеты:</div>
-            <div class="teacher-pkg-list">
-              ${entry.purchasedPackages.map(p => {
-                const benefit = calcBenefit(p, teacher.basePrice);
-                const benefitTag = benefit ? `<span class="pkg-benefit-mini">−${benefit.discount}%</span>` : '';
-                return `
-                  <div class="teacher-pkg-item">
-                    <div class="pkg-left">
-                      <div class="pkg-title">${p.name}</div>
-                      <div class="pkg-remain">Осталось: ${p.remaining} из ${p.count} занятий</div>
-                    </div>
-                    ${benefitTag}
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          `;
+        if (entry.purchasedPackages && entry.purchasedPackages.length > 0) {
+          packagesHTML = `<div class="teacher-packages"><div class="teacher-packages-title">📦 Приобретённые пакеты:</div><div class="teacher-pkg-list">${entry.purchasedPackages.map(p => {
+            const benefit = calcBenefit(p, teacher.basePrice);
+            const benefitTag = benefit ? `<span class="pkg-benefit-mini">−${benefit.discount}%</span>` : '';
+            const percentLeft = Math.round((p.remaining / p.count) * 100);
+            return `<div class="teacher-pkg-item"><div class="pkg-left"><div class="pkg-title">${p.name}</div><div class="pkg-remain">Осталось: <b>${p.remaining}</b> из ${p.count} занятий (${percentLeft}%)</div></div>${benefitTag}</div>`;
+          }).join('')}</div></div>`;
         } else {
-          packagesHTML = `<div class="teacher-no-pkg">Пакеты ещё не куплены</div>`;
+          packagesHTML = `<div class="no-packages-placeholder"><div>Пакеты ещё не приобретены</div></div>`;
         }
-
         const card = document.createElement('div');
         card.className = 'teacher-card';
         card.innerHTML = `
           <button class="teacher-delete" onclick="removeTeacher(${i})" title="Открепить">✕</button>
-          <div class="teacher-top">
-            <div class="teacher-avatar">${initials}</div>
-            <div>
-              <div class="teacher-name">${teacher.name}</div>
-              <div class="teacher-city">${teacher.city} • ${teacher.timezone} • ${teacher.experience}</div>
-            </div>
-          </div>
+          <div class="teacher-top"><div class="teacher-avatar">${initials}</div><div><div class="teacher-name">${teacher.name}</div><div class="teacher-city">${teacher.city} • ${teacher.timezone} • ${teacher.experience}</div></div></div>
           <div class="teacher-subjects">${subjectsHTML}</div>
           ${packagesHTML}
           <div class="teacher-actions">
             <button class="t-btn t-btn-primary" onclick="openBuyModal(${teacher.id})">Купить пакет</button>
-            <button class="t-btn t-btn-secondary" onclick="viewTeacherProfile(${teacher.id})">Профиль</button>
-          </div>
-        `;
+            <button class="t-btn t-btn-secondary" onclick="openTeacherProfile(${teacher.id})">Профиль</button>
+          </div>`;
         grid.appendChild(card);
       });
     }
 
-    function removeTeacher(i) {
-      const teacher = getTeacherById(myTeachers[i].teacherId);
-      if (confirm(`Открепить преподавателя "${teacher.name}"? Купленные пакеты будут потеряны.`)) {
-        myTeachers.splice(i, 1);
+    // === НОВАЯ ФУНКЦИЯ: Отмена запроса ===
+    function cancelTeacherRequest(teacherId) {
+      if (confirm('Вы уверены, что хотите отменить запрос этому преподавателю?')) {
+        myTeachers = myTeachers.filter(t => t.teacherId !== teacherId);
+        saveMyTeachers(myTeachers);
         renderTeachers();
+        showToast('✅ Запрос успешно отменён');
       }
     }
 
-    function viewTeacherProfile(id) {
-      const t = getTeacherById(id);
-      const subjects = t.subjects.map(s => s.sub ? `${s.name}: ${s.sub}` : s.name).join(', ');
-      alert(`Профиль преподавателя:\n\n${t.name}\nПредметы: ${subjects}\nГород: ${t.city} (${t.timezone})\nОпыт: ${t.experience}\nБазовая цена: ${t.basePrice} ₽/занятие\n\nПакеты для покупки: ${t.packages.length}`);
+    function removeTeacher(i) {
+      const approved = myTeachers.filter(t => t.status === 'approved');
+      const teacher = getTeacherById(approved[i].teacherId);
+      if (confirm(`Открепить преподавателя "${teacher.name}"? Все приобретённые пакеты будут удалены.`)) {
+        myTeachers.splice(myTeachers.indexOf(approved[i]), 1); 
+        saveMyTeachers(myTeachers); 
+        renderTeachers(); 
+        showToast('Преподаватель удалён');
+      }
     }
-
-    /* ========== МОДАЛКА ПОИСКА ========== */
-    let selectedTeacherId = null;
 
     function openSearchModal() {
-      selectedTeacherId = null;
       document.getElementById('searchQuery').value = '';
-      document.getElementById('searchSubject').value = '';
-      document.getElementById('addTeacherBtn').disabled = true;
-      document.getElementById('searchResults').innerHTML = '<div class="no-results">Введите запрос или выберите предмет для поиска</div>';
+      document.getElementById('filterSubject').value = '';
+      document.getElementById('filterExperience').value = '';
+      document.getElementById('filterAge').value = '';
+      document.getElementById('filterTimezone').value = '';
+      document.getElementById('searchResults').innerHTML = '<div class="no-results">Введите запрос или выберите фильтры для поиска</div>';
       document.getElementById('searchModal').classList.add('show');
     }
-
-    function closeSearchModal() {
-      document.getElementById('searchModal').classList.remove('show');
-    }
-
-    document.getElementById('searchModal').addEventListener('click', function(e) {
-      if (e.target === this) closeSearchModal();
-    });
+    function closeSearchModal() { document.getElementById('searchModal').classList.remove('show'); }
+    document.getElementById('searchModal').addEventListener('click', function(e) { if (e.target === this) closeSearchModal(); });
 
     function performSearch() {
       const query = document.getElementById('searchQuery').value.trim().toLowerCase();
-      const subject = document.getElementById('searchSubject').value;
+      const subject = document.getElementById('filterSubject').value;
+      const exp = document.getElementById('filterExperience').value;
+      const age = document.getElementById('filterAge').value;
+      const tz = document.getElementById('filterTimezone').value;
+      
       const resultsContainer = document.getElementById('searchResults');
-
-      // Не показывать результаты если пусто
-      if (!query && !subject) {
-        resultsContainer.innerHTML = '<div class="no-results">Введите запрос или выберите предмет для поиска</div>';
-        return;
+      if (!query && !subject && !exp && !age && !tz) { 
+        resultsContainer.innerHTML = '<div class="no-results">Введите запрос или выберите фильтры для поиска</div>'; 
+        return; 
       }
-
-      // Исключаем уже добавленных преподавателей
+      
       const myTeacherIds = myTeachers.map(t => t.teacherId);
-
       const results = teacherDatabase.filter(t => {
         if (myTeacherIds.includes(t.id)) return false;
-
-        const matchesQuery = !query ||
-          t.name.toLowerCase().includes(query) ||
-          t.nick.toLowerCase().includes(query) ||
-          t.city.toLowerCase().includes(query);
-
-        const matchesSubject = !subject ||
-          t.subjects.some(s => s.name === subject);
-
-        return matchesQuery && matchesSubject;
+        
+        const matchesQuery = !query || t.name.toLowerCase().includes(query) || t.nick.toLowerCase().includes(query);
+        const matchesSubject = !subject || t.subjects.some(s => s.name === subject);
+        
+        let matchesExp = true;
+        if (exp === 'low') matchesExp = t.expYears < 3;
+        else if (exp === 'mid') matchesExp = t.expYears >= 3 && t.expYears <= 7;
+        else if (exp === 'high') matchesExp = t.expYears > 7;
+        
+        let matchesAge = true;
+        if (age === 'young') matchesAge = t.age < 30;
+        else if (age === 'mid') matchesAge = t.age >= 30 && t.age <= 45;
+        else if (age === 'senior') matchesAge = t.age > 45;
+        
+        const matchesTz = !tz || t.timezone.includes(tz);
+        
+        return matchesQuery && matchesSubject && matchesExp && matchesAge && matchesTz;
       });
-
-      if (results.length === 0) {
-        resultsContainer.innerHTML = '<div class="no-results">Преподаватели не найдены. Попробуйте другой запрос.</div>';
-        return;
+      
+      if (results.length === 0) { 
+        resultsContainer.innerHTML = '<div class="no-results">Преподаватели не найдены. Попробуйте изменить фильтры.</div>'; 
+        return; 
       }
-
+      
       resultsContainer.innerHTML = results.map(t => {
         const initials = t.name.split(' ').map(w => w[0]).slice(0, 2).join('');
         const subjectsText = t.subjects.map(s => s.sub ? `${s.name}: ${s.sub}` : s.name).join(', ');
-        const isSelected = selectedTeacherId === t.id;
-        return `
-          <div class="search-result-card ${isSelected ? 'selected' : ''}" onclick="selectTeacher(${t.id})">
-            <div class="sr-avatar">${initials}</div>
-            <div class="sr-info">
-              <div class="sr-name">${t.name}</div>
-              <div class="sr-subjects">${subjectsText}</div>
-              <div class="sr-city">${t.city} • ${t.timezone} • Опыт: ${t.experience}</div>
-            </div>
-            <div class="sr-price">${t.basePrice} ₽</div>
+        return `<div class="search-result-card" onclick="openTeacherProfile(${t.id})">
+          <div class="sr-avatar">${initials}</div>
+          <div class="sr-info">
+            <div class="sr-name">${t.name}</div>
+            <div class="sr-subjects">${subjectsText}</div>
+            <div class="sr-city">${t.city} • ${t.age} лет • ${t.experience}</div>
           </div>
-        `;
+          <div class="sr-price">${t.basePrice} ₽</div>
+        </div>`;
       }).join('');
     }
 
-    function selectTeacher(id) {
-      selectedTeacherId = id;
-      document.getElementById('addTeacherBtn').disabled = false;
-      // Обновляем выделение
-      document.querySelectorAll('.search-result-card').forEach(card => {
-        card.classList.remove('selected');
-      });
-      const cards = document.querySelectorAll('.search-result-card');
-      // Находим карточку с этим id (по onclick)
-      cards.forEach(card => {
-        if (card.getAttribute('onclick').includes(`(${id})`)) {
-          card.classList.add('selected');
-        }
-      });
-    }
-
-    function confirmAddTeacher() {
-      if (!selectedTeacherId) return;
-
-      // Проверка на дубликаты
-      if (myTeachers.some(t => t.teacherId === selectedTeacherId)) {
-        alert('Этот преподаватель уже в вашем списке');
-        return;
+    let currentViewingTeacherId = null;
+    function openTeacherProfile(id) {
+      currentViewingTeacherId = id;
+      const t = getTeacherById(id);
+      if (!t) return;
+      
+      const initials = t.name.split(' ').map(w => w[0]).slice(0, 2).join('');
+      const subjectsHTML = t.subjects.map(s => `<span class="t-profile-subj-tag">${s.sub ? `${s.name}: ${s.sub}` : s.name}</span>`).join('');
+      
+      const isPending = myTeachers.some(m => m.teacherId === id && m.status === 'pending');
+      const isApproved = myTeachers.some(m => m.teacherId === id && m.status === 'approved');
+      
+      let btnHTML = '';
+      if (isPending) {
+        btnHTML = `<button class="btn" style="background: var(--orange); color: #fff; cursor: not-allowed;" disabled>⏳ Запрос уже отправлен</button>`;
+      } else if (isApproved) {
+        btnHTML = `<button class="btn btn-green" onclick="closeTeacherProfileModal(); openBuyModal(${t.id})">📦 Перейти к покупке пакета</button>`;
+      } else {
+        btnHTML = `<button class="btn btn-green" onclick="sendTeacherRequest()">📩 Отправить запрос на добавление</button>`;
       }
 
-      myTeachers.push({
-        teacherId: selectedTeacherId,
-        purchasedPackages: []
-      });
+      document.getElementById('teacherProfileContent').innerHTML = `
+        <div class="t-profile-header">
+          <div class="t-profile-avatar">${initials}</div>
+          <div>
+            <div class="t-profile-name">${t.name}</div>
+            <div class="t-profile-meta">
+              <span>🎂 ${t.age} лет</span>
+              <span>📍 ${t.city}</span>
+              <span>🕒 ${t.timezone}</span>
+              <span>🎓 Стаж: ${t.experience}</span>
+              <span>💰 от ${t.basePrice} ₽/занятие</span>
+            </div>
+          </div>
+        </div>
+        <div class="t-profile-bio">
+          <h4>О преподавателе</h4>
+          ${t.about}
+        </div>
+        <h4 style="font-family: 'Unbounded', sans-serif; font-size: 14px; margin-bottom: 12px; color: var(--purple);">Предметы</h4>
+        <div class="t-profile-subjects">${subjectsHTML}</div>
+      `;
+      
+      const actionsDiv = document.querySelector('#teacherProfileModal .modal-actions');
+      actionsDiv.innerHTML = `
+        <button class="btn btn-purple" onclick="closeTeacherProfileModal()">Закрыть</button>
+        ${btnHTML}
+      `;
+      
+      document.getElementById('teacherProfileModal').classList.add('show');
+    }
+    
+    function closeTeacherProfileModal() { 
+      document.getElementById('teacherProfileModal').classList.remove('show'); 
+      currentViewingTeacherId = null; 
+    }
+    document.getElementById('teacherProfileModal').addEventListener('click', function(e) { if (e.target === this) closeTeacherProfileModal(); });
 
-      renderTeachers();
+    function sendTeacherRequest() {
+      if (!currentViewingTeacherId) return;
+      if (myTeachers.some(t => t.teacherId === currentViewingTeacherId)) {
+        showToast('Вы уже отправляли запрос этому преподавателю');
+        return;
+      }
+      
+      myTeachers.push({ teacherId: currentViewingTeacherId, status: 'pending', purchasedPackages: [] });
+      saveMyTeachers(myTeachers);
+      closeTeacherProfileModal();
       closeSearchModal();
+      renderTeachers();
+      showToast('✅ Запрос отправлен преподавателю!');
+      
+      setTimeout(() => {
+        simulateTeacherApproval(currentViewingTeacherId);
+      }, 3000);
     }
 
-    /* ========== МОДАЛКА ПОКУПКИ ПАКЕТА ========== */
-    let buyTeacherId = null;
-    let selectedPackageIndex = null;
+    function simulateTeacherApproval(teacherId) {
+      // Безопасная проверка: если запрос был отменен, преподавателя уже нет в списке или его статус не 'pending'
+      const idx = myTeachers.findIndex(t => t.teacherId === teacherId && t.status === 'pending');
+      if (idx !== -1) {
+        myTeachers[idx].status = 'approved';
+        saveMyTeachers(myTeachers);
+        renderTeachers();
+        
+        const t = getTeacherById(teacherId);
+        showToast(`🎉 Преподаватель ${t.name.split(' ')[0]} одобрил ваш запрос! Теперь вы можете купить пакет.`);
+        
+        const chatKey = `chat_teacher_${teacherId}`;
+        const msgs = loadChat(chatKey);
+        const hasGreeting = msgs.some(m => m.t.includes('Здравствуйте! Я одобрил ваш запрос'));
+        
+        if (!hasGreeting) {
+          msgs.push({ 
+            in: true, 
+            t: `Здравствуйте! Я одобрил ваш запрос. Буду рад с вами поработать! Вы можете приобрести пакет занятий или написать мне здесь, если есть вопросы.`, 
+            time: Date.now() 
+          });
+          saveChat(chatKey, msgs);
+        }
+      }
+    }
 
+    let buyTeacherId = null, selectedPackageIndex = null;
     function openBuyModal(teacherId) {
-      buyTeacherId = teacherId;
-      selectedPackageIndex = null;
+      buyTeacherId = teacherId; selectedPackageIndex = null;
       const teacher = getTeacherById(teacherId);
-      document.getElementById('buyModalTitle').textContent = `Пакеты от ${teacher.name}`;
+      document.getElementById('buyModalTitle').textContent = `Пакеты: ${teacher.name}`;
       document.getElementById('confirmBuyBtn').disabled = true;
-
       const list = document.getElementById('buyPackagesList');
-
-      if (teacher.packages.length === 0) {
-        list.innerHTML = '<div class="no-results">У преподавателя пока нет пакетов</div>';
-      } else {
+      if (teacher.packages.length === 0) { list.innerHTML = '<div class="no-results">У преподавателя пока нет пакетов</div>'; }
+      else {
         list.innerHTML = teacher.packages.map((pkg, i) => {
           const benefit = calcBenefit(pkg, teacher.basePrice);
           const subjectsText = pkg.subjects.map(s => s.sub ? `${s.name}: ${s.sub}` : s.name).join(', ');
-
-          // Расчёт выгоды: если пакет на 2+ предмета — показываем доп. подсказку
           const multiSubject = pkg.subjects.length >= 2;
-          const perSubjectHint = multiSubject
-            ? `<div style="font-size:12px; opacity:0.8; margin-top:4px;">💡 Деление на ${pkg.subjects.length} предмета: ~${Math.round(pkg.count / pkg.subjects.length)} занятий на каждый</div>`
-            : '';
-
-          return `
-            <div class="buy-pkg-card" data-index="${i}" onclick="selectPackage(${i})">
-              <div class="buy-pkg-title">${pkg.name}</div>
-              <div class="buy-pkg-subjects">${subjectsText}</div>
-              <div class="buy-pkg-details">
-                ${pkg.count} занятий • ${pkg.conditions}
-                ${perSubjectHint}
-              </div>
-              <div class="buy-pkg-bottom">
-                <div class="buy-pkg-price">${pkg.price.toLocaleString('ru-RU')} <span class="currency">₽</span></div>
-                ${benefit
-                  ? `<div class="buy-pkg-benefit">Выгода −${benefit.discount}% (${benefit.save} ₽/урок)</div>`
-                  : `<div class="buy-pkg-no-benefit">Без скидки</div>`
-                }
-              </div>
-            </div>
-          `;
+          const perSubjectHint = multiSubject ? `<div style="font-size:12px; opacity:0.8; margin-top:4px;">💡 Деление на ${pkg.subjects.length} предмета: ~${Math.round(pkg.count / pkg.subjects.length)} занятий на каждый</div>` : '';
+          return `<div class="buy-pkg-card" data-index="${i}" onclick="selectPackage(${i})"><div class="buy-pkg-title">${pkg.name}</div><div class="buy-pkg-subjects">${subjectsText}</div><div class="buy-pkg-details">${pkg.count} занятий • ${pkg.conditions} ${perSubjectHint}</div><div class="buy-pkg-bottom"><div class="buy-pkg-price">${pkg.price.toLocaleString('ru-RU')} <span class="currency">₽</span></div>${benefit ? `<div class="buy-pkg-benefit">Выгода −${benefit.discount}% (${benefit.save} ₽/урок)</div>` : `<div class="buy-pkg-no-benefit">Без скидки</div>`}</div></div>`;
         }).join('');
       }
-
       document.getElementById('buyModal').classList.add('show');
     }
-
-    function closeBuyModal() {
-      document.getElementById('buyModal').classList.remove('show');
-      buyTeacherId = null;
-      selectedPackageIndex = null;
-    }
-
-    document.getElementById('buyModal').addEventListener('click', function(e) {
-      if (e.target === this) closeBuyModal();
-    });
+    function closeBuyModal() { document.getElementById('buyModal').classList.remove('show'); buyTeacherId = null; selectedPackageIndex = null; }
+    document.getElementById('buyModal').addEventListener('click', function(e) { if (e.target === this) closeBuyModal(); });
 
     function selectPackage(index) {
       selectedPackageIndex = index;
       document.getElementById('confirmBuyBtn').disabled = false;
       document.querySelectorAll('.buy-pkg-card').forEach(card => {
         card.classList.remove('selected');
-        if (parseInt(card.dataset.index) === index) {
-          card.classList.add('selected');
-        }
+        if (parseInt(card.dataset.index) === index) card.classList.add('selected');
       });
     }
 
     function confirmBuy() {
       if (selectedPackageIndex === null || buyTeacherId === null) return;
-
       const teacher = getTeacherById(buyTeacherId);
       const pkg = teacher.packages[selectedPackageIndex];
+      
+      let entry = myTeachers.find(t => t.teacherId === buyTeacherId && t.status === 'approved');
+      if (!entry) return;
+      if (!entry.purchasedPackages) entry.purchasedPackages = [];
 
-      // Находим запись преподавателя
-      const entry = myTeachers.find(t => t.teacherId === buyTeacherId);
-      if (!entry) {
-        alert('Преподаватель не найден в вашем списке');
-        return;
-      }
-
-      // Проверка на дубликаты пакетов
-      if (entry.purchasedPackages.some(p => p.name === pkg.name)) {
-        if (!confirm(`Пакет "${pkg.name}" уже куплен. Купить ещё один?`)) return;
-      }
-
-      entry.purchasedPackages.push({
-        name: pkg.name,
-        subjects: [...pkg.subjects],
-        count: pkg.count,
-        remaining: pkg.count,
-        price: pkg.price,
-        conditions: pkg.conditions
-      });
-
-      renderTeachers();
-      closeBuyModal();
-
-      // Финальное уведомление с расчётом
-      const benefit = calcBenefit(pkg, teacher.basePrice);
-      if (benefit) {
-        alert(`✅ Пакет "${pkg.name}" куплен!\n\nВыгода: −${benefit.discount}%\nЭкономия: ${benefit.save} ₽ за каждое занятие\nВсего сэкономите: ${benefit.save * pkg.count} ₽`);
+      const existingPkg = entry.purchasedPackages.find(p => p.name === pkg.name && JSON.stringify(p.subjects) === JSON.stringify(pkg.subjects));
+      if (existingPkg) {
+        existingPkg.count += pkg.count;
+        existingPkg.remaining += pkg.count;
       } else {
-        alert(`✅ Пакет "${pkg.name}" куплен!`);
+        entry.purchasedPackages.push({
+          name: pkg.name,
+          subjects: [...pkg.subjects],
+          count: pkg.count,
+          remaining: pkg.count,
+          price: pkg.price,
+          conditions: pkg.conditions
+        });
       }
+      
+      saveMyTeachers(myTeachers); 
+      renderTeachers(); 
+      closeBuyModal();
+      const benefit = calcBenefit(pkg, teacher.basePrice);
+      showToast(benefit ? `✅ Пакет "${pkg.name}" куплен! Выгода: −${benefit.discount}%` : `✅ Пакет "${pkg.name}" куплен!`);
     }
 
-    /* ========== ИНИЦИАЛИЗАЦИЯ ========== */
-    renderTeachers();
+    document.addEventListener('DOMContentLoaded', () => { loadProfile(); loadMyTeachers(); renderTeachers(); });
+    
+    window.addEventListener('storage', (e) => {
+      if (e.key === MY_TEACHERS_KEY || e.key === PROFILE_KEY) {
+        loadProfile();
+        loadMyTeachers();
+        renderTeachers();
+      }
+    });
   </script>
-
 </body>
 </html>

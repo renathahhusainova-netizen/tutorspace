@@ -4,24 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>TUTOR SPACE — Главная (Ученик)</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
-  
   <style>
+<<<<<<< HEAD
     :root { --bg-main: #FFF1EB; --purple: #7360F9; --purple-light: #C1B8FD; --purple-card: #CDC3FA; --green: #B9D440; --text-dark: #111111; }
+=======
+    :root {
+      --bg-main: #FFF1EB; --purple: #7360F9; --purple-light: #C1B8FD;
+      --purple-card: #CDC3FA; --purple-field: #E6DCF6; --green: #B9D440;
+      --text-dark: #111111; --red: #D44040;
+    }
+>>>>>>> bf98a69 (изменения у студента)
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background-color: var(--bg-main); font-family: 'Inter', sans-serif; color: var(--text-dark); -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; min-height: 100vh; }
     .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; width: 100%; }
     .header { padding: 24px 0; }
     .header-container { display: flex; justify-content: space-between; align-items: center; }
     .logo { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+<<<<<<< HEAD
     .logo-text { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 600; color: var(--purple); line-height: 1.1; text-transform: uppercase; display: inline-block; text-align: center; }
+=======
+    .logo-text { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 600; color: var(--purple); line-height: 1.1; text-transform: uppercase; text-align: center; }
+>>>>>>> bf98a69 (изменения у студента)
     .header-nav { display: flex; gap: 40px; }
     .nav-link { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 400; color: var(--text-dark); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
     .nav-link:hover, .nav-link.active { color: var(--purple); }
     .header-profile { position: relative; }
+<<<<<<< HEAD
     .avatar { width: 56px; height: 56px; background: #E6DCF6; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: opacity 0.2s; }
     .avatar:hover { opacity: 0.8; }
     .dropdown-menu { position: absolute; top: 70px; right: 0; width: 273px; background: var(--bg-main); border: 1px solid var(--purple); border-radius: 22px; padding: 29px 0; display: none; flex-direction: column; z-index: 100; box-shadow: 0 10px 30px rgba(115, 96, 249, 0.15); }
@@ -29,38 +40,122 @@
     .dropdown-link { font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 400; color: var(--purple); text-decoration: none; padding: 9px 45px; transition: background 0.2s; }
     .dropdown-link:hover { background: rgba(115, 96, 249, 0.05); }
     .dropdown-divider { height: 1px; background: var(--purple); opacity: 0.2; margin: 20px 45px; }
+=======
+    .avatar { width: 56px; height: 56px; background: var(--purple-field); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: opacity 0.2s; }
+    .avatar:hover { opacity: 0.8; }
+    .dropdown-menu { position: absolute; top: 70px; right: 0; width: 340px; background: var(--bg-main); border: 1px solid var(--purple); border-radius: 22px; padding: 32px 0; display: none; flex-direction: column; z-index: 100; box-shadow: 0 10px 30px rgba(115,96,249,.15); }
+    .dropdown-menu.show { display: flex; }
+    .dropdown-link { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 400; color: var(--purple); text-decoration: none; padding: 12px 40px; transition: background 0.2s; white-space: nowrap; }
+    .dropdown-link:hover { background: rgba(115,96,249,.05); }
+    .dropdown-divider { height: 1px; background: var(--purple); opacity: 0.2; margin: 20px 40px; }
+>>>>>>> bf98a69 (изменения у студента)
     .main-content { padding: 40px 0 80px; flex: 1; }
     .greeting-title { font-family: 'Unbounded', sans-serif; font-size: 36px; font-weight: 400; margin-bottom: 16px; }
     .greeting-subtitle { font-size: 32px; font-weight: 500; margin-bottom: 24px; }
     .timer-card { background: var(--purple-light); border-radius: 42px; padding: 32px 24px 40px; margin-bottom: 24px; display: flex; flex-direction: column; align-items: center; gap: 24px; min-height: 243px; justify-content: center; }
+<<<<<<< HEAD
     .timer-header { font-size: 24px; font-weight: 500; align-self: flex-start; display: none; }
+=======
+    .timer-header { font-size: 24px; font-weight: 500; align-self: flex-start; }
+>>>>>>> bf98a69 (изменения у студента)
     .timer-digits { display: flex; gap: 32px; justify-content: center; }
     .timer-unit { display: flex; flex-direction: column; align-items: center; gap: 16px; }
     .timer-square { background: var(--bg-main); border-radius: 20px; width: 200px; height: 139px; display: flex; align-items: center; justify-content: center; }
     .timer-number { font-family: 'Unbounded', sans-serif; font-size: 96px; font-weight: 500; line-height: 1; color: var(--text-dark); }
     .timer-label { font-size: 24px; font-weight: 500; color: var(--text-dark); min-width: 120px; text-align: center; }
+<<<<<<< HEAD
     .timer-days { font-family: 'Unbounded', sans-serif; font-size: 44px; font-weight: 500; color: var(--text-dark); text-align: center; }
     .timer-date { font-size: 20px; font-weight: 600; color: var(--purple); text-align: center; margin-top: 10px; }
     .timer-empty { text-align: center; color: #847BC5; font-size: 20px; line-height: 1.6; padding: 10px 0; }
     .timer-actions { display: flex; gap: 20px; justify-content: center; margin-bottom: 48px; display: none; }
     .btn { font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 500; border: none; border-radius: 15px; padding: 0 32px; height: 53px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: opacity 0.2s; width: 329px; }
+=======
+    .timer-empty { text-align: center; color: #847BC5; font-size: 20px; line-height: 1.6; padding: 10px 0; }
+    .timer-empty a { color: var(--purple); font-weight: 600; text-decoration: none; }
+    .timer-empty a:hover { text-decoration: underline; }
+    .timer-days { font-family: 'Unbounded', sans-serif; font-size: 44px; font-weight: 500; color: var(--text-dark); text-align: center; }
+    .timer-date { font-size: 20px; font-weight: 600; color: var(--purple); text-align: center; margin-top: 10px; }
+    .timer-actions { display: flex; gap: 20px; justify-content: center; margin-bottom: 48px; }
+    .btn { font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 500; border: none; border-radius: 15px; padding: 0 32px; height: 53px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: opacity 0.2s; width: 329px; text-decoration: none; }
+>>>>>>> bf98a69 (изменения у студента)
     .btn:hover { opacity: 0.85; }
     .btn-outline { background: var(--green); color: var(--purple); }
     .btn-filled { background: var(--purple); color: var(--green); }
     .action-grid { display: grid; grid-template-columns: 254px 1fr 254px; gap: 24px; margin-bottom: 80px; height: 596px; }
     .grid-col { display: flex; flex-direction: column; gap: 24px; height: 100%; }
+<<<<<<< HEAD
     .action-card { display: flex; align-items: center; justify-content: center; border-radius: 34px; text-decoration: none; flex: 1; transition: transform 0.15s; }
+=======
+    .action-card { display: flex; align-items: center; justify-content: center; border-radius: 34px; text-decoration: none; flex: 1; transition: transform 0.15s; cursor: pointer; border: none; }
+>>>>>>> bf98a69 (изменения у студента)
     .action-card:hover { transform: translateY(-2px); }
     .action-card svg { width: 120px; height: 120px; stroke: var(--bg-main); stroke-width: 1.5; }
     .bg-green { background: var(--green); }
     .bg-purple { background: var(--purple-card); }
+<<<<<<< HEAD
     .action-main { height: 100%; background: var(--green); border-radius: 34px; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 0.15s; }
     .action-main svg { width: 200px; height: 200px; stroke: var(--bg-main); stroke-width: 1.5; }
+=======
+    .action-main { height: 100%; background: var(--green); border-radius: 34px; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: transform 0.15s; cursor: pointer; border: none; }
+    .action-main svg { width: 200px; height: 200px; stroke: var(--bg-main); stroke-width: 1.5; }
+    .action-main:hover { transform: translateY(-2px); }
+>>>>>>> bf98a69 (изменения у студента)
     .stats-title { font-family: 'Unbounded', sans-serif; font-size: 36px; font-weight: 400; margin-bottom: 32px; }
     .stats-card { background: var(--green); border-radius: 42px; padding: 60px 40px; display: flex; justify-content: space-around; align-items: center; text-align: center; }
     .stat-item { display: flex; flex-direction: column; align-items: center; gap: 16px; }
     .stat-value { font-family: 'Unbounded', sans-serif; font-size: 100px; font-weight: 500; color: var(--purple); line-height: 1; }
     .stat-label { font-family: 'Unbounded', sans-serif; font-size: 36px; font-weight: 500; color: var(--purple); }
+<<<<<<< HEAD
+=======
+    .app-modal-overlay { position: fixed; inset: 0; background: rgba(17,17,17,.45); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
+    .app-modal-overlay.show { display: flex; }
+    .app-modal { background: var(--bg-main); border: 1px solid var(--purple); border-radius: 26px; width: 900px; max-width: 100%; max-height: 90vh; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 20px 60px rgba(115,96,249,.25); animation: mIn .25s ease-out; }
+    @keyframes mIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+    .app-modal-head { display: flex; justify-content: space-between; align-items: center; padding: 24px 30px; border-bottom: 1px solid rgba(115,96,249,.15); }
+    .app-modal-title { font-family: 'Unbounded', sans-serif; font-size: 22px; font-weight: 500; color: var(--purple); }
+    .app-modal-close { width: 40px; height: 40px; border-radius: 12px; background: var(--purple-field); border: none; color: var(--purple); font-size: 20px; cursor: pointer; transition: .2s; }
+    .app-modal-close:hover { background: var(--purple); color: var(--green); transform: rotate(90deg); }
+    .app-modal-body { padding: 24px 30px; overflow-y: auto; flex: 1; }
+    .empty-placeholder { text-align: center; padding: 60px 20px; color: #847BC5; }
+    .empty-placeholder h3 { font-family: 'Unbounded', sans-serif; font-size: 22px; color: var(--purple); margin-bottom: 16px; }
+    .empty-placeholder p { font-size: 16px; margin-bottom: 24px; line-height: 1.5; }
+    .empty-placeholder .btn { width: auto; padding: 0 32px; margin: 0 auto; }
+    .chat-window { display: flex; flex-direction: column; background: #fff; border-radius: 16px; border: 1px solid rgba(115,96,249,.15); overflow: hidden; height: 460px; }
+    .chat-messages { flex: 1; padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 75%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.4; }
+    .msg.in { background: var(--purple-field); align-self: flex-start; }
+    .msg.out { background: var(--green); color: var(--purple); align-self: flex-end; }
+    .chat-input-row { display: flex; gap: 10px; padding: 14px; border-top: 1px solid rgba(115,96,249,.15); }
+    .chat-input-row input { flex: 1; height: 46px; border: none; border-radius: 12px; background: var(--purple-field); padding: 0 16px; font-family: 'Inter', sans-serif; font-size: 15px; outline: none; }
+    .chat-send { height: 46px; padding: 0 22px; border: none; border-radius: 12px; background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 14px; cursor: pointer; }
+    .chat-send:hover { opacity: .85; }
+    .mat-list { display: flex; flex-direction: column; gap: 10px; }
+    .mat-item { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid rgba(115,96,249,.15); border-radius: 12px; padding: 14px 16px; gap: 12px; flex-wrap: wrap; }
+    .mat-item-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .mat-item-name { font-weight: 600; font-size: 14px; word-break: break-word; }
+    .mat-item-tag { font-size: 11px; font-weight: 600; text-transform: uppercase; padding: 3px 10px; border-radius: 8px; background: var(--purple-light); color: var(--purple); white-space: nowrap; }
+    .mat-empty { color: #847BC5; font-style: italic; font-size: 14px; padding: 20px 0; text-align: center; }
+    .mat-download { height: 38px; padding: 0 16px; border: none; border-radius: 10px; background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 12px; cursor: pointer; }
+    .mat-download:hover { opacity: .85; }
+    .done-list { display: flex; flex-direction: column; gap: 12px; }
+    .done-item { background: #fff; border: 1px solid rgba(115,96,249,.15); border-radius: 14px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .done-info { flex: 1; min-width: 200px; }
+    .done-student { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 500; }
+    .done-orig { font-size: 13px; color: #666; margin-top: 4px; }
+    .done-status { font-family: 'Unbounded', sans-serif; font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 20px; white-space: nowrap; }
+    .ds-new { background: var(--green); color: var(--purple); }
+    .ds-checked { background: var(--purple-field); color: var(--purple); }
+    .done-open { height: 42px; padding: 0 18px; border: none; border-radius: 12px; background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 13px; cursor: pointer; }
+    .done-open:hover { opacity: .85; }
+    .doc-editor { display: none; flex-direction: column; gap: 14px; }
+    .doc-editor.show { display: flex; }
+    .doc-editor textarea { width: 100%; min-height: 220px; border: 1px solid rgba(115,96,249,.2); border-radius: 14px; background: #fff; padding: 18px; font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; outline: none; resize: vertical; }
+    .doc-filename { font-family: 'Unbounded', sans-serif; font-size: 14px; color: var(--purple); background: var(--purple-light); padding: 10px 16px; border-radius: 10px; word-break: break-all; }
+    .doc-actions { display: flex; gap: 12px; }
+    .doc-btn { height: 44px; padding: 0 22px; border: none; border-radius: 12px; font-family: 'Unbounded', sans-serif; font-size: 14px; cursor: pointer; }
+    .doc-btn.secondary { background: var(--purple-field); color: var(--purple); }
+    .doc-btn:hover { opacity: .85; }
+>>>>>>> bf98a69 (изменения у студента)
     .footer { background: var(--purple-card); padding: 40px 0; margin-top: auto; }
     .footer-container { display: flex; flex-direction: column; align-items: flex-start; }
     .footer-logo { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-bottom: 24px; }
@@ -68,8 +163,35 @@
     .footer-link { font-family: 'Inter', sans-serif; font-size: 20px; font-weight: 500; color: var(--purple); text-decoration: none; transition: opacity 0.2s; }
     .footer-link:hover { opacity: 0.7; }
     .footer-copy { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 500; color: var(--purple); align-self: flex-end; }
+<<<<<<< HEAD
     @media (max-width: 1024px) { .action-grid { height: auto; grid-template-columns: 1fr; } .grid-col { flex-direction: row; height: 250px; } .action-main { height: 300px; } .action-card svg, .action-main svg { width: 100px; height: 100px; } .stats-card { flex-direction: column; gap: 40px; } }
     @media (max-width: 768px) { .header-nav { display: none; } .timer-digits { flex-direction: column; } .timer-square { width: 100%; } .timer-actions { flex-direction: column; align-items: center; } .btn { width: 100%; } .stat-value { font-size: 64px; } .stat-label { font-size: 24px; } .footer-link { font-size: 18px; } .greeting-subtitle { font-size: 24px; } .greeting-title { font-size: 28px; } .footer-copy { align-self: center; margin-top: 20px; } }
+=======
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 15px; padding: 16px 28px; border-radius: 16px; box-shadow: 0 10px 30px rgba(115,96,249,.3); opacity: 0; pointer-events: none; transition: .3s; z-index: 2000; max-width: 90%; text-align: center; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (max-width: 1024px) {
+      .action-grid { height: auto; grid-template-columns: 1fr; }
+      .grid-col { flex-direction: row; height: 250px; }
+      .action-main { height: 300px; }
+      .action-card svg, .action-main svg { width: 100px; height: 100px; }
+      .stats-card { flex-direction: column; gap: 40px; }
+    }
+    @media (max-width: 768px) {
+      .header-nav { display: none; }
+      .timer-digits { flex-direction: column; }
+      .timer-square { width: 100%; }
+      .timer-actions { flex-direction: column; align-items: center; }
+      .btn { width: 100%; }
+      .stat-value { font-size: 64px; }
+      .stat-label { font-size: 24px; }
+      .footer-link { font-size: 18px; }
+      .greeting-subtitle { font-size: 24px; }
+      .greeting-title { font-size: 28px; }
+      .footer-copy { align-self: center; margin-top: 20px; }
+      .dropdown-menu { width: 280px; }
+      .dropdown-link { font-size: 14px; padding: 10px 30px; }
+    }
+>>>>>>> bf98a69 (изменения у студента)
   </style>
 </head>
 <body>
@@ -79,10 +201,10 @@
       <a href="student_dashboard.html" class="logo"><span class="logo-text">TUTOR<br>SPACE</span></a>
       <nav class="header-nav">
         <a href="student_dashboard.html" class="nav-link active">Главная</a>
-        <a href="#" class="nav-link">Занятия</a>
-        <a href="#" class="nav-link">Календарь</a>
-        <a href="#" class="nav-link">Задания</a>
-        <a href="#" class="nav-link">Библиотека</a>
+        <a href="student_lessons.html" class="nav-link">Занятия</a>
+        <a href="studentschedule.html" class="nav-link">Календарь</a>
+        <a href="#" class="nav-link" onclick="openDone(); return false;">Задания</a>
+        <a href="#" class="nav-link" onclick="openMaterials(); return false;">Библиотека</a>
       </nav>
       <div class="header-profile">
         <div class="avatar" onclick="toggleMenu(event)">
@@ -93,6 +215,7 @@
         </div>
         <div class="dropdown-menu" id="profileMenu">
           <a href="studentprofil.html" class="dropdown-link">Мой профиль</a>
+<<<<<<< HEAD
           <a href="#" class="dropdown-link">Преподаватели</a>
           <a href="#" class="dropdown-link">Тариф и оплата</a>
           <a href="#" class="dropdown-link">Материалы</a>
@@ -100,6 +223,15 @@
           <div class="dropdown-divider"></div>
           <a href="#" class="dropdown-link">Помощь и поддержка</a>
           <a href="#" class="dropdown-link" id="logoutBtn">Выйти</a>
+=======
+          <a href="studentprofil.html#teachers" class="dropdown-link">Преподаватели</a>
+          <a href="#" class="dropdown-link" onclick="event.preventDefault(); showToast('Раздел «Тариф и оплата» скоро появится')">Тариф и оплата</a>
+          <a href="#" class="dropdown-link" onclick="event.preventDefault(); openMaterials();">Материалы</a>
+          <a href="#" class="dropdown-link" onclick="event.preventDefault(); showToast('Ссылка скопирована! Отправьте её другу')">Пригласить друга</a>
+          <div class="dropdown-divider"></div>
+          <a href="#" class="dropdown-link" onclick="event.preventDefault(); showToast('Мы на связи 24/7 💬')">Помощь и поддержка</a>
+          <a href="#" class="dropdown-link" onclick="event.preventDefault(); showToast('Выход из аккаунта…')">Выйти</a>
+>>>>>>> bf98a69 (изменения у студента)
         </div>
       </div>
     </div>
@@ -107,6 +239,7 @@
 
   <main class="main-content">
     <div class="container">
+<<<<<<< HEAD
       <h1 class="greeting-title">Привет, <span id="greetingName">ученик</span></h1>
       <p class="greeting-subtitle">Ближайшие события</p>
 
@@ -118,11 +251,21 @@
       <div class="timer-actions" id="timerActions">
         <button class="btn btn-outline" onclick="alert('В разработке')">Отменить занятие</button>
         <button class="btn btn-filled" onclick="alert('В разработке')">Подключиться</button>
+=======
+      <h1 class="greeting-title">Привет, <span id="greetingName">ученик</span>!</h1>
+      <p class="greeting-subtitle">Ближайшие события</p>
+
+      <div class="timer-card" id="timerCard">
+        <div class="timer-header" id="timerHeader" style="display:none;"></div>
+        <div id="timerBody" style="width:100%;"></div>
+>>>>>>> bf98a69 (изменения у студента)
       </div>
+      <div class="timer-actions" id="timerActions"></div>
 
       <!-- Блоки действий оставляем как есть (ссылки на будущие страницы) -->
       <div class="action-grid">
         <div class="grid-col">
+<<<<<<< HEAD
           <a href="#" class="action-card bg-green">
             <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path><circle cx="8" cy="11" r="1.5" fill="#FFF1EB" stroke="none"></circle><circle cx="12" cy="11" r="1.5" fill="#FFF1EB" stroke="none"></circle><circle cx="16" cy="11" r="1.5" fill="#FFF1EB" stroke="none"></circle></svg>
           </a>
@@ -140,11 +283,59 @@
           <a href="#" class="action-card bg-green">
             <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><polyline points="9 11 12 14 22 4"></polyline></svg>
           </a>
+=======
+          <button class="action-card bg-green" onclick="openChat()" title="Чат с преподавателем">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              <circle cx="8" cy="11" r="1.5" fill="#FFF1EB" stroke="none"></circle>
+              <circle cx="12" cy="11" r="1.5" fill="#FFF1EB" stroke="none"></circle>
+              <circle cx="16" cy="11" r="1.5" fill="#FFF1EB" stroke="none"></circle>
+            </svg>
+          </button>
+          <button class="action-card bg-purple" onclick="goToTeachers()" title="Найти преподавателя">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="8.5" cy="7" r="4"></circle>
+              <line x1="20" y1="8" x2="20" y2="14"></line>
+              <line x1="23" y1="11" x2="17" y2="11"></line>
+            </svg>
+          </button>
+        </div>
+
+        <button class="action-main" onclick="goToSchedule()" title="Расписание">
+          <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <line x1="12" y1="14" x2="12" y2="18"></line>
+            <line x1="10" y1="16" x2="14" y2="16"></line>
+          </svg>
+        </button>
+
+        <div class="grid-col">
+          <button class="action-card bg-purple" onclick="openMaterials()" title="Материалы и задания">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"></path>
+              <path d="M14 2v4a2 2 0 0 0 2 2h4"></path>
+              <rect x="2" y="13" width="12" height="10" rx="2"></rect>
+              <line x1="8" y1="16" x2="8" y2="20"></line>
+              <line x1="6" y1="18" x2="10" y2="18"></line>
+            </svg>
+          </button>
+          <button class="action-card bg-green" onclick="openDone()" title="Сданные работы">
+            <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <polyline points="9 11 12 14 22 4"></polyline>
+            </svg>
+          </button>
+>>>>>>> bf98a69 (изменения у студента)
         </div>
       </div>
 
       <h2 class="stats-title">Краткая статистика</h2>
       <div class="stats-card">
+<<<<<<< HEAD
         <div class="stat-item">
           <span class="stat-value" id="statLessons">0</span>
           <span class="stat-label">занятий</span>
@@ -157,9 +348,47 @@
           <span class="stat-value" id="statGrade">0</span>
           <span class="stat-label">балл</span>
         </div>
+=======
+        <div class="stat-item"><span class="stat-value" id="statLessons">0</span><span class="stat-label">занятий</span></div>
+        <div class="stat-item"><span class="stat-value" id="statWorks">0</span><span class="stat-label">работ</span></div>
+        <div class="stat-item"><span class="stat-value" id="statScore">0</span><span class="stat-label">балл</span></div>
+>>>>>>> bf98a69 (изменения у студента)
       </div>
     </div>
   </main>
+
+  <div class="app-modal-overlay" id="chatModal">
+    <div class="app-modal">
+      <div class="app-modal-head"><div class="app-modal-title" id="chatTitle">Чат</div><button class="app-modal-close" onclick="closeModal('chatModal')">✕</button></div>
+      <div class="app-modal-body" id="chatBody"></div>
+    </div>
+  </div>
+
+  <div class="app-modal-overlay" id="matModal">
+    <div class="app-modal">
+      <div class="app-modal-head"><div class="app-modal-title">Мои материалы</div><button class="app-modal-close" onclick="closeModal('matModal')">✕</button></div>
+      <div class="app-modal-body" id="matBody"></div>
+    </div>
+  </div>
+
+  <div class="app-modal-overlay" id="doneModal">
+    <div class="app-modal">
+      <div class="app-modal-head"><div class="app-modal-title">Мои сданные работы</div><button class="app-modal-close" onclick="closeModal('doneModal')">✕</button></div>
+      <div class="app-modal-body">
+        <div class="done-list" id="doneList"></div>
+        <div class="doc-editor" id="docEditor">
+          <h3 style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:500;" id="docTitle">Работа</h3>
+          <div class="doc-filename" id="docFilename"></div>
+          <textarea id="docContent" readonly></textarea>
+          <div class="doc-actions">
+            <button class="doc-btn secondary" onclick="closeDoc()">Назад к списку</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
 
   <footer class="footer">
     <div class="container footer-container">
@@ -167,13 +396,14 @@
       <nav class="footer-nav">
         <a href="#" class="footer-link">Помощь</a>
         <a href="#" class="footer-link">Поддержка</a>
-        <a href="#" class="footer-link">Настройки аккаунта</a>
+        <a href="studentprofil.html" class="footer-link">Настройки аккаунта</a>
       </nav>
       <p class="footer-copy">© 2026 TutorSpace. Все права защищены.</p>
     </div>
   </footer>
 
   <script>
+<<<<<<< HEAD
     const token = localStorage.getItem('token');
     const role = localStorage.getItem('role');
     const userName = localStorage.getItem('user_name');
@@ -273,6 +503,329 @@
     }
 
     document.addEventListener('DOMContentLoaded', loadStudentDashboard);
+=======
+    const MY_TEACHERS_KEY = 'myTeachersList';
+    const MY_SCHEDULE_KEY = 'studentMySchedule';
+    const LIBRARY_KEY = 'tutorLibrary';
+    const STUDENT_PROFILE_KEY = 'studentProfileData';
+
+    const teacherDatabase = [
+      { id: 1, name: "Иванов Иван Иванович", nick: "@ivan_math", city: "Москва", timezone: "МСК (UTC+3)", experience: "7 лет", basePrice: 1500, subjects: [{ name: "Математика", sub: "Алгебра и Геометрия" }, { name: "Физика" }], packages: [{ name: "Старт", count: 4, price: 5600, conditions: "Индивидуально", subjects: [{ name: "Математика" }] }, { name: "Стандарт", count: 8, price: 10400, conditions: "Индивидуально + проверка ДЗ", subjects: [{ name: "Математика" }, { name: "Физика" }] }] },
+      { id: 2, name: "Петрова Анна Сергеевна", nick: "@anna_rus", city: "Санкт-Петербург", timezone: "МСК (UTC+3)", experience: "5 лет", basePrice: 1200, subjects: [{ name: "Русский язык" }, { name: "Литература" }], packages: [{ name: "Базовый", count: 4, price: 4400, conditions: "Индивидуально", subjects: [{ name: "Русский язык" }] }, { name: "Подготовка к ОГЭ", count: 8, price: 8000, conditions: "Индивидуально + пробники", subjects: [{ name: "Русский язык" }, { name: "Литература" }] }] },
+      { id: 3, name: "Сидоров Дмитрий Олегович", nick: "@dmitry_code", city: "Казань", timezone: "МСК (UTC+3)", experience: "4 года", basePrice: 1800, subjects: [{ name: "Информатика", sub: "Python и C++" }], packages: [{ name: "Введение в IT", count: 4, price: 6800, conditions: "Индивидуально", subjects: [{ name: "Информатика" }] }, { name: "Продвинутый", count: 8, price: 12800, conditions: "Индивидуально + проекты", subjects: [{ name: "Информатика" }] }] },
+      { id: 4, name: "Смирнова Елена Викторовна", nick: "@elena_en", city: "Новосибирск", timezone: "Красноярск (UTC+7)", experience: "10 лет", basePrice: 1300, subjects: [{ name: "Английский язык", sub: "Разговорный и грамматика" }], packages: [{ name: "Разговорный клуб", count: 4, price: 4800, conditions: "Мини-группа", subjects: [{ name: "Английский язык" }] }, { name: "Интенсив", count: 8, price: 8800, conditions: "Индивидуально", subjects: [{ name: "Английский язык" }] }] },
+      { id: 5, name: "Кузнецов Максим Андреевич", nick: "@max_science", city: "Екатеринбург", timezone: "Екб (UTC+5)", experience: "6 лет", basePrice: 1600, subjects: [{ name: "Химия" }, { name: "Биология" }], packages: [{ name: "Основа", count: 4, price: 6000, conditions: "Индивидуально", subjects: [{ name: "Химия" }] }, { name: "ЕГЭ Профиль", count: 8, price: 11200, conditions: "Индивидуально + материалы", subjects: [{ name: "Химия" }, { name: "Биология" }] }] },
+      { id: 6, name: "Васильева Ольга Дмитриевна", nick: "@olga_primary", city: "Москва", timezone: "МСК (UTC+3)", experience: "12 лет", basePrice: 1000, subjects: [{ name: "Начальная школа", sub: "Все предметы 1-4 класс" }], packages: [{ name: "Помощь с уроками", count: 4, price: 4000, conditions: "Индивидуально", subjects: [{ name: "Начальная школа" }] }, { name: "Комплекс", count: 8, price: 7200, conditions: "Индивидуально + отчеты", subjects: [{ name: "Начальная школа" }] }] },
+      { id: 7, name: "Попов Артем Игоревич", nick: "@artem_history", city: "Нижний Новгород", timezone: "МСК (UTC+3)", experience: "8 лет", basePrice: 1400, subjects: [{ name: "История" }, { name: "Обществознание" }], packages: [{ name: "Базовый курс", count: 4, price: 5600, conditions: "Индивидуально", subjects: [{ name: "История" }] }, { name: "Подготовка к ЕГЭ", count: 8, price: 10400, conditions: "Индивидуально + материалы", subjects: [{ name: "История" }, { name: "Обществознание" }] }] },
+      { id: 8, name: "Новикова Мария Павловна", nick: "@maria_es", city: "Сочи", timezone: "МСК (UTC+3)", experience: "5 лет", basePrice: 1500, subjects: [{ name: "Испанский язык" }], packages: [{ name: "Старт", count: 4, price: 6000, conditions: "Индивидуально", subjects: [{ name: "Испанский язык" }] }, { name: "Разговорный", count: 8, price: 11200, conditions: "Индивидуально + практика", subjects: [{ name: "Испанский язык" }] }] },
+      { id: 9, name: "Федоров Сергей Владимирович", nick: "@sergey_phys", city: "Самара", timezone: "МСК (UTC+3)", experience: "9 лет", basePrice: 2000, subjects: [{ name: "Физика", sub: "Углубленная и олимпиадная" }], packages: [{ name: "Олимпиадный старт", count: 4, price: 8000, conditions: "Индивидуально", subjects: [{ name: "Физика" }] }, { name: "Полный курс", count: 8, price: 15200, conditions: "Индивидуально + задачи", subjects: [{ name: "Физика" }] }] },
+      { id: 10, name: "Морозова Татьяна Александровна", nick: "@tanya_ege", city: "Ростов-на-Дону", timezone: "МСК (UTC+3)", experience: "11 лет", basePrice: 1700, subjects: [{ name: "Математика", sub: "Профильный ЕГЭ" }], packages: [{ name: "ЕГЭ Старт", count: 4, price: 6800, conditions: "Индивидуально", subjects: [{ name: "Математика" }] }, { name: "ЕГЭ Профиль", count: 8, price: 12800, conditions: "Индивидуально + пробники", subjects: [{ name: "Математика" }] }] }
+    ];
+
+    function getMyTeachers() { try { return JSON.parse(localStorage.getItem(MY_TEACHERS_KEY)) || []; } catch (e) { return []; } }
+    function getTeacherById(id) { return teacherDatabase.find(t => t.id === id) || null; }
+    function getMySchedule() { try { return JSON.parse(localStorage.getItem(MY_SCHEDULE_KEY)) || []; } catch (e) { return []; } }
+
+    function loadStudentName() {
+      let name = 'ученик';
+      try { const d = JSON.parse(localStorage.getItem(STUDENT_PROFILE_KEY)); if (d && d.name && d.name !== 'ФИО') name = d.name; } catch(e) {}
+      const el = document.getElementById('greetingName'); if (el) el.textContent = name;
+      return name;
+    }
+
+    const CONSONANTS = 'бвгджзклмнпрстфхцчшщ';
+    const isCons = ch => CONSONANTS.includes((ch||'').toLowerCase());
+    function surnameGender(sn){ if(/(ова|ева|ёва|ина|ына|ская|цкая|ая|яя)$/i.test(sn))return true; if(/(ов|ев|ёв|ин|ын|ский|цкий)$/i.test(sn))return false; return null; }
+    function nameGender(nm){ return /(а|я)$/i.test(nm); }
+    function declSurname(sn,f){ if(f){ if(/ова$/i.test(sn))return sn.slice(0,-1)+'ой'; if(/ева$/i.test(sn))return sn.slice(0,-1)+'ой'; if(/ёва$/i.test(sn))return sn.slice(0,-1)+'ой'; if(/ина$/i.test(sn))return sn.slice(0,-1)+'ой'; if(/ына$/i.test(sn))return sn.slice(0,-1)+'ой'; if(/ская$/i.test(sn))return sn.slice(0,-2)+'ой'; if(/цкая$/i.test(sn))return sn.slice(0,-2)+'ой'; if(/ая$/i.test(sn))return sn.slice(0,-1)+'ой'; if(/яя$/i.test(sn))return sn.slice(0,-1)+'ей'; if(/а$/i.test(sn))return sn.slice(0,-1)+'ой'; if(/я$/i.test(sn))return sn.slice(0,-1)+'ей'; return sn; } else { if(/ский$/i.test(sn))return sn.slice(0,-2)+'им'; if(/цкий$/i.test(sn))return sn.slice(0,-2)+'им'; if(/ов$/i.test(sn))return sn+'ым'; if(/ев$/i.test(sn))return sn+'ым'; if(/ёв$/i.test(sn))return sn+'ым'; if(/ин$/i.test(sn))return sn+'ым'; if(/ын$/i.test(sn))return sn+'ым'; return sn+'ом'; } }
+    const MASC={ 'Иван':'Иваном','Пётр':'Петром','Петр':'Петром','Лев':'Львом','Илья':'Ильёй','Игорь':'Игорем','Алексей':'Алексеем','Дмитрий':'Дмитрием','Сергей':'Сергеем','Андрей':'Андреем','Михаил':'Михаилом','Николай':'Николаем','Владимир':'Владимиром','Александр':'Александром','Олег':'Олегом','Павел':'Павлом','Роман':'Романом','Максим':'Максимом','Артём':'Артёмом','Кирилл':'Кириллом','Даниил':'Даниилом','Данил':'Данилом','Егор':'Егором','Степан':'Степаном','Георгий':'Георгием','Григорий':'Григорием','Виктор':'Виктором','Константин':'Константином','Антон':'Антоном','Денис':'Денисом','Борис':'Борисом','Марк':'Марком','Юрий':'Юрием' };
+    function declNameMasc(nm){ if(!nm)return ''; if(MASC[nm])return MASC[nm]; if(/ий$/i.test(nm))return nm.slice(0,-2)+'ем'; if(/й$/i.test(nm))return nm.slice(0,-1)+'ем'; if(/ь$/i.test(nm))return nm.slice(0,-1)+'ом'; if(/а$/i.test(nm))return nm.slice(0,-1)+'ой'; if(/я$/i.test(nm))return nm.slice(0,-1)+'ей'; return nm+'ом'; }
+    function declNameFem(nm){ if(!nm)return ''; if(/ия$/i.test(nm))return nm.slice(0,-2)+'ией'; if(/ья$/i.test(nm))return nm.slice(0,-1)+'ей'; if(/я$/i.test(nm))return nm.slice(0,-1)+'ей'; if(/а$/i.test(nm))return nm.slice(0,-1)+'ой'; if(/ь$/i.test(nm))return nm.slice(0,-1)+'ью'; return nm; }
+    function declWordDat(w){ const low=w.toLowerCase(); if(/ий$/i.test(low))return low.slice(0,-2)+'ому'; if(/ый$/i.test(low))return low.slice(0,-2)+'ому'; if(/ой$/i.test(low))return low.slice(0,-2)+'ому'; if(/ия$/i.test(low))return low.slice(0,-2)+'ии'; if(/ие$/i.test(low))return low.slice(0,-2)+'ию'; if(/я$/i.test(low))return low.slice(0,-1)+'е'; if(/а$/i.test(low))return low.slice(0,-1)+'е'; if(/о$/i.test(low))return low.slice(0,-1)+'у'; if(/ь$/i.test(low))return low.slice(0,-1)+'ю'; if(/й$/i.test(low))return low.slice(0,-1)+'ю'; return low+'у'; }
+    function declSubject(subject){ if(!subject) return ''; const i=subject.indexOf(':'); const main=i>=0?subject.slice(0,i).trim():subject.trim(); const rest=i>=0?subject.slice(i):''; return 'по '+main.split(/\s+/).map(declWordDat).join(' ')+rest; }
+    function declName(nm,f){ return f?declNameFem(nm):declNameMasc(nm); }
+    function declFullName(full){ const p=(full||'').trim().split(/\s+/); const sn=p[0]||''; const nm=p[1]||''; let f=surnameGender(sn); if(f===null)f=nameGender(nm); const two=sn.length>1&&isCons(sn[0])&&isCons(sn[1]); const prep=two?'со':'с'; const nd=declName(nm,f); return `${prep} ${declSurname(sn,f)}${nd?' '+nd:''}`; }
+    function decl(n,forms){ const a=Math.abs(n)%100,b=a%10; if(a>10&&a<20)return forms[2]; if(b>1&&b<5)return forms[1]; if(b===1)return forms[0]; return forms[2]; }
+
+    function myLessons() {
+      return getMySchedule().filter(l => l.type === 'lesson');
+    }
+
+    function parseDT(d, t) { if (!d) return null; const x = new Date(`${d}T${t || '00:00'}`); return isNaN(x) ? null : x.getTime(); }
+    function formatDate(d) { if (!d) return ''; const [y, m, dd] = d.split('-'); return `${dd}.${m}.${y}`; }
+    function evDate(e) { return e.date || e.startDate || ''; }
+    function evTime(e) { return e.time || e.startTime || '00:00'; }
+    function evType(e) { return e.type || 'lesson'; }
+
+    let cachedNearest = null, curMode = null;
+
+    function computeNearest() {
+      const now = Date.now();
+      const up = myLessons()
+        .filter(e => e.status !== 'cancelled')
+        .map(e => ({ ...e, dt: parseDT(evDate(e), evTime(e)) }))
+        .filter(e => e.dt && e.dt > now)
+        .sort((a, b) => a.dt - b.dt);
+      return up[0] || null;
+    }
+
+    function buildEventHeader(e) {
+      if (evType(e) === 'personal') return `Напоминание: ${e.title || 'личное дело'}`;
+      let teacherName = 'преподавателем';
+      if (e.teacherId) {
+        const t = getTeacherById(e.teacherId);
+        if (t) teacherName = t.name;
+      }
+      const subj = e.subject || '';
+      const subText = subj ? declSubject(subj) : '';
+      return `Урок${subText ? ' ' + subText : ''} с ${teacherName}`;
+    }
+
+    function digitsMarkup() {
+      return `<div class="timer-digits">
+        <div class="timer-unit"><div class="timer-square"><span class="timer-number" id="hours">00</span></div><span class="timer-label" id="hours-label">часов</span></div>
+        <div class="timer-unit"><div class="timer-square"><span class="timer-number" id="minutes">00</span></div><span class="timer-label" id="minutes-label">минут</span></div>
+        <div class="timer-unit"><div class="timer-square"><span class="timer-number" id="seconds">00</span></div><span class="timer-label" id="seconds-label">секунд</span></div>
+      </div>`;
+    }
+
+    function renderTimer() {
+      const n = computeNearest(); cachedNearest = n;
+      const header = document.getElementById('timerHeader');
+      const body = document.getElementById('timerBody');
+      const actions = document.getElementById('timerActions');
+      if (!n) {
+        curMode = 'empty';
+        header.style.display = 'none';
+        body.innerHTML = '<div class="timer-empty">Пока нет запланированных занятий.<br><a href="studentschedule.html">Посмотреть календарь →</a></div>';
+        actions.innerHTML = ''; actions.style.display = 'none';
+        return;
+      }
+      actions.style.display = 'flex';
+      header.style.display = 'block';
+      header.textContent = buildEventHeader(n);
+      const diff = n.dt - Date.now();
+      if (diff < 24 * 3600 * 1000) {
+        curMode = 'timer';
+        body.innerHTML = digitsMarkup();
+        actions.innerHTML = '<button class="btn btn-outline" onclick="cancelLesson()">Отменить занятие</button><button class="btn btn-filled" onclick="connectLesson()">Подключиться</button>';
+        updateDigits();
+      } else {
+        curMode = 'days';
+        const days = Math.max(1, Math.round(diff / 86400000));
+        body.innerHTML = `<div class="timer-days">Будет через ${days} ${decl(days, ['день','дня','дней'])}</div><div class="timer-date">${formatDate(evDate(n))} · ${evTime(n)}</div>`;
+        actions.innerHTML = '<button class="btn btn-outline" onclick="cancelLesson()">Отменить занятие</button>';
+      }
+    }
+
+    function updateDigits() {
+      if (!cachedNearest) return;
+      let diff = cachedNearest.dt - Date.now();
+      if (diff <= 0) { renderTimer(); return; }
+      const h = Math.floor(diff / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      const H = document.getElementById('hours'), M = document.getElementById('minutes'), S = document.getElementById('seconds');
+      if (H) {
+        H.textContent = h; M.textContent = m < 10 ? '0' + m : m; S.textContent = s < 10 ? '0' + s : s;
+        document.getElementById('hours-label').textContent = decl(h, ['час','часа','часов']);
+        document.getElementById('minutes-label').textContent = decl(m, ['минута','минуты','минут']);
+        document.getElementById('seconds-label').textContent = decl(s, ['секунда','секунды','секунд']);
+      }
+    }
+
+    setInterval(() => {
+      if (curMode === 'timer') {
+        if (!cachedNearest || cachedNearest.dt - Date.now() <= 0) renderTimer();
+        else updateDigits();
+      } else {
+        const n = computeNearest();
+        if (curMode === 'empty' && n) renderTimer();
+        else if (curMode === 'days' && n && (n.dt - Date.now()) < 24 * 3600 * 1000) renderTimer();
+      }
+    }, 1000);
+
+    function cancelLesson() {
+      if (!cachedNearest) return;
+      const schedule = getMySchedule();
+      const it = schedule.find(l => l.id === cachedNearest.id);
+      if (it) { 
+        it.status = 'cancelled'; 
+        localStorage.setItem(MY_SCHEDULE_KEY, JSON.stringify(schedule)); 
+      }
+      renderTimer(); refreshStats();
+      showToast('Занятие отменено, преподаватель уведомлён.');
+    }
+    function connectLesson() { showToast('Подключение к видеосвязи…'); }
+
+    function animateNumber(el, target, dur = 1400) {
+      if (target <= 0) { el.textContent = 0; return; }
+      const st = performance.now();
+      const ease = t => 1 - Math.pow(1 - t, 3);
+      (function tick(now) { const p = Math.min((now - st) / dur, 1); el.textContent = Math.round(target * ease(p)); if (p < 1) requestAnimationFrame(tick); })(st);
+    }
+
+    function refreshStats() {
+      const schedule = getMySchedule();
+      const doneLessons = schedule.filter(e => e.type === 'lesson' && e.status === 'done').length;
+      let works = 0, score = 0;
+      try { 
+        const subs = JSON.parse(localStorage.getItem('studentSubmissions') || '[]'); 
+        works = subs.length; 
+        score = works ? Math.round(subs.reduce((a, s) => a + (s.score || 0), 0) / works) : 0; 
+      } catch(e) {}
+      animateNumber(document.getElementById('statLessons'), doneLessons);
+      animateNumber(document.getElementById('statWorks'), works);
+      animateNumber(document.getElementById('statScore'), score);
+    }
+
+    function goToSchedule() { window.location.href = 'studentschedule.html'; }
+    function goToTeachers() { window.location.href = 'studentprofil.html#teachers'; }
+
+    function openChat(teacherId = null) {
+      const myTeachers = getMyTeachers();
+      const body = document.getElementById('chatBody');
+      const titleEl = document.getElementById('chatTitle');
+
+      if (myTeachers.length === 0) {
+        titleEl.textContent = 'Чат';
+        body.innerHTML = `<div class="empty-placeholder"><h3>У вас пока нет преподавателей</h3><p>Найдите подходящего репетитора, чтобы начать обучение и общаться в чате.</p><button class="btn btn-filled" onclick="goToTeachers(); closeModal('chatModal');">Найти преподавателя</button></div>`;
+        document.getElementById('chatModal').classList.add('show');
+        return;
+      }
+
+      if (myTeachers.length > 1 && !teacherId) {
+        titleEl.textContent = 'Выберите преподавателя';
+        let html = '<div class="mat-list">';
+        myTeachers.forEach(entry => {
+          const t = getTeacherById(entry.teacherId);
+          if (t) {
+            const subjectsText = t.subjects.map(s => s.name).join(', ');
+            html += `<div class="mat-item" style="cursor:pointer; transition: transform 0.15s;" onmouseover="this.style.transform='translateX(4px)'" onmouseout="this.style.transform='none'" onclick="openChat(${t.id})">
+              <div class="mat-item-left">
+                <span class="mat-item-name">${escapeHtml(t.name)}</span>
+                <span class="mat-item-tag">${escapeHtml(subjectsText)}</span>
+              </div>
+              <button class="mat-download">Написать</button>
+            </div>`;
+          }
+        });
+        html += '</div>';
+        body.innerHTML = html;
+        document.getElementById('chatModal').classList.add('show');
+        return;
+      }
+
+      const targetId = teacherId || myTeachers[0].teacherId;
+      const teacher = getTeacherById(targetId);
+      if (!teacher) return;
+
+      titleEl.textContent = `Чат с ${teacher.name}`;
+      const chatKey = `chat_teacher_${targetId}`;
+      const msgs = loadChat(chatKey);
+
+      body.innerHTML = `
+        <div class="chat-window">
+          <div class="chat-messages" id="chatMessages">
+            ${msgs.length ? msgs.map(m => `<div class="msg ${m.in ? 'in' : 'out'}">${escapeHtml(m.t)}</div>`).join('') : '<div class="mat-empty">Нет сообщений. Напишите преподавателю первым.</div>'}
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="Сообщение ${escapeHtml(teacher.name.split(' ')[0])}..." onkeydown="if(event.key==='Enter')sendChat(${targetId})">
+            <button class="chat-send" onclick="sendChat(${targetId})">Отправить</button>
+          </div>
+        </div>`;
+      
+      document.getElementById('chatModal').classList.add('show');
+      setTimeout(() => {
+        const box = document.getElementById('chatMessages');
+        if (box) box.scrollTop = box.scrollHeight;
+      }, 50);
+    }
+
+    function loadChat(key) { try { return JSON.parse(localStorage.getItem(key)) || []; } catch(e) { return []; } }
+    function saveChat(key, arr) { localStorage.setItem(key, JSON.stringify(arr)); }
+
+    function sendChat(teacherId) {
+      const inp = document.getElementById('chatInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      
+      const chatKey = `chat_teacher_${teacherId}`;
+      const msgs = loadChat(chatKey);
+      msgs.push({ in: false, t: txt, time: Date.now() });
+      saveChat(chatKey, msgs);
+      inp.value = '';
+      openChat(teacherId);
+
+      setTimeout(() => {
+        const currentMsgs = loadChat(chatKey);
+        const teacher = getTeacherById(teacherId);
+        const firstName = teacher ? teacher.name.split(' ')[0] : 'Преподаватель';
+        const replies = [
+          `Здравствуйте! Я получил ваше сообщение. ${firstName} скоро ответит подробнее.`,
+          `Отличный вопрос! Давайте обсудим это на ближайшем занятии.`,
+          `Спасибо за обращение! Я проверю расписание и напишу вам в ближайшее время.`,
+          `Добрый день! Да, конечно, мы можем это сделать.`
+        ];
+        const randomReply = replies[Math.floor(Math.random() * replies.length)];
+        currentMsgs.push({ in: true, t: randomReply, time: Date.now() });
+        saveChat(chatKey, currentMsgs);
+        if (document.getElementById('chatModal').classList.contains('show')) openChat(teacherId);
+      }, 1500);
+    }
+
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+
+    function openMaterials() {
+      const myId = 'current_student';
+      const lib = loadLibrary().filter(f => !f.isPrivate && (f.sharedWithAll || (f.sharedWith || []).includes(myId)));
+      const body = document.getElementById('matBody');
+      if (!lib.length) { body.innerHTML = '<div class="mat-empty">Пока нет доступных материалов.<br>Преподаватель откроет доступ из Библиотеки.</div>'; }
+      else { body.innerHTML = `<div class="mat-list">${lib.map(f => `<div class="mat-item"><div class="mat-item-left"><span class="mat-item-name">${escapeHtml(f.name)}</span><span class="mat-item-tag">${f.sharedWithAll ? 'для всех' : 'для меня'}</span></div><button class="mat-download" onclick="downloadLibFile(${f.id})">Скачать</button></div>`).join('')}</div>`; }
+      document.getElementById('matModal').classList.add('show');
+    }
+    function downloadLibFile(id) { const f = loadLibrary().find(x => x.id === id); if (!f || !f.data) { showToast('Файл недоступен'); return; } const a = document.createElement('a'); a.href = f.data; a.download = f.name; a.click(); }
+    function loadLibrary() { try { return JSON.parse(localStorage.getItem(LIBRARY_KEY)) || []; } catch(e) { return []; } }
+
+    function openDone() {
+      let subs = []; try { subs = JSON.parse(localStorage.getItem('studentSubmissions') || '[]'); } catch(e) {}
+      const list = document.getElementById('doneList');
+      if (!subs.length) { list.innerHTML = '<div class="mat-empty">Вы ещё не сдавали работы.</div>'; }
+      else { list.innerHTML = subs.map((s, i) => `<div class="done-item"><div class="done-info"><div class="done-student">${escapeHtml(s.title || 'Работа')}</div><div class="done-orig">${escapeHtml(s.subject || '')} · ${escapeHtml(s.date || '')}</div></div><span class="done-status ${s.status === 'checked' ? 'ds-checked' : 'ds-new'}">${s.status === 'checked' ? 'Проверено' : 'На проверке'}</span><button class="done-open" onclick="openDoc(${i})">Открыть</button></div>`).join(''); }
+      document.getElementById('docEditor').classList.remove('show');
+      document.getElementById('doneList').style.display = 'flex';
+      document.getElementById('doneModal').classList.add('show');
+    }
+    function openDoc(i) {
+      let subs = []; try { subs = JSON.parse(localStorage.getItem('studentSubmissions') || '[]'); } catch(e) {}
+      const s = subs[i]; if (!s) return;
+      document.getElementById('docTitle').textContent = s.title || 'Работа';
+      document.getElementById('docFilename').textContent = s.filename || '';
+      document.getElementById('docContent').value = s.content || '';
+      document.getElementById('doneList').style.display = 'none';
+      document.getElementById('docEditor').classList.add('show');
+    }
+    function closeDoc() { document.getElementById('docEditor').classList.remove('show'); document.getElementById('doneList').style.display = 'flex'; }
+
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+    document.querySelectorAll('.app-modal-overlay').forEach(ov => ov.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('show'); }));
+
+    let toastTimer;
+    function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600); }
+    function toggleMenu(e) { e.stopPropagation(); document.getElementById('profileMenu').classList.toggle('show'); }
+    window.onclick = function(e) { const m = document.getElementById('profileMenu'); if (m.classList.contains('show')) m.classList.remove('show'); };
+    document.querySelectorAll('.dropdown-link').forEach(link => { link.addEventListener('click', () => { document.getElementById('profileMenu').classList.remove('show'); }); });
+
+    // === СИНХРОНИЗАЦИЯ МЕЖДУ ВКЛАДКАМИ ===
+    window.addEventListener('storage', e => { 
+      if (e.key === MY_SCHEDULE_KEY || e.key === MY_TEACHERS_KEY || e.key === LIBRARY_KEY || e.key === STUDENT_PROFILE_KEY) { 
+        refreshStats(); 
+        renderTimer(); 
+      } 
+    });
+    
+    document.addEventListener('DOMContentLoaded', () => { loadStudentName(); refreshStats(); renderTimer(); });
+>>>>>>> bf98a69 (изменения у студента)
   </script>
 </body>
 </html>
