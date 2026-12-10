@@ -8,26 +8,21 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    :root { --bg-main: #FFF1EB; --purple: #7360F9; --purple-card: #CDC3FA; --purple-field: #E6DCF6; --purple-light: #EAE5FF; --green: #B9D440; --text-dark: #111111; --red: #D44040; }
+    :root { --bg-main: #FFF1EB; --purple: #7360F9; --purple-card: #CDC3FA; --purple-field: #E6DCF6; --green: #B9D440; --text-dark: #111111; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background-color: var(--bg-main); font-family: 'Inter', sans-serif; color: var(--text-dark); -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; min-height: 100vh; }
     .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; width: 100%; }
     
-    .header { padding: 24px 0; } 
-    .header-container { display: flex; justify-content: space-between; align-items: center; }
-    .logo { text-decoration: none; } 
-    .logo-text { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 600; color: var(--purple); line-height: 1.1; text-transform: uppercase; }
-    .header-nav { display: flex; gap: 40px; } 
-    .nav-link { font-family: 'Unbounded', sans-serif; font-size: 14px; color: var(--text-dark); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+    /* Header & Footer styles omitted for brevity, they remain the same */
+    .header { padding: 24px 0; } .header-container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { text-decoration: none; } .logo-text { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 600; color: var(--purple); line-height: 1.1; text-transform: uppercase; }
+    .header-nav { display: flex; gap: 40px; } .nav-link { font-family: 'Unbounded', sans-serif; font-size: 14px; color: var(--text-dark); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
     .nav-link:hover, .nav-link.active { color: var(--purple); }
-    .header-profile { position: relative; } 
-    .avatar { width: 56px; height: 56px; background: var(--purple-field); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; }
+    .header-profile { position: relative; } .avatar { width: 56px; height: 56px; background: var(--purple-field); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
     .dropdown-menu { position: absolute; top: 70px; right: 0; width: 340px; background: var(--bg-main); border: 1px solid var(--purple); border-radius: 22px; padding: 32px 0; display: none; flex-direction: column; z-index: 100; box-shadow: 0 10px 30px rgba(115, 96, 249, 0.15); }
-    .dropdown-menu.show { display: flex; } 
-    .dropdown-link { font-family: 'Unbounded', sans-serif; font-size: 16px; color: var(--purple); text-decoration: none; padding: 12px 40px; transition: background 0.2s; cursor: pointer; }
-    .dropdown-link:hover { background: rgba(115, 96, 249, 0.05); } 
-    .dropdown-divider { height: 1px; background: var(--purple); opacity: 0.2; margin: 20px 40px; }
+    .dropdown-menu.show { display: flex; } .dropdown-link { font-family: 'Unbounded', sans-serif; font-size: 16px; color: var(--purple); text-decoration: none; padding: 12px 40px; transition: background 0.2s; }
+    .dropdown-link:hover { background: rgba(115, 96, 249, 0.05); } .dropdown-divider { height: 1px; background: var(--purple); opacity: 0.2; margin: 20px 40px; }
 
     .main-content { padding: 40px 0 80px; flex: 1; }
     .page-title { font-family: 'Unbounded', sans-serif; font-size: 36px; font-weight: 500; margin-bottom: 30px; }
@@ -45,6 +40,7 @@
     .data-row { display: flex; flex-direction: column; gap: 8px; }
     .data-label { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 500; color: var(--text-dark); }
     
+    /* Стили для инпутов и селектов */
     .custom-input, .custom-select { width: 100%; height: 53px; background: var(--purple-field); border-radius: 15px; border: none; padding: 0 24px; font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500; color: #333; outline: none; transition: box-shadow 0.2s; }
     .custom-input:focus, .custom-select:focus { box-shadow: 0 0 0 2px var(--purple); }
     .custom-select { appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237360F9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 20px center; background-size: 20px; cursor: pointer; }
@@ -75,25 +71,6 @@
 
     .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 15px; padding: 16px 28px; border-radius: 16px; box-shadow: 0 10px 30px rgba(115, 96, 249, 0.3); opacity: 0; pointer-events: none; transition: all 0.3s ease-out; z-index: 3000; }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-
-    /* === НОВЫЕ СТИЛИ ДЛЯ МОДАЛЬНЫХ ОКОН (как у ученика) === */
-    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(17, 17, 17, 0.45); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
-    .modal-overlay.show { display: flex; }
-    .modal-window { background: var(--bg-main); border: 1px solid var(--purple); border-radius: 22px; padding: 40px; width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 30px rgba(115, 96, 249, 0.15); animation: mIn .25s ease-out; position: relative; }
-    @keyframes mIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
-    .modal-title { font-family: 'Unbounded', sans-serif; font-size: 28px; font-weight: 500; margin-bottom: 24px; text-align: center; color: var(--purple); }
-    .close-modal { position: absolute; top: 20px; right: 20px; width: 36px; height: 36px; border-radius: 10px; background: var(--purple-field); border: none; color: var(--purple); font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
-    .close-modal:hover { background: var(--purple); color: var(--green); transform: rotate(90deg); }
-    
-    .settings-modal-window { max-width: 480px; padding: 32px; }
-    .settings-block-mini { margin-bottom: 24px; }
-    .settings-block-mini:last-child { margin-bottom: 0; }
-    .settings-block-mini h4 { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 500; color: var(--purple); margin-bottom: 12px; }
-    .settings-divider { height: 1px; background: rgba(115, 96, 249, 0.2); margin: 24px 0; }
-    .checkbox-label { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; font-weight: 500; margin-bottom: 10px; color: var(--text-dark); }
-    .checkbox-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--purple); cursor: pointer; }
-    .modal-input { width: 100%; height: 53px; background: var(--purple-field); border-radius: 15px; border: none; padding: 0 24px; font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500; color: #333; outline: none; margin-bottom: 12px; }
-    .btn-small { width: auto; padding: 0 24px; font-size: 16px; height: 46px; }
   </style>
 </head>
 <body>
@@ -116,8 +93,6 @@
         <a href="packages.html" class="dropdown-link">Тариф и оплата</a>
         <a href="library.html" class="dropdown-link">Библиотека</a>
         <div class="dropdown-divider"></div>
-        <!-- ИЗМЕНЕНИЕ: Добавлена ссылка на Настройки -->
-        <a href="#" class="dropdown-link" onclick="event.preventDefault(); openSettingsModal();">Настройки</a>
         <a href="#" class="dropdown-link" id="logoutBtn">Выйти</a>
       </div>
     </div>
@@ -215,34 +190,6 @@
     </div>
   </div></main>
 
-  <!-- НОВОЕ: МОДАЛЬНОЕ ОКНО НАСТРОЕК -->
-  <div class="modal-overlay" id="settingsModal">
-    <div class="modal-window settings-modal-window">
-      <button class="close-modal" onclick="closeSettingsModal()">✕</button>
-      <h3 class="modal-title">Настройки</h3>
-      <div class="settings-block-mini">
-        <h4>Смена пароля</h4>
-        <input type="password" class="modal-input" placeholder="Текущий пароль">
-        <input type="password" class="modal-input" placeholder="Новый пароль">
-        <button class="btn btn-purple btn-small" style="width: 100%; margin-top: 8px;" onclick="showToast('✅ Пароль успешно изменён!')">Сохранить пароль</button>
-      </div>
-      <div class="settings-divider"></div>
-      <div class="settings-block-mini">
-        <h4>Привязка новой почты</h4>
-        <div style="font-size: 13px; opacity: 0.7; margin-bottom: 8px;">Текущая: <span id="currentEmailDisplayMini" style="font-weight: 600; color: var(--purple);">(укажите в профиле)</span></div>
-        <input type="email" id="newEmailInputMini" class="modal-input" placeholder="Новый адрес электронной почты">
-        <button class="btn btn-green btn-small" style="width: 100%; margin-top: 8px;" onclick="showToast('✅ Код подтверждения отправлен на новую почту!')">Отправить код</button>
-      </div>
-      <div class="settings-divider"></div>
-      <div class="settings-block-mini">
-        <h4>Уведомления</h4>
-        <label class="checkbox-label"><input type="checkbox" checked><span>Уведомлять о новых сообщениях в чате</span></label>
-        <label class="checkbox-label"><input type="checkbox" checked><span>Уведомлять об изменениях в расписании</span></label>
-        <label class="checkbox-label"><input type="checkbox"><span>Получать рекламные рассылки и предложения</span></label>
-      </div>
-    </div>
-  </div>
-
   <div class="toast" id="toastMsg"></div>
 
   <script>
@@ -253,6 +200,7 @@
       { code: 'AM', name: 'Армения' }, { code: 'AZ', name: 'Азербайджан' }
     ];
 
+    // Упрощенная база регионов и городов для примера (в реальном проекте лучше брать с API или большой JSON)
     const REGIONS_DB = {
       'RU': [
         { id: 'MSK_OBL', name: 'Московская область', tz: 'МСК (+3 UTC)' },
@@ -266,6 +214,7 @@
         { id: 'Almaty', name: 'Алматинская область', tz: 'АЛМАТЫ (+6 UTC)' },
         { id: 'Astana', name: 'Астана и Акмолинская обл.', tz: 'АСТАНА (+6 UTC)' }
       ]
+      // ... можно добавить остальные страны
     };
 
     const CITIES_DB = {
@@ -299,6 +248,7 @@
 
     // ===== ИНИЦИАЛИЗАЦИЯ ИНТЕРФЕЙСА =====
     function initDropdowns() {
+      // Страны
       const countrySel = document.getElementById('locCountry');
       CIS_COUNTRIES.forEach(c => {
         const opt = document.createElement('option');
@@ -306,6 +256,7 @@
         countrySel.appendChild(opt);
       });
 
+      // Предметы
       const subjSel = document.getElementById('subjectSelect');
       SCHOOL_SUBJECTS.sort().forEach(s => {
         const opt = document.createElement('option');
@@ -346,12 +297,14 @@
       citySel.disabled = true;
 
       if (regId) {
+        // Установка часового пояса
         const regionObj = Object.values(REGIONS_DB).flat().find(r => r.id === regId);
         if (regionObj) {
           tzDisplay.textContent = `Часовой пояс: ${regionObj.tz}`;
           tzInput.value = regionObj.tz;
         }
 
+        // Заполнение городов
         if (CITIES_DB[regId]) {
           CITIES_DB[regId].forEach(city => {
             const opt = document.createElement('option');
@@ -366,7 +319,9 @@
       }
     }
 
-    function onCityChange() { }
+    function onCityChange() {
+      // Можно добавить дополнительную логику, если нужно
+    }
 
     // ===== УПРАВЛЕНИЕ ПРЕДМЕТАМИ =====
     function addSubjectFromSelect(select) {
@@ -375,7 +330,7 @@
         selectedSubjects.push(val);
         renderSubjects();
       }
-      select.value = "";
+      select.value = ""; // Сброс селекта
     }
 
     function removeSubject(subj) {
@@ -397,12 +352,15 @@
       hiddenInput.value = selectedSubjects.join(', ');
     }
 
-    // ===== ЗАГРУЗКА ФОТО =====
+    // ===== ЗАГРУЗКА ФОТО (С ПОДДЕРЖКОЙ HEIC) =====
     function handlePhotoSelect(e) {
       const file = e.target.files[0];
       if (!file) return;
 
+      // Проверка на HEIC (браузеры нативно не показывают превью HEIC, нужен конвертер, 
+      // но для MVP мы просто сохраним файл как есть и покажем заглушку или имя)
       const isHeic = file.name.toLowerCase().endsWith('.heic') || file.name.toLowerCase().endsWith('.heif');
+      
       const reader = new FileReader();
       reader.onload = function(ev) {
         const preview = document.getElementById('photoPreview');
@@ -410,22 +368,32 @@
         const headerAvatar = document.getElementById('headerAvatar');
         
         if (isHeic) {
+          // Для HEIC показываем иконку, так как браузер не умеет рендерить их в <img> без библиотек
           preview.style.display = 'none';
           placeholder.innerHTML = `📄<br>${file.name}<br><small>HEIC файл загружен</small>`;
-          pendingPhotoBase64 = "heic_file_placeholder";
+          pendingPhotoBase64 = "heic_file_placeholder"; // Маркер для бэкенда
         } else {
           preview.src = ev.target.result;
           preview.style.display = 'block';
           placeholder.style.display = 'none';
           pendingPhotoBase64 = ev.target.result;
+          
+          // Обновляем аватарку в хедере
           headerAvatar.innerHTML = `<img src="${ev.target.result}" alt="Avatar">`;
         }
       };
-      reader.readAsDataURL(file);
+      
+      if (isHeic) {
+        // Для HEIC просто читаем как текст/буфер, чтобы знать что файл выбран
+        reader.readAsDataURL(file); 
+      } else {
+        reader.readAsDataURL(file);
+      }
     }
 
     // ===== ЗАГРУЗКА ПРОФИЛЯ С БЭКЕНДА =====
     async function loadProfileData() {
+      // 1. Мгновенное отображение имени из localStorage
       const savedName = localStorage.getItem('user_name');
       if (savedName) document.getElementById('teacherNameInput').textContent = savedName;
 
@@ -443,22 +411,25 @@
           document.getElementById('bioInput').value = data.bio || '';
           document.getElementById('basePrice').value = data.price || '';
           
+          // Восстановление предметов
           if (data.subjects) {
             selectedSubjects = data.subjects.split(', ').filter(s => s);
             renderSubjects();
           }
 
+          // Восстановление локации (упрощенно, т.к. нет ID регионов в БД в этом примере)
           if (data.country_code) document.getElementById('locCountry').value = data.country_code;
           if (data.region_id) {
-             onCountryChange();
+             onCountryChange(); // Заполнить регионы
              document.getElementById('locRegion').value = data.region_id;
-             onRegionChange();
+             onRegionChange(); // Заполнить города и TZ
              if(data.city) document.getElementById('locCity').value = data.city;
           }
 
           isProfilePublic = !!data.is_published;
           updateProfileStatusUI();
           
+          // Если есть фото в базе (предполагаем поле photo_url)
           if (data.photo_url) {
              document.getElementById('photoPreview').src = data.photo_url;
              document.getElementById('photoPreview').style.display = 'block';
@@ -471,7 +442,7 @@
 
     // ===== СОХРАНЕНИЕ ПРОФИЛЯ =====
     async function saveProfileData() {
-      const formData = new FormData();
+      const formData = new FormData(); // Используем FormData для поддержки файлов
       
       formData.append('first_name', document.getElementById('teacherNameInput').textContent.trim());
       formData.append('birth_date', document.getElementById('dobInput').value);
@@ -483,30 +454,34 @@
       formData.append('price', document.getElementById('basePrice').value);
       formData.append('is_published', isProfilePublic);
       
+      // Локация
       formData.append('country_code', document.getElementById('locCountry').value);
       formData.append('region_id', document.getElementById('locRegion').value);
       formData.append('city', document.getElementById('locCity').value);
       formData.append('timezone', document.getElementById('timezoneInput').value);
 
+      // Фото (если выбрано новое)
       if (pendingPhotoBase64 && pendingPhotoBase64 !== "heic_file_placeholder") {
+         // Конвертация Base64 обратно в Blob для отправки
          const response = await fetch(pendingPhotoBase64);
          const blob = await response.blob();
          formData.append('photo', blob, 'avatar.jpg');
       } else if (pendingPhotoBase64 === "heic_file_placeholder") {
+         // Отправка оригинального HEIC файла
          const fileInput = document.getElementById('photoInput');
          if(fileInput.files[0]) formData.append('photo', fileInput.files[0]);
       }
 
       try {
         const res = await fetch(`${API_URL}/auth/tutor-profile/`, {
-          method: 'PUT',
-          headers: { 'Authorization': `Token ${token}` },
+          method: 'PUT', // Или PATCH
+          headers: { 'Authorization': `Token ${token}` }, // Content-Type НЕ указываем для FormData!
           body: formData
         });
         
         if (res.ok) {
           showToast('✅ Профиль успешно сохранен!');
-          pendingPhotoBase64 = null;
+          pendingPhotoBase64 = null; // Сброс после сохранения
         } else {
           const err = await res.json().catch(()=>({}));
           showToast('Ошибка: ' + (err.detail || JSON.stringify(err)));
@@ -535,7 +510,7 @@
     }
 
     function restoreOriginalData() {
-      loadProfileData();
+      loadProfileData(); // Просто перезагружаем из памяти/сервера
       pendingPhotoBase64 = null;
       document.getElementById('photoInput').value = '';
       showToast('Изменения отменены');
@@ -548,23 +523,7 @@
     }
 
     function toggleMenu(e) { e.stopPropagation(); document.getElementById('profileMenu').classList.toggle('show'); }
-    
-    window.onclick = function(e) { 
-      const m = document.getElementById('profileMenu'); 
-      if (m.classList.contains('show') && !m.contains(e.target)) m.classList.remove('show');
-      // Закрытие модальных окон при клике вне их
-      if (e.target.classList.contains('modal-overlay')) {
-        e.target.classList.remove('show');
-      }
-    };
-
-    // === НОВЫЕ ФУНКЦИИ ДЛЯ НАСТРОЕК ===
-    function openSettingsModal() {
-      document.getElementById('settingsModal').classList.add('show');
-    }
-    function closeSettingsModal() { 
-      document.getElementById('settingsModal').classList.remove('show'); 
-    }
+    window.onclick = function(e) { const m = document.getElementById('profileMenu'); if (m.classList.contains('show') && !m.contains(e.target)) m.classList.remove('show'); };
     
     document.getElementById('logoutBtn').addEventListener('click', (e) => { e.preventDefault(); localStorage.clear(); window.location.href = 'index.html'; });
     document.getElementById('saveBtn').addEventListener('click', (e) => { e.preventDefault(); saveProfileData(); });

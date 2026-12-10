@@ -14,16 +14,19 @@
   <link rel="stylesheet" href="style.css">
   
   <style>
-    /* Задаем цвет A79AFF для обеих фраз */
     .form-hint, 
     .login-links .link {
       color: #A79AFF; 
-      text-decoration: none; /* Убираем подчеркивание у ссылки */
+      text-decoration: none; 
     }
     
-    /* Подчеркивание появляется только при наведении на ссылку */
     .login-links .link:hover {
       text-decoration: underline;
+    }
+
+    /* Скрываем поля для нового пароля по умолчанию */
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
@@ -32,7 +35,8 @@
     <section class="login-card" aria-labelledby="page-title">
       <h1 class="login-title" id="page-title">TUTOR SPACE</h1>
 
-      <form action="#" method="post" class="login-form" novalidate>
+      <!-- Убрали action и method, добавили id -->
+      <form class="login-form" id="forgotForm">
         <input
           class="input"
           id="email"
@@ -44,31 +48,108 @@
           required
         >
 
-        <input
-          class="input"
-          id="verification-code"
-          name="verification-code"
-          type="text"
-          inputmode="numeric"
-          placeholder="Код из письма"
-          aria-label="Код из письма"
-          autocomplete="one-time-code"
-          required
-        >
+        <!-- Это поле мы покажем только после проверки email -->
+        <div id="code-block" class="hidden">
+          <input
+            class="input"
+            id="verification-code"
+            name="verification-code"
+            type="text"
+            placeholder="Код из письма (любой)"
+            aria-label="Код из письма"
+            style="margin-bottom: 15px;"
+          >
+          
+          <!-- Поле для нового пароля -->
+          <input
+            class="input"
+            id="new-password"
+            name="new-password"
+            type="password"
+            placeholder="Новый пароль"
+            aria-label="Новый пароль"
+          >
+        </div>
 
-        <!-- Первая фраза -->
         <p class="form-hint" id="verification-message">
-          На ваш e-mail отправлено письмо с кодом подтверждения
+          Введите email, чтобы восстановить пароль
         </p>
 
-        <button class="btn-submit" type="submit">Войти</button>
+        <button class="btn-submit" type="submit" id="submitBtn">Получить код</button>
       </form>
 
-      <!-- Вторая фраза (ссылка) -->
       <div class="login-links">
         <a class="link" href="index.html">← Вернуться ко входу</a>
       </div>
     </section>
   </main>
+
+  <script>
+    const forgotForm = document.getElementById('forgotForm');
+    const codeBlock = document.getElementById('code-block');
+    const message = document.getElementById('verification-message');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    let step = 1; // 1 - ввод почты, 2 - ввод нового пароля
+    let userEmail = "";
+
+    forgotForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      if (step === 1) {
+        // ШАГ 1: Проверяем, есть ли такой email в базе
+        userEmail = document.getElementById('email').value;
+        
+        try {
+          const response = await fetch('http://127.0.0.1:8000/api/auth/check-email/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: userEmail })
+          });
+
+          if (response.ok) {
+            // Email найден, показываем поля для пароля
+            codeBlock.classList.remove('hidden');
+            message.textContent = "Код отправлен на вашу почту (для теста введите любые цифры)";
+            submitBtn.textContent = "Сменить пароль";
+            step = 2;
+          } else {
+            alert('Пользователь с такой почтой не найден!');
+          }
+        } catch (error) {
+          alert('Сервер недоступен. Запустите Django.');
+        }
+
+      } else {
+        // ШАГ 2: Отправляем новый пароль на сервер
+        const newPassword = document.getElementById('new-password').value;
+
+        if (newPassword.length < 6) {
+          alert('Пароль должен быть не менее 6 символов!');
+          return;
+        }
+
+        try {
+          const response = await fetch('http://127.0.0.1:8000/api/auth/reset-password/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ 
+              email: userEmail,
+              password: newPassword 
+            })
+          });
+
+          if (response.ok) {
+            alert('Пароль успешно изменен! Теперь войдите с новым паролем.');
+            window.location.href = 'index.html';
+          } else {
+            alert('Ошибка при смене пароля.');
+          }
+        } catch (error) {
+          alert('Сервер недоступен.');
+        }
+      }
+    });
+  </script>
 </body>
 </html>
