@@ -28,7 +28,7 @@
     .avatar:hover { opacity:.8; }
     .dropdown-menu { position:absolute; top:70px; right:0; width:340px; background:var(--bg-main); border:1px solid var(--purple); border-radius:22px; padding:32px 0; display:none; flex-direction:column; z-index:100; box-shadow:0 10px 30px rgba(115,96,249,.15); }
     .dropdown-menu.show { display:flex; }
-    .dropdown-link { font-family:'Unbounded',sans-serif; font-size:16px; font-weight:400; color:var(--purple); text-decoration:none; padding:12px 40px; transition:background .2s; white-space:nowrap; }
+    .dropdown-link { font-family:'Unbounded',sans-serif; font-size:16px; font-weight:400; color:var(--purple); text-decoration:none; padding:12px 40px; transition:background .2s; white-space:nowrap; position: relative; }
     .dropdown-link:hover { background:rgba(115,96,249,.05); }
     .dropdown-divider { height:1px; background:var(--purple); opacity:.2; margin:20px 40px; }
     .main-content { padding:40px 0 80px; flex:1; }
@@ -76,25 +76,68 @@
     .current-time-line { position:absolute; left:0; right:0; height:2px; background-color:#ff4d4f; z-index:30; pointer-events:none; display:none; }
     .current-time-line::before { content:''; position:absolute; left:-5px; top:-4px; width:10px; height:10px; border-radius:50%; background-color:#ff4d4f; }
     .current-time-badge { position:absolute; right:5px; background:#ff4d4f; color:#fff; font-size:11px; font-weight:bold; padding:2px 6px; border-radius:4px; transform:translateY(-50%); z-index:20; display:none; box-shadow:0 2px 5px rgba(255,77,79,.4); }
-    
     .month-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:8px; padding:10px; width:100%; height:100%; background:var(--purple-light); min-width:auto; }
     .month-cell { background:#fff; border-radius:10px; padding:8px; cursor:pointer; position:relative; border:1px solid rgba(115,96,249,.1); transition:.2s; display:flex; flex-direction:column; min-height:90px; }
     .month-cell:hover { border-color:var(--purple); box-shadow:0 2px 8px rgba(115,96,249,.2); }
     .month-cell.today { border-color:var(--purple); border-width:2px; background:var(--purple-light); }
     .month-date { font-weight:bold; color:var(--purple); margin-bottom:6px; font-family:'Unbounded',sans-serif; font-size:13px; }
-    .month-task-mini { 
-      font-size: 10px; padding: 2px 5px; border-radius: 4px; margin-bottom: 3px; 
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; font-weight: 600; line-height: 1.3; cursor: help;
-    }
+    .month-task-mini { font-size: 10px; padding: 2px 5px; border-radius: 4px; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; font-weight: 600; line-height: 1.3; cursor: help; }
     .month-task-mini.lesson { background:var(--task-lesson-bg); }
     .month-task-mini.personal { background:var(--task-personal-bg); }
     .month-task-mini.pending { background:var(--purple-light); color:var(--purple); }
     
-    .modal-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.4); display:none; justify-content:center; align-items:center; z-index:1000; }
+    /* Стили для модальных окон (Библиотека, Задания, Чат) */
+    .modal-overlay { position:fixed; inset: 0; background:rgba(17,17,17,.45); backdrop-filter: blur(4px); display:none; justify-content:center; align-items:center; z-index:1000; padding:20px; }
     .modal-overlay.show { display:flex; }
-    .modal-content { width:440px; background:var(--bg-main); border-radius:20px; border:1px solid var(--purple); position:relative; padding:30px 25px 140px 25px; box-shadow:0 10px 30px rgba(0,0,0,.15); }
-    .modal-title { color:var(--purple); font-size:20px; font-family:'Unbounded',sans-serif; font-weight:500; margin-bottom:25px; }
-    .modal-field { display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; color:var(--purple); font-size:16px; font-family:'Unbounded',sans-serif; font-weight:500; }
+    .modal-content { width:560px; max-width:100%; background:var(--bg-main); border-radius:24px; border:1px solid var(--purple); position:relative; padding:36px; box-shadow:0 20px 60px rgba(115,96,249,0.25); max-height:90vh; overflow-y:auto; }
+    .modal-title { color:var(--purple); font-size:24px; font-family:'Unbounded',sans-serif; font-weight:500; margin-bottom:24px; text-align:center; }
+    .close-modal { position:absolute; top:20px; right:20px; width:36px; height:36px; border-radius:10px; background:var(--purple-field); border:none; color:var(--purple); font-size:20px; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:0.2s; }
+    .close-modal:hover { background:var(--purple); color:var(--green); transform:rotate(90deg); }
+
+    /* Стили для чата */
+    .chat-window { display: flex; flex-direction: column; background: #fff; border-radius: 16px; border: 1px solid rgba(115,96,249,.15); overflow: hidden; height: 460px; }
+    .chat-messages { flex: 1; padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 75%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.4; }
+    .msg.in { background: var(--purple-field); align-self: flex-start; }
+    .msg.out { background: var(--green); color: var(--purple); align-self: flex-end; }
+    .chat-input-row { display: flex; gap: 10px; padding: 14px; border-top: 1px solid rgba(115,96,249,.15); }
+    .chat-input-row input { flex: 1; height: 46px; border: none; border-radius: 12px; background: var(--purple-field); padding: 0 16px; font-family: 'Inter', sans-serif; font-size: 15px; outline: none; }
+    .chat-send { height: 46px; padding: 0 22px; border: none; border-radius: 12px; background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 14px; cursor: pointer; }
+    .chat-send:hover { opacity: .85; }
+    
+    /* Стили для Библиотеки и Заданий */
+    .mat-list { display: flex; flex-direction: column; gap: 10px; }
+    .mat-item { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid rgba(115,96,249,.15); border-radius: 12px; padding: 14px 16px; gap: 12px; flex-wrap: wrap; }
+    .mat-item-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .mat-item-name { font-weight: 600; font-size: 14px; word-break: break-word; }
+    .mat-item-tag { font-size: 11px; font-weight: 600; text-transform: uppercase; padding: 3px 10px; border-radius: 8px; background: var(--purple-light); color: var(--purple); white-space: nowrap; }
+    .mat-empty { color: #847BC5; font-style: italic; font-size: 14px; padding: 20px 0; text-align: center; }
+    .mat-download { height: 38px; padding: 0 16px; border: none; border-radius: 10px; background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 12px; cursor: pointer; }
+    .mat-download:hover { opacity: .85; }
+
+    /* Стили для списка заданий */
+    .done-list { display: flex; flex-direction: column; gap: 12px; }
+    .done-item { background: #fff; border: 1px solid rgba(115,96,249,.15); border-radius: 14px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .done-info { flex: 1; min-width: 200px; }
+    .done-student { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 500; }
+    .done-orig { font-size: 13px; color: #666; margin-top: 4px; }
+    .done-status { font-family: 'Unbounded', sans-serif; font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 20px; white-space: nowrap; }
+    .ds-new { background: var(--green); color: var(--purple); }
+    .ds-checked { background: var(--purple-field); color: var(--purple); }
+    .done-open { height: 42px; padding: 0 18px; border: none; border-radius: 12px; background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 13px; cursor: pointer; }
+    .done-open:hover { opacity: .85; }
+    
+    /* Редактор/просмотр документа */
+    .doc-editor { display: none; flex-direction: column; gap: 14px; }
+    .doc-editor.show { display: flex; }
+    .doc-editor textarea { width: 100%; min-height: 220px; border: 1px solid rgba(115,96,249,.2); border-radius: 14px; background: #fff; padding: 18px; font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; outline: none; resize: vertical; }
+    .doc-filename { font-family: 'Unbounded', sans-serif; font-size: 14px; color: var(--purple); background: var(--purple-light); padding: 10px 16px; border-radius: 10px; word-break: break-all; }
+    .doc-actions { display: flex; gap: 12px; }
+    .doc-btn { height: 44px; padding: 0 22px; border: none; border-radius: 12px; font-family: 'Unbounded', sans-serif; font-size: 14px; cursor: pointer; }
+    .doc-btn.secondary { background: var(--purple-field); color: var(--purple); }
+    .doc-btn:hover { opacity: .85; }
+
+    /* Стили для модалки календаря (внутренней) */
     .modal-input, .modal-select { width:180px; height:40px; background:var(--purple-light); border:none; border-radius:8px; padding:0 10px; font-family:'Inter',sans-serif; font-size:15px; color:var(--text-dark); outline:none; }
     .modal-select { cursor:pointer; }
     .custom-date-wrapper { position:relative; display:inline-block; }
@@ -122,9 +165,9 @@
     .modal-btn { width:300px; height:45px; background:var(--green); border-radius:10px; border:none; color:var(--purple); font-size:20px; font-family:'Unbounded',sans-serif; font-weight:500; cursor:pointer; position:absolute; bottom:25px; left:50%; transform:translateX(-50%); transition:opacity .2s; }
     .modal-btn:hover { opacity:.8; }
     .modal-btn.danger { background:#ff6b6b; color:#fff; bottom:80px; }
-    .close-modal { position:absolute; top:15px; right:20px; font-size:24px; color:var(--purple); cursor:pointer; background:none; border:none; }
     .no-teachers-hint { background:var(--purple-light); border-radius:10px; padding:14px 16px; font-family:'Inter',sans-serif; font-size:14px; color:var(--purple); text-align:center; line-height:1.5; }
     .no-teachers-hint a { color:var(--purple); font-weight:600; text-decoration:underline; }
+    
     .footer { background:var(--purple-card); padding:60px 0 40px; margin-top:auto; }
     .footer-container { display:flex; flex-direction:column; align-items:flex-start; }
     .footer-logo { display:flex; align-items:center; justify-content:center; text-decoration:none; margin-bottom:40px; }
@@ -134,6 +177,15 @@
     .footer-copy { font-family:'Inter',sans-serif; font-size:18px; font-weight:500; color:var(--purple); align-self:flex-end; }
     .toast { position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(20px); background:var(--purple); color:var(--green); font-family:'Unbounded',sans-serif; font-size:15px; padding:16px 28px; border-radius:16px; box-shadow:0 10px 30px rgba(115,96,249,.3); opacity:0; pointer-events:none; transition:.3s; z-index:2000; max-width:90%; text-align:center; }
     .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+    
+    /* Стили для бейджа уведомления о тарифе */
+    .nav-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; height: 18px; background: var(--red); color: #fff;
+      border-radius: 50%; font-size: 11px; font-weight: bold; 
+      position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+    }
+
     @media (max-width:1024px) { .toolbar { flex-direction:column; align-items:flex-start; } .mode-switch { width:100%; justify-content:space-between; } .mode-btn { flex:1; } }
     @media (max-width:768px) { .header-nav { display:none; } .dropdown-menu { width:280px; } .dropdown-link { font-size:14px; padding:10px 30px; } .page-title { font-size:28px; } .modal-content { width:90%; padding:25px 20px 130px 20px; } }
   </style>
@@ -147,8 +199,9 @@
         <a href="student_dashboard.html" class="nav-link">Главная</a>
         <a href="student_lessons.html" class="nav-link">Занятия</a>
         <a href="studentschedule.html" class="nav-link active">Календарь</a>
-        <a href="#" class="nav-link">Задания</a>
-        <a href="#" class="nav-link">Библиотека</a>
+        <!-- ИЗМЕНЕНИЕ: Добавлены onclick обработчики -->
+        <a href="#" class="nav-link" onclick="openDone(); return false;">Задания</a>
+        <a href="#" class="nav-link" onclick="openMaterials(); return false;">Библиотека</a>
       </nav>
       <div class="header-profile">
         <div class="avatar" onclick="toggleMenu(event)">
@@ -157,11 +210,12 @@
         <div class="dropdown-menu" id="profileMenu">
           <a href="studentprofil.html" class="dropdown-link">Мой профиль</a>
           <a href="studentprofil.html#teachers" class="dropdown-link">Преподаватели</a>
-          <a href="#" class="dropdown-link" onclick="event.preventDefault(); showToast('Раздел «Тариф и оплата» скоро появится')">Тариф и оплата</a>
-          <a href="#" class="dropdown-link">Материалы</a>
-          <a href="#" class="dropdown-link">Пригласить друга</a>
+          <a href="student_tariff.html" class="dropdown-link" id="tariffLink">Тариф и оплата</a>
+          <a href="#" class="dropdown-link" onclick="event.preventDefault(); openMaterials();">Материалы</a>
+          <a href="#" class="dropdown-link" onclick="event.preventDefault(); showToast('Ссылка скопирована! Отправьте её другу')">Пригласить друга</a>
           <div class="dropdown-divider"></div>
-          <a href="#" class="dropdown-link">Помощь и поддержка</a>
+          <!-- ИЗМЕНЕНИЕ: Кнопка помощи теперь открывает чат-бота -->
+          <a href="#" class="dropdown-link" onclick="event.preventDefault(); openSupportChat()">Помощь и поддержка</a>
           <a href="#" class="dropdown-link">Выйти</a>
         </div>
       </div>
@@ -207,6 +261,7 @@
     </div>
   </main>
 
+  <!-- Модальное окно создания события (встроенное) -->
   <div class="modal-overlay" id="taskModal">
     <div class="modal-content">
       <button class="close-modal" onclick="closeModal()">×</button>
@@ -252,6 +307,51 @@
     </div>
   </div>
 
+  <!-- НОВОЕ: Модальное окно чата поддержки (Бот) -->
+  <div class="modal-overlay" id="supportModal">
+    <div class="modal-content" style="max-width: 500px; height: 500px; display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+      <div style="padding: 20px; border-bottom: 1px solid rgba(115,96,249,0.15); display: flex; justify-content: space-between; align-items: center;">
+        <div class="modal-title" style="margin: 0; text-align: left; font-size: 20px;">🤖 Помощник TUTOR SPACE</div>
+        <button class="close-modal" style="position: static; transform: none;" onclick="closeModal('supportModal')">✕</button>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; padding: 20px;">
+        <div id="supportMessages" style="flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px;">
+          <div class="msg in">Привет! Я виртуальный помощник. Чем могу помочь?</div>
+        </div>
+        <div class="chat-input-row" style="margin-top: 10px; padding: 0; border: none;">
+          <input type="text" id="supportInput" placeholder="Напишите вопрос..." onkeydown="if(event.key==='Enter')sendSupportMessage()">
+          <button class="chat-send" onclick="sendSupportMessage()">Отправить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- НОВОЕ: Модальное окно Библиотеки -->
+  <div class="modal-overlay" id="matModal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal('matModal')">✕</button>
+      <div class="modal-title">Мои материалы</div>
+      <div id="matBody"></div>
+    </div>
+  </div>
+
+  <!-- НОВОЕ: Модальное окно Заданий -->
+  <div class="modal-overlay" id="doneModal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal('doneModal')">✕</button>
+      <div class="modal-title">Мои сданные работы</div>
+      <div class="done-list" id="doneList"></div>
+      <div class="doc-editor" id="docEditor">
+        <h3 style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:500; color:var(--purple);" id="docTitle">Работа</h3>
+        <div class="doc-filename" id="docFilename"></div>
+        <textarea id="docContent" readonly></textarea>
+        <div class="doc-actions">
+          <button class="btn btn-secondary" onclick="closeDoc()">Назад к списку</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <footer class="footer">
@@ -269,18 +369,20 @@
   <script>
     const MY_TEACHERS_KEY = 'myTeachersList';
     const MY_SCHEDULE_KEY = 'studentMySchedule';
+    const LIBRARY_KEY = 'tutorLibrary';
 
+    // Единая полная база данных преподавателей
     const teacherDatabase = [
-      { id: 1, name: "Иванов Иван Иванович", nick: "@ivan_math", city: "Москва", timezone: "МСК (UTC+3)", experience: "7 лет", basePrice: 1500, subjects: [{ name: "Математика", sub: "Алгебра и Геометрия" }, { name: "Физика" }], packages: [{ name: "Старт", count: 4, price: 5600, conditions: "Индивидуально", subjects: [{ name: "Математика" }] }, { name: "Стандарт", count: 8, price: 10400, conditions: "Индивидуально + проверка ДЗ", subjects: [{ name: "Математика" }, { name: "Физика" }] }] },
-      { id: 2, name: "Петрова Анна Сергеевна", nick: "@anna_rus", city: "Санкт-Петербург", timezone: "МСК (UTC+3)", experience: "5 лет", basePrice: 1200, subjects: [{ name: "Русский язык" }, { name: "Литература" }], packages: [{ name: "Базовый", count: 4, price: 4400, conditions: "Индивидуально", subjects: [{ name: "Русский язык" }] }, { name: "Подготовка к ОГЭ", count: 8, price: 8000, conditions: "Индивидуально + пробники", subjects: [{ name: "Русский язык" }, { name: "Литература" }] }] },
-      { id: 3, name: "Сидоров Дмитрий Олегович", nick: "@dmitry_code", city: "Казань", timezone: "МСК (UTC+3)", experience: "4 года", basePrice: 1800, subjects: [{ name: "Информатика", sub: "Python и C++" }], packages: [{ name: "Введение в IT", count: 4, price: 6800, conditions: "Индивидуально", subjects: [{ name: "Информатика" }] }, { name: "Продвинутый", count: 8, price: 12800, conditions: "Индивидуально + проекты", subjects: [{ name: "Информатика" }] }] },
-      { id: 4, name: "Смирнова Елена Викторовна", nick: "@elena_en", city: "Новосибирск", timezone: "Красноярск (UTC+7)", experience: "10 лет", basePrice: 1300, subjects: [{ name: "Английский язык", sub: "Разговорный и грамматика" }], packages: [{ name: "Разговорный клуб", count: 4, price: 4800, conditions: "Мини-группа", subjects: [{ name: "Английский язык" }] }, { name: "Интенсив", count: 8, price: 8800, conditions: "Индивидуально", subjects: [{ name: "Английский язык" }] }] },
-      { id: 5, name: "Кузнецов Максим Андреевич", nick: "@max_science", city: "Екатеринбург", timezone: "Екб (UTC+5)", experience: "6 лет", basePrice: 1600, subjects: [{ name: "Химия" }, { name: "Биология" }], packages: [{ name: "Основа", count: 4, price: 6000, conditions: "Индивидуально", subjects: [{ name: "Химия" }] }, { name: "ЕГЭ Профиль", count: 8, price: 11200, conditions: "Индивидуально + материалы", subjects: [{ name: "Химия" }, { name: "Биология" }] }] },
-      { id: 6, name: "Васильева Ольга Дмитриевна", nick: "@olga_primary", city: "Москва", timezone: "МСК (UTC+3)", experience: "12 лет", basePrice: 1000, subjects: [{ name: "Начальная школа", sub: "Все предметы 1-4 класс" }], packages: [{ name: "Помощь с ДЗ", count: 4, price: 3600, conditions: "Индивидуально", subjects: [{ name: "Начальная школа" }] }, { name: "Комплекс", count: 8, price: 6400, conditions: "Индивидуально + связь с родителями", subjects: [{ name: "Начальная школа" }] }] },
-      { id: 7, name: "Попов Артем Игоревич", nick: "@artem_history", city: "Нижний Новгород", timezone: "МСК (UTC+3)", experience: "8 лет", basePrice: 1400, subjects: [{ name: "История" }, { name: "Обществознание" }], packages: [{ name: "Курс молодого бойца", count: 4, price: 5200, conditions: "Индивидуально", subjects: [{ name: "История" }] }, { name: "ЕГЭ Максимум", count: 8, price: 9600, conditions: "Индивидуально + эссе", subjects: [{ name: "История" }, { name: "Обществознание" }] }] },
-      { id: 8, name: "Новикова Мария Павловна", nick: "@maria_es", city: "Сочи", timezone: "МСК (UTC+3)", experience: "5 лет", basePrice: 1500, subjects: [{ name: "Испанский язык" }], packages: [{ name: "A1-A2 Старт", count: 4, price: 5600, conditions: "Индивидуально", subjects: [{ name: "Испанский язык" }] }, { name: "Полный курс", count: 8, price: 10400, conditions: "Индивидуально + разговорная практика", subjects: [{ name: "Испанский язык" }] }] },
-      { id: 9, name: "Федоров Сергей Владимирович", nick: "@sergey_phys", city: "Самара", timezone: "МСК (UTC+3)", experience: "9 лет", basePrice: 2000, subjects: [{ name: "Физика", sub: "Углубленная и олимпиадная" }], packages: [{ name: "Разбор сложных тем", count: 4, price: 7600, conditions: "Индивидуально", subjects: [{ name: "Физика" }] }, { name: "Олимпиадная подготовка", count: 8, price: 14400, conditions: "Индивидуально + авторские задачи", subjects: [{ name: "Физика" }] }] },
-      { id: 10, name: "Морозова Татьяна Александровна", nick: "@tanya_ege", city: "Ростов-на-Дону", timezone: "МСК (UTC+3)", experience: "11 лет", basePrice: 1700, subjects: [{ name: "Математика", sub: "Профильный ЕГЭ" }], packages: [{ name: "Интенсив перед экзаменом", count: 4, price: 6400, conditions: "Индивидуально", subjects: [{ name: "Математика" }] }, { name: "Полная подготовка", count: 8, price: 12000, conditions: "Индивидуально + банк заданий", subjects: [{ name: "Математика" }] }] }
+      { id: 1, name: "Иванов Иван Иванович", nick: "@ivan_math", city: "Москва", timezone: "МСК (UTC+3)", experience: "7 лет", expYears: 7, basePrice: 1500, about: "Люблю математику и помогаю ученикам полюбить её тоже.", subjects: [{ name: "Математика", sub: "Алгебра и Геометрия" }, { name: "Физика" }], packages: [{ name: "Старт", count: 4, price: 5600, conditions: "Индивидуально", subjects: [{ name: "Математика" }] }, { name: "Стандарт", count: 8, price: 10400, conditions: "Индивидуально + проверка ДЗ", subjects: [{ name: "Математика" }, { name: "Физика" }] }] },
+      { id: 2, name: "Петрова Анна Сергеевна", nick: "@anna_rus", city: "Санкт-Петербург", timezone: "МСК (UTC+3)", experience: "5 лет", expYears: 5, basePrice: 1200, about: "Филолог по образованию. Помогаю полюбить чтение.", subjects: [{ name: "Русский язык" }, { name: "Литература" }], packages: [{ name: "Базовый", count: 4, price: 4400, conditions: "Индивидуально", subjects: [{ name: "Русский язык" }] }, { name: "Подготовка к ОГЭ", count: 8, price: 8000, conditions: "Индивидуально + пробники", subjects: [{ name: "Русский язык" }, { name: "Литература" }] }] },
+      { id: 3, name: "Сидоров Дмитрий Олегович", nick: "@dmitry_code", city: "Казань", timezone: "МСК (UTC+3)", experience: "4 года", expYears: 4, basePrice: 1800, about: "Практикующий разработчик. Обучаю программированию с нуля.", subjects: [{ name: "Информатика", sub: "Python и C++" }], packages: [{ name: "Введение в IT", count: 4, price: 6800, conditions: "Индивидуально", subjects: [{ name: "Информатика" }] }, { name: "Продвинутый", count: 8, price: 12800, conditions: "Индивидуально + проекты", subjects: [{ name: "Информатика" }] }] },
+      { id: 4, name: "Смирнова Елена Викторовна", nick: "@elena_en", city: "Новосибирск", timezone: "Красноярск (UTC+7)", experience: "10 лет", expYears: 10, basePrice: 1300, about: "Сертифицированный преподаватель английского языка (CELTA).", subjects: [{ name: "Английский язык", sub: "Разговорный и грамматика" }], packages: [{ name: "Разговорный клуб", count: 4, price: 4800, conditions: "Мини-группа", subjects: [{ name: "Английский язык" }] }, { name: "Интенсив", count: 8, price: 8800, conditions: "Индивидуально", subjects: [{ name: "Английский язык" }] }] },
+      { id: 5, name: "Кузнецов Максим Андреевич", nick: "@max_science", city: "Екатеринбург", timezone: "Екб (UTC+5)", experience: "6 лет", expYears: 6, basePrice: 1600, about: "Кандидат химических наук. Объясняю сложные процессы простым языком.", subjects: [{ name: "Химия" }, { name: "Биология" }], packages: [{ name: "Основа", count: 4, price: 6000, conditions: "Индивидуально", subjects: [{ name: "Химия" }] }, { name: "ЕГЭ Профиль", count: 8, price: 11200, conditions: "Индивидуально + материалы", subjects: [{ name: "Химия" }, { name: "Биология" }] }] },
+      { id: 6, name: "Васильева Ольга Дмитриевна", nick: "@olga_primary", city: "Москва", timezone: "МСК (UTC+3)", experience: "12 лет", expYears: 12, basePrice: 1000, about: "Учитель высшей категории. Помогаю младшим школьникам.", subjects: [{ name: "Начальная школа", sub: "Все предметы 1-4 класс" }], packages: [{ name: "Помощь с ДЗ", count: 4, price: 3600, conditions: "Индивидуально", subjects: [{ name: "Начальная школа" }] }, { name: "Комплекс", count: 8, price: 6400, conditions: "Индивидуально + связь с родителями", subjects: [{ name: "Начальная школа" }] }] },
+      { id: 7, name: "Попов Артем Игоревич", nick: "@artem_history", city: "Нижний Новгород", timezone: "МСК (UTC+3)", experience: "8 лет", expYears: 8, basePrice: 1400, about: "Историк с опытом работы в музее.", subjects: [{ name: "История" }, { name: "Обществознание" }], packages: [{ name: "Курс молодого бойца", count: 4, price: 5200, conditions: "Индивидуально", subjects: [{ name: "История" }] }, { name: "ЕГЭ Максимум", count: 8, price: 9600, conditions: "Индивидуально + эссе", subjects: [{ name: "История" }, { name: "Обществознание" }] }] },
+      { id: 8, name: "Новикова Мария Павловна", nick: "@maria_es", city: "Сочи", timezone: "МСК (UTC+3)", experience: "5 лет", expYears: 5, basePrice: 1500, about: "Жила и училась в Испании. Преподаю современный разговорный испанский.", subjects: [{ name: "Испанский язык" }], packages: [{ name: "A1-A2 Старт", count: 4, price: 5600, conditions: "Индивидуально", subjects: [{ name: "Испанский язык" }] }, { name: "Полный курс", count: 8, price: 10400, conditions: "Индивидуально + разговорная практика", subjects: [{ name: "Испанский язык" }] }] },
+      { id: 9, name: "Федоров Сергей Владимирович", nick: "@sergey_phys", city: "Самара", timezone: "МСК (UTC+3)", experience: "9 лет", expYears: 9, basePrice: 2000, about: "Готовлю призеров олимпиад по физике.", subjects: [{ name: "Физика", sub: "Углубленная и олимпиадная" }], packages: [{ name: "Разбор сложных тем", count: 4, price: 7600, conditions: "Индивидуально", subjects: [{ name: "Физика" }] }, { name: "Олимпиадная подготовка", count: 8, price: 14400, conditions: "Индивидуально + авторские задачи", subjects: [{ name: "Физика" }] }] },
+      { id: 10, name: "Морозова Татьяна Александровна", nick: "@tanya_ege", city: "Ростов-на-Дону", timezone: "МСК (UTC+3)", experience: "11 лет", expYears: 11, basePrice: 1700, about: "Эксперт ЕГЭ. Знаю все тонкости проверки работ.", subjects: [{ name: "Математика", sub: "Профильный ЕГЭ" }], packages: [{ name: "Интенсив перед экзаменом", count: 4, price: 6400, conditions: "Индивидуально", subjects: [{ name: "Математика" }] }, { name: "Полная подготовка", count: 8, price: 12000, conditions: "Индивидуально + банк заданий", subjects: [{ name: "Математика" }] }] }
     ];
 
     function getMyTeachers() { try { const data = localStorage.getItem(MY_TEACHERS_KEY); return data ? JSON.parse(data) : []; } catch (e) { return []; } }
@@ -303,6 +405,7 @@
     function toggleMenu(event) { event.stopPropagation(); document.getElementById('profileMenu').classList.toggle('show'); }
     window.onclick = function(event) {
       const menu = document.getElementById('profileMenu'); if (menu.classList.contains('show')) menu.classList.remove('show');
+      if (event.target.classList.contains('modal-overlay')) event.target.classList.remove('show');
       document.querySelectorAll('.custom-dropdown').forEach(drop => { if (!drop.parentElement.contains(event.target)) drop.classList.remove('show'); });
     };
 
@@ -839,13 +942,121 @@
       }, 2000 + Math.random() * 3000);
     }
 
+    // === ФУНКЦИИ БИБЛИОТЕКИ ===
+    function openMaterials() {
+      const myId = 'current_student';
+      const lib = loadLibrary().filter(f => !f.isPrivate && (f.sharedWithAll || (f.sharedWith || []).includes(myId)));
+      const body = document.getElementById('matBody');
+      if (!lib.length) { body.innerHTML = '<div class="mat-empty">Пока нет доступных материалов.<br>Преподаватель откроет доступ из Библиотеки.</div>'; }
+      else { body.innerHTML = `<div class="mat-list">${lib.map(f => `<div class="mat-item"><div class="mat-item-left"><span class="mat-item-name">${escapeHtml(f.name)}</span><span class="mat-item-tag">${f.sharedWithAll ? 'для всех' : 'для меня'}</span></div><button class="mat-download" onclick="downloadLibFile(${f.id})">Скачать</button></div>`).join('')}</div>`; }
+      document.getElementById('matModal').classList.add('show');
+    }
+    function downloadLibFile(id) { const f = loadLibrary().find(x => x.id === id); if (!f || !f.data) { showToast('Файл недоступен'); return; } const a = document.createElement('a'); a.href = f.data; a.download = f.name; a.click(); }
+    function loadLibrary() { try { return JSON.parse(localStorage.getItem(LIBRARY_KEY)) || []; } catch(e) { return []; } }
+
+    // === ФУНКЦИИ ЗАДАНИЙ ===
+    function openDone() {
+      let subs = []; try { subs = JSON.parse(localStorage.getItem('studentSubmissions') || '[]'); } catch(e) {}
+      const list = document.getElementById('doneList');
+      if (!subs.length) { list.innerHTML = '<div class="mat-empty">Вы ещё не сдавали работы.</div>'; }
+      else { list.innerHTML = subs.map((s, i) => `<div class="done-item"><div class="done-info"><div class="done-student">${escapeHtml(s.title || 'Работа')}</div><div class="done-orig">${escapeHtml(s.subject || '')} · ${escapeHtml(s.date || '')}</div></div><span class="done-status ${s.status === 'checked' ? 'ds-checked' : 'ds-new'}">${s.status === 'checked' ? 'Проверено' : 'На проверке'}</span><button class="done-open" onclick="openDoc(${i})">Открыть</button></div>`).join(''); }
+      document.getElementById('docEditor').classList.remove('show');
+      document.getElementById('doneList').style.display = 'flex';
+      document.getElementById('doneModal').classList.add('show');
+    }
+    function openDoc(i) {
+      let subs = []; try { subs = JSON.parse(localStorage.getItem('studentSubmissions') || '[]'); } catch(e) {}
+      const s = subs[i]; if (!s) return;
+      document.getElementById('docTitle').textContent = s.title || 'Работа';
+      document.getElementById('docFilename').textContent = s.filename || '';
+      document.getElementById('docContent').value = s.content || '';
+      document.getElementById('doneList').style.display = 'none';
+      document.getElementById('docEditor').classList.add('show');
+    }
+    function closeDoc() { document.getElementById('docEditor').classList.remove('show'); document.getElementById('doneList').style.display = 'flex'; }
+
+    // === НОВЫЕ ФУНКЦИИ ДЛЯ ЧАТА ПОДДЕРЖКИ ===
+    function openSupportChat() {
+      document.getElementById('supportModal').classList.add('show');
+      const msgContainer = document.getElementById('supportMessages');
+      // Очищаем историю при открытии (или можно сохранять, если нужно)
+      // msgContainer.innerHTML = '<div class="msg in">Привет! Я виртуальный помощник. Чем могу помочь?</div>';
+    }
+
+    function sendSupportMessage() {
+      const input = document.getElementById('supportInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const msgContainer = document.getElementById('supportMessages');
+      
+      // Сообщение пользователя
+      const userMsg = document.createElement('div');
+      userMsg.className = 'msg out';
+      userMsg.textContent = text;
+      msgContainer.appendChild(userMsg);
+      
+      input.value = '';
+      msgContainer.scrollTop = msgContainer.scrollHeight;
+
+      // Имитация ответа бота
+      setTimeout(() => {
+        const botMsg = document.createElement('div');
+        botMsg.className = 'msg in';
+        
+        // Простая логика ответов
+        const lowerText = text.toLowerCase();
+        if (lowerText.includes('тариф') || lowerText.includes('оплат')) {
+          botMsg.textContent = 'Чтобы управлять пакетами занятий, перейдите в раздел "Тариф и оплата" в меню профиля.';
+        } else if (lowerText.includes('расписан') || lowerText.includes('урок')) {
+          botMsg.textContent = 'Ваше расписание доступно во вкладке "Календарь". Там вы можете видеть все предстоящие занятия.';
+        } else if (lowerText.includes('преподавател')) {
+          botMsg.textContent = 'Вы можете найти нового преподавателя или посмотреть список текущих в разделе "Мой профиль" -> "Преподаватели".';
+        } else {
+          botMsg.textContent = 'Спасибо за сообщение! Наш оператор скоро подключится к чату. А пока вы можете посмотреть раздел "Помощь".';
+        }
+        
+        msgContainer.appendChild(botMsg);
+        msgContainer.scrollTop = msgContainer.scrollHeight;
+      }, 1000);
+    }
+
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+    // === ПРОВЕРКА УВЕДОМЛЕНИЯ О ТАРИФЕ ===
+    function checkTariffNotification() {
+      try {
+        const teachers = JSON.parse(localStorage.getItem(MY_TEACHERS_KEY)) || [];
+        let hasLowBalance = false;
+        teachers.forEach(t => {
+          if (t.purchasedPackages) {
+            t.purchasedPackages.forEach(p => { if (p.remaining < 3) hasLowBalance = true; });
+          }
+        });
+        const tariffLink = document.getElementById('tariffLink');
+        if (tariffLink) {
+          const existingBadge = tariffLink.querySelector('.nav-badge');
+          if (hasLowBalance && !existingBadge) {
+            const badge = document.createElement('span');
+            badge.className = 'nav-badge';
+            badge.textContent = '!';
+            tariffLink.appendChild(badge);
+          } else if (!hasLowBalance && existingBadge) {
+            existingBadge.remove();
+          }
+        }
+      } catch (e) {}
+    }
+
     let toastTimer;
     function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 3500); }
 
     window.addEventListener('storage', (e) => {
-      if (e.key === MY_SCHEDULE_KEY) {
+      if (e.key === MY_SCHEDULE_KEY || e.key === MY_TEACHERS_KEY || e.key === LIBRARY_KEY) {
         loadMyTasks();
         renderCalendar();
+        checkTariffNotification();
       }
     });
 
@@ -854,6 +1065,7 @@
       renderCalendar(); 
       updateClock(); 
       simulateBackendResponse();
+      checkTariffNotification();
     });
   </script>
 </body>

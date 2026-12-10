@@ -32,7 +32,7 @@
     .avatar:hover { opacity: 0.8; }
     .dropdown-menu { position: absolute; top: 70px; right: 0; width: 340px; background: var(--bg-main); border: 1px solid var(--purple); border-radius: 22px; padding: 32px 0; display: none; flex-direction: column; z-index: 100; box-shadow: 0 10px 30px rgba(115,96,249,.15); }
     .dropdown-menu.show { display: flex; }
-    .dropdown-link { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 400; color: var(--purple); text-decoration: none; padding: 12px 40px; transition: background 0.2s; white-space: nowrap; }
+    .dropdown-link { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 400; color: var(--purple); text-decoration: none; padding: 12px 40px; transition: background 0.2s; white-space: nowrap; position: relative; }
     .dropdown-link:hover { background: rgba(115,96,249,.05); }
     .dropdown-divider { height: 1px; background: var(--purple); opacity: 0.2; margin: 20px 40px; }
 
@@ -112,6 +112,7 @@
 
     .empty-state { text-align: center; padding: 60px 20px; color: var(--purple); font-family: 'Unbounded', sans-serif; font-size: 18px; line-height: 1.6; background: var(--purple-card); border-radius: 24px; }
 
+    /* === ОБЩИЕ СТИЛИ МОДАЛЬНЫХ ОКОН === */
     .modal-overlay { position: fixed; inset: 0; background: rgba(17,17,17,.45); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
     .modal-overlay.show { display: flex; }
     .modal-content { width: 560px; max-width: 100%; background: var(--bg-main); border-radius: 24px; border: 1px solid var(--purple); position: relative; padding: 36px; box-shadow: 0 20px 60px rgba(115,96,249,0.25); max-height: 90vh; overflow-y: auto; }
@@ -132,6 +133,50 @@
     .modal-actions .pkg-btn { flex: 1; }
     .modal-actions .pkg-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
+    /* Стили для чата */
+    .chat-window { display: flex; flex-direction: column; background: #fff; border-radius: 16px; border: 1px solid rgba(115,96,249,.15); overflow: hidden; height: 460px; }
+    .chat-messages { flex: 1; padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 75%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.4; }
+    .msg.in { background: var(--purple-field); align-self: flex-start; }
+    .msg.out { background: var(--green); color: var(--purple); align-self: flex-end; }
+    .chat-input-row { display: flex; gap: 10px; padding: 14px; border-top: 1px solid rgba(115,96,249,.15); }
+    .chat-input-row input { flex: 1; height: 46px; border: none; border-radius: 12px; background: var(--purple-field); padding: 0 16px; font-family: 'Inter', sans-serif; font-size: 15px; outline: none; }
+    .chat-send { height: 46px; padding: 0 22px; border: none; border-radius: 12px; background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 14px; cursor: pointer; }
+    .chat-send:hover { opacity: .85; }
+    
+    /* Стили для Библиотеки и Заданий */
+    .mat-list { display: flex; flex-direction: column; gap: 10px; }
+    .mat-item { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid rgba(115,96,249,.15); border-radius: 12px; padding: 14px 16px; gap: 12px; flex-wrap: wrap; }
+    .mat-item-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .mat-item-name { font-weight: 600; font-size: 14px; word-break: break-word; }
+    .mat-item-tag { font-size: 11px; font-weight: 600; text-transform: uppercase; padding: 3px 10px; border-radius: 8px; background: var(--purple-light); color: var(--purple); white-space: nowrap; }
+    .mat-empty { color: #847BC5; font-style: italic; font-size: 14px; padding: 20px 0; text-align: center; }
+    .mat-download { height: 38px; padding: 0 16px; border: none; border-radius: 10px; background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 12px; cursor: pointer; }
+    .mat-download:hover { opacity: .85; }
+
+    /* Стили для списка заданий */
+    .done-list { display: flex; flex-direction: column; gap: 12px; }
+    .done-item { background: #fff; border: 1px solid rgba(115,96,249,.15); border-radius: 14px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .done-info { flex: 1; min-width: 200px; }
+    .done-student { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 500; }
+    .done-orig { font-size: 13px; color: #666; margin-top: 4px; }
+    .done-status { font-family: 'Unbounded', sans-serif; font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 20px; white-space: nowrap; }
+    .ds-new { background: var(--green); color: var(--purple); }
+    .ds-checked { background: var(--purple-field); color: var(--purple); }
+    .done-open { height: 42px; padding: 0 18px; border: none; border-radius: 12px; background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 13px; cursor: pointer; }
+    .done-open:hover { opacity: .85; }
+    
+    /* Редактор/просмотр документа */
+    .doc-editor { display: none; flex-direction: column; gap: 14px; }
+    .doc-editor.show { display: flex; }
+    .doc-editor textarea { width: 100%; min-height: 220px; border: 1px solid rgba(115,96,249,.2); border-radius: 14px; background: #fff; padding: 18px; font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; outline: none; resize: vertical; }
+    .doc-filename { font-family: 'Unbounded', sans-serif; font-size: 14px; color: var(--purple); background: var(--purple-light); padding: 10px 16px; border-radius: 10px; word-break: break-all; }
+    .doc-actions { display: flex; gap: 12px; }
+    .doc-btn { height: 44px; padding: 0 22px; border: none; border-radius: 12px; font-family: 'Unbounded', sans-serif; font-size: 14px; cursor: pointer; }
+    .doc-btn.secondary { background: var(--purple-field); color: var(--purple); }
+    .doc-btn:hover { opacity: .85; }
+
+
     .footer { background: var(--purple-card); padding: 60px 0 40px; margin-top: auto; }
     .footer-container { display: flex; flex-direction: column; align-items: flex-start; }
     .footer-logo { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-bottom: 40px; }
@@ -142,6 +187,14 @@
 
     .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 15px; padding: 16px 28px; border-radius: 16px; box-shadow: 0 10px 30px rgba(115,96,249,.3); opacity: 0; pointer-events: none; transition: .3s; z-index: 2000; max-width: 90%; text-align: center; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Стили для бейджа уведомления */
+    .nav-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 18px; height: 18px; background: var(--red); color: #fff;
+      border-radius: 50%; font-size: 11px; font-weight: bold; 
+      position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+    }
 
     @media (max-width: 1024px) {
       .page-title { font-size: 36px; }
@@ -167,8 +220,9 @@
         <a href="student_dashboard.html" class="nav-link">Главная</a>
         <a href="student_lessons.html" class="nav-link active">Занятия</a>
         <a href="studentschedule.html" class="nav-link">Календарь</a>
-        <a href="#" class="nav-link">Задания</a>
-        <a href="#" class="nav-link">Библиотека</a>
+        <!-- ИЗМЕНЕНИЕ: Добавлены onclick обработчики -->
+        <a href="#" class="nav-link" onclick="openDone(); return false;">Задания</a>
+        <a href="#" class="nav-link" onclick="openMaterials(); return false;">Библиотека</a>
       </nav>
       <div class="header-profile">
         <div class="avatar" onclick="toggleMenu(event)">
@@ -180,11 +234,12 @@
         <div class="dropdown-menu" id="profileMenu">
           <a href="studentprofil.html" class="dropdown-link">Мой профиль</a>
           <a href="studentprofil.html#teachers" class="dropdown-link">Преподаватели</a>
-          <a href="#" class="dropdown-link">Тариф и оплата</a>
-          <a href="#" class="dropdown-link">Материалы</a>
-          <a href="#" class="dropdown-link">Пригласить друга</a>
+          <a href="student_tariff.html" class="dropdown-link" id="tariffLink">Тариф и оплата</a>
+          <a href="#" class="dropdown-link" onclick="event.preventDefault(); openMaterials();">Материалы</a>
+          <a href="#" class="dropdown-link" onclick="event.preventDefault(); showToast('Ссылка скопирована! Отправьте её другу')">Пригласить друга</a>
           <div class="dropdown-divider"></div>
-          <a href="#" class="dropdown-link">Помощь и поддержка</a>
+          <!-- ИЗМЕНЕНИЕ: Кнопка помощи теперь открывает чат-бота -->
+          <a href="#" class="dropdown-link" onclick="event.preventDefault(); openSupportChat()">Помощь и поддержка</a>
           <a href="#" class="dropdown-link">Выйти</a>
         </div>
       </div>
@@ -213,6 +268,7 @@
     </div>
   </main>
 
+  <!-- Модальное окно покупки пакета -->
   <div class="modal-overlay" id="buyModal">
     <div class="modal-content">
       <button class="close-modal" onclick="closeBuyModal()">✕</button>
@@ -221,6 +277,62 @@
       <div class="modal-actions">
         <button class="pkg-btn pkg-btn-secondary" onclick="closeBuyModal()">Отмена</button>
         <button class="pkg-btn pkg-btn-primary" id="confirmBuyBtn" onclick="confirmBuy()" disabled>Купить выбранный пакет</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно чата с учителем -->
+  <div class="modal-overlay" id="chatModal">
+    <div class="modal-content" style="width: 600px; padding: 0; overflow: hidden; display: flex; flex-direction: column; height: 500px;">
+      <div style="padding: 20px; border-bottom: 1px solid rgba(115,96,249,0.15); display: flex; justify-content: space-between; align-items: center;">
+        <div class="modal-title" id="chatTitle" style="margin: 0; text-align: left; font-size: 20px;">Чат</div>
+        <button class="close-modal" style="position: static; transform: none;" onclick="closeModal('chatModal')">✕</button>
+      </div>
+      <div id="chatBody" style="flex: 1; overflow-y: auto; padding: 20px;"></div>
+    </div>
+  </div>
+
+  <!-- НОВОЕ: Модальное окно чата поддержки (Бот) -->
+  <div class="modal-overlay" id="supportModal">
+    <div class="modal-content" style="max-width: 500px; height: 500px; display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+      <div style="padding: 20px; border-bottom: 1px solid rgba(115,96,249,0.15); display: flex; justify-content: space-between; align-items: center;">
+        <div class="modal-title" style="margin: 0; text-align: left; font-size: 20px;">🤖 Помощник TUTOR SPACE</div>
+        <button class="close-modal" style="position: static; transform: none;" onclick="closeModal('supportModal')">✕</button>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; padding: 20px;">
+        <div id="supportMessages" style="flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px;">
+          <div class="msg in">Привет! Я виртуальный помощник. Чем могу помочь?</div>
+        </div>
+        <div class="chat-input-row" style="margin-top: 10px; padding: 0; border: none;">
+          <input type="text" id="supportInput" placeholder="Напишите вопрос..." onkeydown="if(event.key==='Enter')sendSupportMessage()">
+          <button class="chat-send" onclick="sendSupportMessage()">Отправить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- НОВОЕ: Модальное окно Библиотеки -->
+  <div class="modal-overlay" id="matModal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal('matModal')">✕</button>
+      <div class="modal-title">Мои материалы</div>
+      <div id="matBody"></div>
+    </div>
+  </div>
+
+  <!-- НОВОЕ: Модальное окно Заданий -->
+  <div class="modal-overlay" id="doneModal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal('doneModal')">✕</button>
+      <div class="modal-title">Мои сданные работы</div>
+      <div class="done-list" id="doneList"></div>
+      <div class="doc-editor" id="docEditor">
+        <h3 style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:500; color:var(--purple);" id="docTitle">Работа</h3>
+        <div class="doc-filename" id="docFilename"></div>
+        <textarea id="docContent" readonly></textarea>
+        <div class="doc-actions">
+          <button class="pkg-btn pkg-btn-secondary" onclick="closeDoc()">Назад к списку</button>
+        </div>
       </div>
     </div>
   </div>
@@ -243,6 +355,7 @@
     // === ЕДИНЫЕ КЛЮЧИ ХРАНИЛИЩА ===
     const MY_TEACHERS_KEY = 'myTeachersList';
     const MY_SCHEDULE_KEY = 'studentMySchedule';
+    const LIBRARY_KEY = 'tutorLibrary';
     
     // === ЕДИНАЯ БАЗА ПРЕПОДАВАТЕЛЕЙ (10 человек) ===
     const teacherDatabase = [
@@ -267,7 +380,6 @@
 
     function renderUpcoming() {
       const list = document.getElementById('upcomingList');
-      // Показываем и подтвержденные, и ожидающие занятия
       const tasks = getMyTasks().filter(t => t.type === 'lesson' && t.status !== 'cancelled');
       
       tasks.sort((a, b) => {
@@ -393,7 +505,7 @@
           </div>
           ${packagesHTML}
           <div class="pkg-actions">
-            <button class="pkg-btn pkg-btn-secondary" onclick="showToast('Открытие чата с ${teacher.name.split(' ')[0]}...')">Написать</button>
+            <button class="pkg-btn pkg-btn-secondary" onclick="openChat(${teacher.id})">Написать</button>
             <button class="pkg-btn pkg-btn-primary" onclick="openBuyModal(${teacher.id})">${btnText}</button>
           </div>
         `;
@@ -481,8 +593,198 @@
       saveMyTeachers(myTeachers);
       closeBuyModal();
       renderTeachersPackages();
+      checkTariffNotification();
       showToast(`✅ Пакет "${pkg.name}" успешно приобретен!`);
     }
+
+    // === ФУНКЦИИ ЧАТА С УЧИТЕЛЕМ ===
+    function openChat(teacherId = null) {
+      const myTeachers = getMyTeachers();
+      const body = document.getElementById('chatBody');
+      const titleEl = document.getElementById('chatTitle');
+
+      if (myTeachers.length === 0) {
+        titleEl.textContent = 'Чат';
+        body.innerHTML = `<div class="mat-empty"><h3>У вас пока нет преподавателей</h3><p>Найдите подходящего репетитора, чтобы начать обучение и общаться в чате.</p></div>`;
+        document.getElementById('chatModal').classList.add('show');
+        return;
+      }
+
+      // Если ID не передан и преподавателей много, показываем список
+      if (myTeachers.length > 1 && !teacherId) {
+        titleEl.textContent = 'Выберите преподавателя';
+        let html = '<div class="mat-list">';
+        myTeachers.forEach(entry => {
+          const t = getTeacherById(entry.teacherId);
+          if (t) {
+            const subjectsText = t.subjects.map(s => s.name).join(', ');
+            html += `<div class="mat-item" style="cursor:pointer; transition: transform 0.15s;" onmouseover="this.style.transform='translateX(4px)'" onmouseout="this.style.transform='none'" onclick="openChat(${t.id})">
+              <div class="mat-item-left">
+                <span class="mat-item-name">${escapeHtml(t.name)}</span>
+                <span class="mat-item-tag">${escapeHtml(subjectsText)}</span>
+              </div>
+              <button class="mat-download">Написать</button>
+            </div>`;
+          }
+        });
+        html += '</div>';
+        body.innerHTML = html;
+        document.getElementById('chatModal').classList.add('show');
+        return;
+      }
+
+      // Открываем чат с конкретным преподавателем
+      const targetId = teacherId || myTeachers[0].teacherId;
+      const teacher = getTeacherById(targetId);
+      if (!teacher) return;
+
+      titleEl.textContent = `Чат с ${teacher.name}`;
+      const chatKey = `chat_teacher_${targetId}`;
+      const msgs = loadChat(chatKey);
+
+      body.innerHTML = `
+        <div class="chat-window" style="height: 100%; border: none;">
+          <div class="chat-messages" id="chatMessages">
+            ${msgs.length ? msgs.map(m => `<div class="msg ${m.in ? 'in' : 'out'}">${escapeHtml(m.t)}</div>`).join('') : '<div class="mat-empty">Нет сообщений. Напишите преподавателю первым.</div>'}
+          </div>
+          <div class="chat-input-row">
+            <input type="text" id="chatInput" placeholder="Сообщение ${escapeHtml(teacher.name.split(' ')[0])}..." onkeydown="if(event.key==='Enter')sendChat(${targetId})">
+            <button class="chat-send" onclick="sendChat(${targetId})">Отправить</button>
+          </div>
+        </div>`;
+      
+      document.getElementById('chatModal').classList.add('show');
+      setTimeout(() => {
+        const box = document.getElementById('chatMessages');
+        if (box) box.scrollTop = box.scrollHeight;
+      }, 50);
+    }
+
+    function loadChat(key) { try { return JSON.parse(localStorage.getItem(key)) || []; } catch(e) { return []; } }
+    function saveChat(key, arr) { localStorage.setItem(key, JSON.stringify(arr)); }
+
+    function sendChat(teacherId) {
+      const inp = document.getElementById('chatInput');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      
+      const chatKey = `chat_teacher_${teacherId}`;
+      const msgs = loadChat(chatKey);
+      msgs.push({ in: false, t: txt, time: Date.now() });
+      saveChat(chatKey, msgs);
+      inp.value = '';
+      
+      // Обновляем отображение
+      const box = document.getElementById('chatMessages');
+      const userMsg = document.createElement('div');
+      userMsg.className = 'msg out';
+      userMsg.textContent = txt;
+      box.appendChild(userMsg);
+      box.scrollTop = box.scrollHeight;
+
+      // Имитация ответа
+      setTimeout(() => {
+        const currentMsgs = loadChat(chatKey);
+        const teacher = getTeacherById(teacherId);
+        const firstName = teacher ? teacher.name.split(' ')[0] : 'Преподаватель';
+        const replies = [
+          `Здравствуйте! Я получил ваше сообщение. ${firstName} скоро ответит подробнее.`,
+          `Отличный вопрос! Давайте обсудим это на ближайшем занятии.`,
+          `Спасибо за обращение! Я проверю расписание и напишу вам в ближайшее время.`,
+          `Добрый день! Да, конечно, мы можем это сделать.`
+        ];
+        const randomReply = replies[Math.floor(Math.random() * replies.length)];
+        currentMsgs.push({ in: true, t: randomReply, time: Date.now() });
+        saveChat(chatKey, currentMsgs);
+        
+        const botMsg = document.createElement('div');
+        botMsg.className = 'msg in';
+        botMsg.textContent = randomReply;
+        box.appendChild(botMsg);
+        box.scrollTop = box.scrollHeight;
+      }, 1500);
+    }
+
+    // === НОВЫЕ ФУНКЦИИ ДЛЯ ЧАТА ПОДДЕРЖКИ ===
+    function openSupportChat() {
+      document.getElementById('supportModal').classList.add('show');
+      const msgContainer = document.getElementById('supportMessages');
+      // Очищаем историю при открытии (или можно сохранять, если нужно)
+      // msgContainer.innerHTML = '<div class="msg in">Привет! Я виртуальный помощник. Чем могу помочь?</div>';
+    }
+
+    function sendSupportMessage() {
+      const input = document.getElementById('supportInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const msgContainer = document.getElementById('supportMessages');
+      
+      // Сообщение пользователя
+      const userMsg = document.createElement('div');
+      userMsg.className = 'msg out';
+      userMsg.textContent = text;
+      msgContainer.appendChild(userMsg);
+      
+      input.value = '';
+      msgContainer.scrollTop = msgContainer.scrollHeight;
+
+      // Имитация ответа бота
+      setTimeout(() => {
+        const botMsg = document.createElement('div');
+        botMsg.className = 'msg in';
+        
+        // Простая логика ответов
+        const lowerText = text.toLowerCase();
+        if (lowerText.includes('тариф') || lowerText.includes('оплат')) {
+          botMsg.textContent = 'Чтобы управлять пакетами занятий, перейдите в раздел "Тариф и оплата" в меню профиля.';
+        } else if (lowerText.includes('расписан') || lowerText.includes('урок')) {
+          botMsg.textContent = 'Ваше расписание доступно во вкладке "Календарь". Там вы можете видеть все предстоящие занятия.';
+        } else if (lowerText.includes('преподавател')) {
+          botMsg.textContent = 'Вы можете найти нового преподавателя или посмотреть список текущих в разделе "Мой профиль" -> "Преподаватели".';
+        } else {
+          botMsg.textContent = 'Спасибо за сообщение! Наш оператор скоро подключится к чату. А пока вы можете посмотреть раздел "Помощь".';
+        }
+        
+        msgContainer.appendChild(botMsg);
+        msgContainer.scrollTop = msgContainer.scrollHeight;
+      }, 1000);
+    }
+
+    // === ФУНКЦИИ БИБЛИОТЕКИ ===
+    function openMaterials() {
+      const myId = 'current_student';
+      const lib = loadLibrary().filter(f => !f.isPrivate && (f.sharedWithAll || (f.sharedWith || []).includes(myId)));
+      const body = document.getElementById('matBody');
+      if (!lib.length) { body.innerHTML = '<div class="mat-empty">Пока нет доступных материалов.<br>Преподаватель откроет доступ из Библиотеки.</div>'; }
+      else { body.innerHTML = `<div class="mat-list">${lib.map(f => `<div class="mat-item"><div class="mat-item-left"><span class="mat-item-name">${escapeHtml(f.name)}</span><span class="mat-item-tag">${f.sharedWithAll ? 'для всех' : 'для меня'}</span></div><button class="mat-download" onclick="downloadLibFile(${f.id})">Скачать</button></div>`).join('')}</div>`; }
+      document.getElementById('matModal').classList.add('show');
+    }
+    function downloadLibFile(id) { const f = loadLibrary().find(x => x.id === id); if (!f || !f.data) { showToast('Файл недоступен'); return; } const a = document.createElement('a'); a.href = f.data; a.download = f.name; a.click(); }
+    function loadLibrary() { try { return JSON.parse(localStorage.getItem(LIBRARY_KEY)) || []; } catch(e) { return []; } }
+
+    // === ФУНКЦИИ ЗАДАНИЙ ===
+    function openDone() {
+      let subs = []; try { subs = JSON.parse(localStorage.getItem('studentSubmissions') || '[]'); } catch(e) {}
+      const list = document.getElementById('doneList');
+      if (!subs.length) { list.innerHTML = '<div class="mat-empty">Вы ещё не сдавали работы.</div>'; }
+      else { list.innerHTML = subs.map((s, i) => `<div class="done-item"><div class="done-info"><div class="done-student">${escapeHtml(s.title || 'Работа')}</div><div class="done-orig">${escapeHtml(s.subject || '')} · ${escapeHtml(s.date || '')}</div></div><span class="done-status ${s.status === 'checked' ? 'ds-checked' : 'ds-new'}">${s.status === 'checked' ? 'Проверено' : 'На проверке'}</span><button class="done-open" onclick="openDoc(${i})">Открыть</button></div>`).join(''); }
+      document.getElementById('docEditor').classList.remove('show');
+      document.getElementById('doneList').style.display = 'flex';
+      document.getElementById('doneModal').classList.add('show');
+    }
+    function openDoc(i) {
+      let subs = []; try { subs = JSON.parse(localStorage.getItem('studentSubmissions') || '[]'); } catch(e) {}
+      const s = subs[i]; if (!s) return;
+      document.getElementById('docTitle').textContent = s.title || 'Работа';
+      document.getElementById('docFilename').textContent = s.filename || '';
+      document.getElementById('docContent').value = s.content || '';
+      document.getElementById('doneList').style.display = 'none';
+      document.getElementById('docEditor').classList.add('show');
+    }
+    function closeDoc() { document.getElementById('docEditor').classList.remove('show'); document.getElementById('doneList').style.display = 'flex'; }
+
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
 
     function toggleMenu(event) {
       event.stopPropagation();
@@ -495,6 +797,8 @@
       if (event.target.classList.contains('modal-overlay')) event.target.classList.remove('show');
     };
 
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
     let toastTimer;
     function showToast(m) {
       const t = document.getElementById('toast');
@@ -503,16 +807,47 @@
       toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
     }
 
+    // === ПРОВЕРКА УВЕДОМЛЕНИЯ О ТАРИФЕ ===
+    function checkTariffNotification() {
+      try {
+        const teachers = JSON.parse(localStorage.getItem(MY_TEACHERS_KEY)) || [];
+        let hasLowBalance = false;
+        
+        teachers.forEach(t => {
+          if (t.purchasedPackages) {
+            t.purchasedPackages.forEach(p => {
+              if (p.remaining < 3) hasLowBalance = true;
+            });
+          }
+        });
+
+        const tariffLink = document.getElementById('tariffLink');
+        if (tariffLink) {
+          const existingBadge = tariffLink.querySelector('.nav-badge');
+          if (hasLowBalance && !existingBadge) {
+            const badge = document.createElement('span');
+            badge.className = 'nav-badge';
+            badge.textContent = '!';
+            tariffLink.appendChild(badge);
+          } else if (!hasLowBalance && existingBadge) {
+            existingBadge.remove();
+          }
+        }
+      } catch (e) {}
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       renderUpcoming();
       renderTeachersPackages();
+      checkTariffNotification();
     });
     
-    // Кросс-вкладочная синхронизация (обновляет страницу, если расписание изменилось в другой вкладке)
+    // Кросс-вкладочная синхронизация
     window.addEventListener('storage', (e) => {
-      if (e.key === MY_TEACHERS_KEY || e.key === MY_SCHEDULE_KEY) {
+      if (e.key === MY_TEACHERS_KEY || e.key === MY_SCHEDULE_KEY || e.key === LIBRARY_KEY) {
         renderUpcoming();
         renderTeachersPackages();
+        checkTariffNotification();
       }
     });
   </script>

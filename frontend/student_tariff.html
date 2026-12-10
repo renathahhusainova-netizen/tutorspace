@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TUTOR SPACE — Тариф и оплата</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg-main: #FFF1EB; --purple: #7360F9; --purple-light: #EAE5FF; --purple-card: #CDC3FA; --purple-field: #E6DCF6; --green: #B9D440; --text-dark: #111111; --orange: #F5A623; --red: #D44040; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: var(--bg-main); font-family: 'Inter', sans-serif; color: var(--text-dark); -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; min-height: 100vh; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; width: 100%; }
+    .header { padding: 24px 0; }
+    .header-container { display: flex; justify-content: space-between; align-items: center; }
+    .logo { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+    .logo-text { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 600; color: var(--purple); line-height: 1.1; text-transform: uppercase; display: inline-block; text-align: center; }
+    .header-nav { display: flex; gap: 40px; }
+    .nav-link { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 400; color: var(--text-dark); text-decoration: none; text-transform: uppercase; transition: color 0.2s; }
+    .nav-link:hover, .nav-link.active { color: var(--purple); }
+    .header-profile { position: relative; }
+    .avatar { width: 56px; height: 56px; background: var(--purple-field); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: opacity 0.2s; }
+    .avatar:hover { opacity: 0.8; }
+    .dropdown-menu { position: absolute; top: 70px; right: 0; width: 340px; background: var(--bg-main); border: 1px solid var(--purple); border-radius: 22px; padding: 32px 0; display: none; flex-direction: column; z-index: 100; box-shadow: 0 10px 30px rgba(115,96,249,.15); }
+    .dropdown-menu.show { display: flex; }
+    .dropdown-link { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 400; color: var(--purple); text-decoration: none; padding: 12px 40px; transition: background 0.2s; white-space: nowrap; position: relative; }
+    .dropdown-link:hover { background: rgba(115,96,249,.05); }
+    .dropdown-divider { height: 1px; background: var(--purple); opacity: 0.2; margin: 20px 40px; }
+    .main-content { padding: 40px 0 80px; flex: 1; }
+    .page-title { font-family: 'Unbounded', sans-serif; font-size: 36px; font-weight: 500; margin-bottom: 12px; }
+    .page-subtitle { font-size: 18px; color: #666; margin-bottom: 40px; }
+    .billing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 24px; }
+    .billing-card { background: #fff; border-radius: 20px; padding: 28px; border: 1px solid rgba(115,96,249,0.1); transition: transform 0.2s, box-shadow 0.2s; }
+    .billing-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(115,96,249,0.1); }
+    .billing-card.low-balance { border-color: var(--orange); background: rgba(245, 166, 35, 0.03); }
+    .billing-card.critical-balance { border-color: var(--red); background: rgba(212, 64, 64, 0.03); animation: pulse-border 2s infinite; }
+    @keyframes pulse-border { 0% { box-shadow: 0 0 0 0 rgba(212, 64, 64, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(212, 64, 64, 0); } 100% { box-shadow: 0 0 0 0 rgba(212, 64, 64, 0); } }
+    .billing-header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .billing-avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--purple-field); display: flex; align-items: center; justify-content: center; font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 600; color: var(--purple); flex-shrink: 0; }
+    .billing-teacher-name { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 500; }
+    .billing-subjects { font-size: 13px; color: #666; margin-top: 4px; }
+    .pkg-item { background: var(--bg-main); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    .pkg-item:last-child { margin-bottom: 0; }
+    .pkg-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .pkg-name { font-family: 'Unbounded', sans-serif; font-size: 15px; font-weight: 500; }
+    .pkg-remain { font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 600; }
+    .pkg-remain.low { color: var(--orange); }
+    .pkg-remain.critical { color: var(--red); }
+    .progress-bg { width: 100%; height: 8px; background: rgba(115,96,249,0.15); border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+    .progress-fill { height: 100%; border-radius: 10px; transition: width 0.5s ease; background: var(--purple); }
+    .progress-fill.low { background: var(--orange); }
+    .progress-fill.critical { background: var(--red); }
+    .warning-box { background: rgba(245, 166, 35, 0.1); color: #b47b00; border-radius: 10px; padding: 12px 14px; font-size: 13px; font-weight: 600; margin-top: 12px; display: flex; align-items: center; gap: 8px; }
+    .warning-box.critical { background: rgba(212, 64, 64, 0.1); color: var(--red); }
+    .billing-actions { margin-top: 20px; display: flex; gap: 12px; }
+    .btn { flex: 1; height: 46px; border: none; border-radius: 12px; font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: opacity 0.2s; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+    .btn:hover { opacity: 0.85; }
+    .btn-primary { background: var(--purple); color: var(--green); }
+    .btn-secondary { background: var(--purple-field); color: var(--purple); }
+    .empty-state { text-align: center; padding: 80px 20px; color: var(--purple); background: var(--purple-card); border-radius: 24px; }
+    .empty-state h3 { font-family: 'Unbounded', sans-serif; font-size: 24px; margin-bottom: 12px; }
+    .empty-state p { font-size: 16px; opacity: 0.8; margin-bottom: 24px; }
+    
+    /* Стили для модальных окон (Библиотека, Задания, Чат) */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(17,17,17,.45); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
+    .modal-overlay.show { display: flex; }
+    .modal-content { width: 560px; max-width: 100%; background: var(--bg-main); border-radius: 24px; border: 1px solid var(--purple); position: relative; padding: 36px; box-shadow: 0 20px 60px rgba(115,96,249,0.25); max-height: 90vh; overflow-y: auto; }
+    .modal-title { color: var(--purple); font-size: 24px; font-family: 'Unbounded', sans-serif; font-weight: 500; margin-bottom: 24px; text-align: center; }
+    .close-modal { position: absolute; top: 20px; right: 20px; width: 36px; height: 36px; border-radius: 10px; background: var(--purple-field); border: none; color: var(--purple); font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+    .close-modal:hover { background: var(--purple); color: var(--green); transform: rotate(90deg); }
+
+    /* Стили для чата */
+    .chat-window { display: flex; flex-direction: column; background: #fff; border-radius: 16px; border: 1px solid rgba(115,96,249,.15); overflow: hidden; height: 460px; }
+    .chat-messages { flex: 1; padding: 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .msg { max-width: 75%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.4; }
+    .msg.in { background: var(--purple-field); align-self: flex-start; }
+    .msg.out { background: var(--green); color: var(--purple); align-self: flex-end; }
+    .chat-input-row { display: flex; gap: 10px; padding: 14px; border-top: 1px solid rgba(115,96,249,.15); }
+    .chat-input-row input { flex: 1; height: 46px; border: none; border-radius: 12px; background: var(--purple-field); padding: 0 16px; font-family: 'Inter', sans-serif; font-size: 15px; outline: none; }
+    .chat-send { height: 46px; padding: 0 22px; border: none; border-radius: 12px; background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 14px; cursor: pointer; }
+    .chat-send:hover { opacity: .85; }
+    
+    /* Стили для Библиотеки и Заданий */
+    .mat-list { display: flex; flex-direction: column; gap: 10px; }
+    .mat-item { display: flex; justify-content: space-between; align-items: center; background: #fff; border: 1px solid rgba(115,96,249,.15); border-radius: 12px; padding: 14px 16px; gap: 12px; flex-wrap: wrap; }
+    .mat-item-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .mat-item-name { font-weight: 600; font-size: 14px; word-break: break-word; }
+    .mat-item-tag { font-size: 11px; font-weight: 600; text-transform: uppercase; padding: 3px 10px; border-radius: 8px; background: var(--purple-light); color: var(--purple); white-space: nowrap; }
+    .mat-empty { color: #847BC5; font-style: italic; font-size: 14px; padding: 20px 0; text-align: center; }
+    .mat-download { height: 38px; padding: 0 16px; border: none; border-radius: 10px; background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 12px; cursor: pointer; }
+    .mat-download:hover { opacity: .85; }
+
+    /* Стили для списка заданий */
+    .done-list { display: flex; flex-direction: column; gap: 12px; }
+    .done-item { background: #fff; border: 1px solid rgba(115,96,249,.15); border-radius: 14px; padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .done-info { flex: 1; min-width: 200px; }
+    .done-student { font-family: 'Unbounded', sans-serif; font-size: 16px; font-weight: 500; }
+    .done-orig { font-size: 13px; color: #666; margin-top: 4px; }
+    .done-status { font-family: 'Unbounded', sans-serif; font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 20px; white-space: nowrap; }
+    .ds-new { background: var(--green); color: var(--purple); }
+    .ds-checked { background: var(--purple-field); color: var(--purple); }
+    .done-open { height: 42px; padding: 0 18px; border: none; border-radius: 12px; background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 13px; cursor: pointer; }
+    .done-open:hover { opacity: .85; }
+    
+    /* Редактор/просмотр документа */
+    .doc-editor { display: none; flex-direction: column; gap: 14px; }
+    .doc-editor.show { display: flex; }
+    .doc-editor textarea { width: 100%; min-height: 220px; border: 1px solid rgba(115,96,249,.2); border-radius: 14px; background: #fff; padding: 18px; font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; outline: none; resize: vertical; }
+    .doc-filename { font-family: 'Unbounded', sans-serif; font-size: 14px; color: var(--purple); background: var(--purple-light); padding: 10px 16px; border-radius: 10px; word-break: break-all; }
+    .doc-actions { display: flex; gap: 12px; }
+    .doc-btn { height: 44px; padding: 0 22px; border: none; border-radius: 12px; font-family: 'Unbounded', sans-serif; font-size: 14px; cursor: pointer; }
+    .doc-btn.secondary { background: var(--purple-field); color: var(--purple); }
+    .doc-btn:hover { opacity: .85; }
+
+    .footer { background: var(--purple-card); padding: 60px 0 40px; margin-top: auto; }
+    .footer-container { display: flex; flex-direction: column; align-items: flex-start; }
+    .footer-logo { display: flex; align-items: center; justify-content: center; text-decoration: none; margin-bottom: 40px; }
+    .footer-nav { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+    .footer-link { font-family: 'Inter', sans-serif; font-size: 30px; font-weight: 500; color: var(--purple); text-decoration: none; transition: opacity 0.2s; }
+    .footer-link:hover { opacity: 0.7; }
+    .footer-copy { font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 500; color: var(--purple); align-self: flex-end; }
+    .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--purple); color: var(--green); font-family: 'Unbounded', sans-serif; font-size: 15px; padding: 16px 28px; border-radius: 16px; box-shadow: 0 10px 30px rgba(115,96,249,.3); opacity: 0; pointer-events: none; transition: .3s; z-index: 2000; max-width: 90%; text-align: center; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .nav-badge { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; background: var(--red); color: #fff; border-radius: 50%; font-size: 11px; font-weight: bold; position: absolute; right: 20px; top: 50%; transform: translateY(-50%); }
+    @media (max-width: 1024px) { .billing-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 768px) { .header-nav { display: none; } .page-title { font-size: 28px; } .footer-copy { align-self: center; text-align: center; margin-top: 20px; } .dropdown-menu { width: 280px; } .dropdown-link { font-size: 14px; padding: 10px 30px; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-container">
+      <a href="student_dashboard.html" class="logo"><span class="logo-text">TUTOR<br>SPACE</span></a>
+      <nav class="header-nav">
+        <a href="student_dashboard.html" class="nav-link">Главная</a>
+        <a href="student_lessons.html" class="nav-link">Занятия</a>
+        <a href="studentschedule.html" class="nav-link">Календарь</a>
+        <!-- ИЗМЕНЕНИЕ: Добавлены onclick обработчики -->
+        <a href="#" class="nav-link" onclick="openDone(); return false;">Задания</a>
+        <a href="#" class="nav-link" onclick="openMaterials(); return false;">Библиотека</a>
+      </nav>
+      <div class="header-profile">
+        <div class="avatar" onclick="toggleMenu(event)">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z" fill="#7360F9"/><path d="M12 14C7.58172 14 4 17.5817 4 22H20C20 17.5817 16.4183 14 12 14Z" fill="#7360F9"/></svg>
+        </div>
+        <div class="dropdown-menu" id="profileMenu">
+          <a href="studentprofil.html" class="dropdown-link">Мой профиль</a>
+          <a href="studentprofil.html#teachers" class="dropdown-link">Преподаватели</a>
+          <a href="student_tariff.html" class="dropdown-link" id="tariffLink">Тариф и оплата</a>
+          <a href="#" class="dropdown-link" onclick="event.preventDefault(); openMaterials();">Материалы</a>
+          <a href="#" class="dropdown-link" onclick="event.preventDefault(); showToast('Ссылка скопирована! Отправьте её другу')">Пригласить друга</a>
+          <div class="dropdown-divider"></div>
+          <!-- ИЗМЕНЕНИЕ: Кнопка помощи теперь открывает чат-бота -->
+          <a href="#" class="dropdown-link" onclick="event.preventDefault(); openSupportChat()">Помощь и поддержка</a>
+          <a href="#" class="dropdown-link">Выйти</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <h1 class="page-title">Тариф и оплата</h1>
+      
+      <div class="billing-grid" id="billingGrid"></div>
+      
+      <!-- Обновленное пустое состояние с призывом к действию -->
+      <div class="empty-state" id="billingEmpty" style="display: none;">
+        <h3>У вас пока нет преподавателей и активных пакетов</h3>
+        <p>Чтобы приобрести занятия, сначала найдите подходящего репетитора и добавьте его в свой список.</p>
+        <a href="studentprofil.html#teachers" class="btn btn-primary" style="width: auto; padding: 0 32px; margin: 0 auto;">🔍 Найти преподавателя</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- НОВОЕ: Модальное окно чата поддержки (Бот) -->
+  <div class="modal-overlay" id="supportModal">
+    <div class="modal-content" style="max-width: 500px; height: 500px; display: flex; flex-direction: column; padding: 0; overflow: hidden;">
+      <div style="padding: 20px; border-bottom: 1px solid rgba(115,96,249,0.15); display: flex; justify-content: space-between; align-items: center;">
+        <div class="modal-title" style="margin: 0; text-align: left; font-size: 20px;">🤖 Помощник TUTOR SPACE</div>
+        <button class="close-modal" style="position: static; transform: none;" onclick="closeModal('supportModal')">✕</button>
+      </div>
+      <div style="flex: 1; display: flex; flex-direction: column; padding: 20px;">
+        <div id="supportMessages" style="flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px;">
+          <div class="msg in">Привет! Я виртуальный помощник. Чем могу помочь?</div>
+        </div>
+        <div class="chat-input-row" style="margin-top: 10px; padding: 0; border: none;">
+          <input type="text" id="supportInput" placeholder="Напишите вопрос..." onkeydown="if(event.key==='Enter')sendSupportMessage()">
+          <button class="chat-send" onclick="sendSupportMessage()">Отправить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- НОВОЕ: Модальное окно Библиотеки -->
+  <div class="modal-overlay" id="matModal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal('matModal')">✕</button>
+      <div class="modal-title">Мои материалы</div>
+      <div id="matBody"></div>
+    </div>
+  </div>
+
+  <!-- НОВОЕ: Модальное окно Заданий -->
+  <div class="modal-overlay" id="doneModal">
+    <div class="modal-content">
+      <button class="close-modal" onclick="closeModal('doneModal')">✕</button>
+      <div class="modal-title">Мои сданные работы</div>
+      <div class="done-list" id="doneList"></div>
+      <div class="doc-editor" id="docEditor">
+        <h3 style="font-family:'Unbounded',sans-serif;font-size:18px;font-weight:500; color:var(--purple);" id="docTitle">Работа</h3>
+        <div class="doc-filename" id="docFilename"></div>
+        <textarea id="docContent" readonly></textarea>
+        <div class="doc-actions">
+          <button class="btn btn-secondary" onclick="closeDoc()">Назад к списку</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <div class="container footer-container">
+      <a href="student_dashboard.html" class="footer-logo"><span class="logo-text">TUTOR<br>SPACE</span></a>
+      <nav class="footer-nav">
+        <a href="#" class="footer-link">Помощь</a>
+        <a href="#" class="footer-link">Поддержка</a>
+        <a href="studentprofil.html" class="footer-link">Настройки аккаунта</a>
+      </nav>
+      <p class="footer-copy">© 2026 TutorSpace. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <script>
+    const MY_TEACHERS_KEY = 'myTeachersList';
+    const LIBRARY_KEY = 'tutorLibrary';
+    
+    // Единая полная база данных преподавателей
+    const teacherDatabase = [
+      { id: 1, name: "Иванов Иван Иванович", nick: "@ivan_math", city: "Москва", timezone: "МСК (UTC+3)", experience: "7 лет", expYears: 7, basePrice: 1500, about: "Люблю математику и помогаю ученикам полюбить её тоже.", subjects: [{ name: "Математика", sub: "Алгебра и Геометрия" }, { name: "Физика" }], packages: [{ name: "Старт", count: 4, price: 5600, conditions: "Индивидуально", subjects: [{ name: "Математика" }] }, { name: "Стандарт", count: 8, price: 10400, conditions: "Индивидуально + проверка ДЗ", subjects: [{ name: "Математика" }, { name: "Физика" }] }] },
+      { id: 2, name: "Петрова Анна Сергеевна", nick: "@anna_rus", city: "Санкт-Петербург", timezone: "МСК (UTC+3)", experience: "5 лет", expYears: 5, basePrice: 1200, about: "Филолог по образованию. Помогаю полюбить чтение.", subjects: [{ name: "Русский язык" }, { name: "Литература" }], packages: [{ name: "Базовый", count: 4, price: 4400, conditions: "Индивидуально", subjects: [{ name: "Русский язык" }] }, { name: "Подготовка к ОГЭ", count: 8, price: 8000, conditions: "Индивидуально + пробники", subjects: [{ name: "Русский язык" }, { name: "Литература" }] }] },
+      { id: 3, name: "Сидоров Дмитрий Олегович", nick: "@dmitry_code", city: "Казань", timezone: "МСК (UTC+3)", experience: "4 года", expYears: 4, basePrice: 1800, about: "Практикующий разработчик. Обучаю программированию с нуля.", subjects: [{ name: "Информатика", sub: "Python и C++" }], packages: [{ name: "Введение в IT", count: 4, price: 6800, conditions: "Индивидуально", subjects: [{ name: "Информатика" }] }, { name: "Продвинутый", count: 8, price: 12800, conditions: "Индивидуально + проекты", subjects: [{ name: "Информатика" }] }] },
+      { id: 4, name: "Смирнова Елена Викторовна", nick: "@elena_en", city: "Новосибирск", timezone: "Красноярск (UTC+7)", experience: "10 лет", expYears: 10, basePrice: 1300, about: "Сертифицированный преподаватель английского языка (CELTA).", subjects: [{ name: "Английский язык", sub: "Разговорный и грамматика" }], packages: [{ name: "Разговорный клуб", count: 4, price: 4800, conditions: "Мини-группа", subjects: [{ name: "Английский язык" }] }, { name: "Интенсив", count: 8, price: 8800, conditions: "Индивидуально", subjects: [{ name: "Английский язык" }] }] },
+      { id: 5, name: "Кузнецов Максим Андреевич", nick: "@max_science", city: "Екатеринбург", timezone: "Екб (UTC+5)", experience: "6 лет", expYears: 6, basePrice: 1600, about: "Кандидат химических наук. Объясняю сложные процессы простым языком.", subjects: [{ name: "Химия" }, { name: "Биология" }], packages: [{ name: "Основа", count: 4, price: 6000, conditions: "Индивидуально", subjects: [{ name: "Химия" }] }, { name: "ЕГЭ Профиль", count: 8, price: 11200, conditions: "Индивидуально + материалы", subjects: [{ name: "Химия" }, { name: "Биология" }] }] },
+      { id: 6, name: "Васильева Ольга Дмитриевна", nick: "@olga_primary", city: "Москва", timezone: "МСК (UTC+3)", experience: "12 лет", expYears: 12, basePrice: 1000, about: "Учитель высшей категории. Помогаю младшим школьникам.", subjects: [{ name: "Начальная школа", sub: "Все предметы 1-4 класс" }], packages: [{ name: "Помощь с ДЗ", count: 4, price: 3600, conditions: "Индивидуально", subjects: [{ name: "Начальная школа" }] }, { name: "Комплекс", count: 8, price: 6400, conditions: "Индивидуально + связь с родителями", subjects: [{ name: "Начальная школа" }] }] },
+      { id: 7, name: "Попов Артем Игоревич", nick: "@artem_history", city: "Нижний Новгород", timezone: "МСК (UTC+3)", experience: "8 лет", expYears: 8, basePrice: 1400, about: "Историк с опытом работы в музее.", subjects: [{ name: "История" }, { name: "Обществознание" }], packages: [{ name: "Базовый курс", count: 4, price: 5600, conditions: "Индивидуально", subjects: [{ name: "История" }] }, { name: "ЕГЭ Максимум", count: 8, price: 9600, conditions: "Индивидуально + эссе", subjects: [{ name: "История" }, { name: "Обществознание" }] }] },
+      { id: 8, name: "Новикова Мария Павловна", nick: "@maria_es", city: "Сочи", timezone: "МСК (UTC+3)", experience: "5 лет", expYears: 5, basePrice: 1500, about: "Жила и училась в Испании. Преподаю современный разговорный испанский.", subjects: [{ name: "Испанский язык" }], packages: [{ name: "A1-A2 Старт", count: 4, price: 5600, conditions: "Индивидуально", subjects: [{ name: "Испанский язык" }] }, { name: "Полный курс", count: 8, price: 10400, conditions: "Индивидуально + разговорная практика", subjects: [{ name: "Испанский язык" }] }] },
+      { id: 9, name: "Федоров Сергей Владимирович", nick: "@sergey_phys", city: "Самара", timezone: "МСК (UTC+3)", experience: "9 лет", expYears: 9, basePrice: 2000, about: "Готовлю призеров олимпиад по физике.", subjects: [{ name: "Физика", sub: "Углубленная и олимпиадная" }], packages: [{ name: "Олимпиадный старт", count: 4, price: 8000, conditions: "Индивидуально", subjects: [{ name: "Физика" }] }, { name: "Полный курс", count: 8, price: 15200, conditions: "Индивидуально + задачи", subjects: [{ name: "Физика" }] }] },
+      { id: 10, name: "Морозова Татьяна Александровна", nick: "@tanya_ege", city: "Ростов-на-Дону", timezone: "МСК (UTC+3)", experience: "11 лет", expYears: 11, basePrice: 1700, about: "Эксперт ЕГЭ. Знаю все тонкости проверки работ.", subjects: [{ name: "Математика", sub: "Профильный ЕГЭ" }], packages: [{ name: "Интенсив перед экзаменом", count: 4, price: 6400, conditions: "Индивидуально", subjects: [{ name: "Математика" }] }, { name: "ЕГЭ Профиль", count: 8, price: 12800, conditions: "Индивидуально + пробники", subjects: [{ name: "Математика" }] }] }
+    ];
+
+    function getMyTeachers() { try { return JSON.parse(localStorage.getItem(MY_TEACHERS_KEY)) || []; } catch (e) { return []; } }
+    function getTeacherById(id) { return teacherDatabase.find(t => t.id === id) || null; }
+
+    function renderBilling() {
+      const grid = document.getElementById('billingGrid');
+      const empty = document.getElementById('billingEmpty');
+      const myTeachers = getMyTeachers();
+      
+      grid.innerHTML = '';
+      let hasPackages = false;
+      let hasLowBalanceGlobal = false;
+
+      // Проверяем, есть ли вообще преподаватели и пакеты
+      myTeachers.forEach(entry => {
+        if (!entry.purchasedPackages || entry.purchasedPackages.length === 0) return;
+        const teacher = getTeacherById(entry.teacherId);
+        if (!teacher) return;
+
+        hasPackages = true;
+        const initials = teacher.name.split(' ').map(w => w[0]).slice(0, 2).join('');
+        const subjectsText = teacher.subjects.map(s => s.sub ? `${s.name}: ${s.sub}` : s.name).join(', ');
+
+        let packagesHTML = '';
+        entry.purchasedPackages.forEach(pkg => {
+          const remain = pkg.remaining;
+          const percentUsed = Math.round(((pkg.count - remain) / pkg.count) * 100);
+          let fillClass = '', remainClass = '', warningHTML = '', cardClass = '';
+
+          if (remain < 3) {
+            fillClass = 'critical'; remainClass = 'critical'; cardClass = 'critical-balance'; hasLowBalanceGlobal = true;
+            warningHTML = `<div class="warning-box critical">⚠️ Осталось менее 3 занятий! Рекомендуется продлить пакет.</div>`;
+          } else if (remain <= 4) {
+            fillClass = 'low'; remainClass = 'low'; cardClass = 'low-balance'; hasLowBalanceGlobal = true;
+            warningHTML = `<div class="warning-box">💡 Осталось мало занятий. Подумайте о продлении.</div>`;
+          }
+
+          packagesHTML += `<div class="pkg-item"><div class="pkg-top"><div class="pkg-name">${pkg.name}</div><div class="pkg-remain ${remainClass}">Ост: ${remain} из ${pkg.count}</div></div><div class="progress-bg"><div class="progress-fill ${fillClass}" style="width: ${percentUsed}%"></div></div>${warningHTML}</div>`;
+        });
+
+        const card = document.createElement('div');
+        card.className = `billing-card ${cardClass}`;
+        card.innerHTML = `
+          <div class="billing-header">
+            <div class="billing-avatar">${initials}</div>
+            <div><div class="billing-teacher-name">${teacher.name}</div><div class="billing-subjects">${subjectsText}</div></div>
+          </div>
+          ${packagesHTML}
+          <div class="billing-actions">
+            <a href="studentprofil.html#teachers" class="btn btn-secondary">Профиль</a>
+            <button class="btn btn-primary" onclick="extendPackage(${teacher.id})">Продлить занятия</button>
+          </div>`;
+        grid.appendChild(card);
+      });
+
+      // Показываем пустое состояние, если пакетов нет
+      empty.style.display = hasPackages ? 'none' : 'block';
+      updateTariffBadge(hasLowBalanceGlobal);
+    }
+
+    function updateTariffBadge(hasLowBalance) {
+      const tariffLink = document.getElementById('tariffLink');
+      if (!tariffLink) return;
+      const existingBadge = tariffLink.querySelector('.nav-badge');
+      if (hasLowBalance && !existingBadge) {
+        const badge = document.createElement('span');
+        badge.className = 'nav-badge';
+        badge.textContent = '!';
+        tariffLink.appendChild(badge);
+      } else if (!hasLowBalance && existingBadge) {
+        existingBadge.remove();
+      }
+    }
+
+    function extendPackage(teacherId) {
+      window.location.href = `studentprofil.html#teachers`;
+      showToast('Выберите преподавателя в списке, чтобы продлить пакет');
+    }
+
+    function toggleMenu(event) { event.stopPropagation(); document.getElementById('profileMenu').classList.toggle('show'); }
+    window.onclick = function(event) { 
+      const menu = document.getElementById('profileMenu'); 
+      if (menu.classList.contains('show')) menu.classList.remove('show'); 
+      if (event.target.classList.contains('modal-overlay')) event.target.classList.remove('show');
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const t = document.getElementById('toast');
+      t.textContent = message; t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    // === ФУНКЦИИ БИБЛИОТЕКИ ===
+    function openMaterials() {
+      const myId = 'current_student';
+      const lib = loadLibrary().filter(f => !f.isPrivate && (f.sharedWithAll || (f.sharedWith || []).includes(myId)));
+      const body = document.getElementById('matBody');
+      if (!lib.length) { body.innerHTML = '<div class="mat-empty">Пока нет доступных материалов.<br>Преподаватель откроет доступ из Библиотеки.</div>'; }
+      else { body.innerHTML = `<div class="mat-list">${lib.map(f => `<div class="mat-item"><div class="mat-item-left"><span class="mat-item-name">${escapeHtml(f.name)}</span><span class="mat-item-tag">${f.sharedWithAll ? 'для всех' : 'для меня'}</span></div><button class="mat-download" onclick="downloadLibFile(${f.id})">Скачать</button></div>`).join('')}</div>`; }
+      document.getElementById('matModal').classList.add('show');
+    }
+    function downloadLibFile(id) { const f = loadLibrary().find(x => x.id === id); if (!f || !f.data) { showToast('Файл недоступен'); return; } const a = document.createElement('a'); a.href = f.data; a.download = f.name; a.click(); }
+    function loadLibrary() { try { return JSON.parse(localStorage.getItem(LIBRARY_KEY)) || []; } catch(e) { return []; } }
+
+    // === ФУНКЦИИ ЗАДАНИЙ ===
+    function openDone() {
+      let subs = []; try { subs = JSON.parse(localStorage.getItem('studentSubmissions') || '[]'); } catch(e) {}
+      const list = document.getElementById('doneList');
+      if (!subs.length) { list.innerHTML = '<div class="mat-empty">Вы ещё не сдавали работы.</div>'; }
+      else { list.innerHTML = subs.map((s, i) => `<div class="done-item"><div class="done-info"><div class="done-student">${escapeHtml(s.title || 'Работа')}</div><div class="done-orig">${escapeHtml(s.subject || '')} · ${escapeHtml(s.date || '')}</div></div><span class="done-status ${s.status === 'checked' ? 'ds-checked' : 'ds-new'}">${s.status === 'checked' ? 'Проверено' : 'На проверке'}</span><button class="done-open" onclick="openDoc(${i})">Открыть</button></div>`).join(''); }
+      document.getElementById('docEditor').classList.remove('show');
+      document.getElementById('doneList').style.display = 'flex';
+      document.getElementById('doneModal').classList.add('show');
+    }
+    function openDoc(i) {
+      let subs = []; try { subs = JSON.parse(localStorage.getItem('studentSubmissions') || '[]'); } catch(e) {}
+      const s = subs[i]; if (!s) return;
+      document.getElementById('docTitle').textContent = s.title || 'Работа';
+      document.getElementById('docFilename').textContent = s.filename || '';
+      document.getElementById('docContent').value = s.content || '';
+      document.getElementById('doneList').style.display = 'none';
+      document.getElementById('docEditor').classList.add('show');
+    }
+    function closeDoc() { document.getElementById('docEditor').classList.remove('show'); document.getElementById('doneList').style.display = 'flex'; }
+
+    // === НОВЫЕ ФУНКЦИИ ДЛЯ ЧАТА ПОДДЕРЖКИ ===
+    function openSupportChat() {
+      document.getElementById('supportModal').classList.add('show');
+      const msgContainer = document.getElementById('supportMessages');
+      // Очищаем историю при открытии (или можно сохранять, если нужно)
+      // msgContainer.innerHTML = '<div class="msg in">Привет! Я виртуальный помощник. Чем могу помочь?</div>';
+    }
+
+    function sendSupportMessage() {
+      const input = document.getElementById('supportInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const msgContainer = document.getElementById('supportMessages');
+      
+      // Сообщение пользователя
+      const userMsg = document.createElement('div');
+      userMsg.className = 'msg out';
+      userMsg.textContent = text;
+      msgContainer.appendChild(userMsg);
+      
+      input.value = '';
+      msgContainer.scrollTop = msgContainer.scrollHeight;
+
+      // Имитация ответа бота
+      setTimeout(() => {
+        const botMsg = document.createElement('div');
+        botMsg.className = 'msg in';
+        
+        // Простая логика ответов
+        const lowerText = text.toLowerCase();
+        if (lowerText.includes('тариф') || lowerText.includes('оплат')) {
+          botMsg.textContent = 'Чтобы управлять пакетами занятий, перейдите в раздел "Тариф и оплата" в меню профиля.';
+        } else if (lowerText.includes('расписан') || lowerText.includes('урок')) {
+          botMsg.textContent = 'Ваше расписание доступно во вкладке "Календарь". Там вы можете видеть все предстоящие занятия.';
+        } else if (lowerText.includes('преподавател')) {
+          botMsg.textContent = 'Вы можете найти нового преподавателя или посмотреть список текущих в разделе "Мой профиль" -> "Преподаватели".';
+        } else {
+          botMsg.textContent = 'Спасибо за сообщение! Наш оператор скоро подключится к чату. А пока вы можете посмотреть раздел "Помощь".';
+        }
+        
+        msgContainer.appendChild(botMsg);
+        msgContainer.scrollTop = msgContainer.scrollHeight;
+      }, 1000);
+    }
+
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+    function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+
+    document.addEventListener('DOMContentLoaded', () => { renderBilling(); });
+    
+    // МГНОВЕННОЕ ОБНОВЛЕНИЕ ПРИ ИЗМЕНЕНИЯХ В ДРУГОЙ ВКЛАДКЕ
+    window.addEventListener('storage', (e) => {
+      if (e.key === MY_TEACHERS_KEY || e.key === LIBRARY_KEY) {
+        renderBilling();
+      }
+    });
+  </script>
+</body>
+</html>
